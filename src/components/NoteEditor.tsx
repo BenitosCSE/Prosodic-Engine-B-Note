@@ -11,7 +11,7 @@ import {
   Bold, Italic, Underline as UnderlineIcon, 
   AlignLeft, AlignCenter, AlignRight, AlignJustify,
   Heading1, Heading2, 
-  ImageIcon, Save, Copy, Trash2, X, Tag, Palette, Type, ChevronDown, Download
+  ImageIcon, Save, Copy, Trash2, X, Tag, Palette, Type, ChevronDown, Download, Check
 } from 'lucide-react';
 import { Note, Group } from '../db';
 import { MODERN_STYLES } from '../constants/editorStyles';
@@ -59,18 +59,21 @@ const CustomTextStyle = TextStyle.extend({
 interface NoteEditorProps {
   note: Note | null;
   groups: Group[];
-  onSave: (note: Partial<Note>) => void;
+  onSave: (note: Partial<Note>) => Promise<number> | void;
   onClose: () => void;
   onDelete?: (id: number) => void;
+  onCopyIncrement?: (id: number) => void;
 }
 
-const NoteEditor: React.FC<NoteEditorProps> = ({ note, groups, onSave, onClose, onDelete }) => {
+const NoteEditor: React.FC<NoteEditorProps> = ({ note, groups, onSave, onClose, onDelete, onCopyIncrement }) => {
   const [selectedGroupId, setSelectedGroupId] = useState<number | undefined>(note?.groupId);
   const [showGroupPicker, setShowGroupPicker] = useState(false);
   const [showStylePicker, setShowStylePicker] = useState(false);
   const [showColorPicker, setShowColorPicker] = useState(false);
   const [showSizePicker, setShowSizePicker] = useState(false);
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
+  const [saved, setSaved] = useState(false);
+  const [pendingCopyCount, setPendingCopyCount] = useState(0);
 
   // Last used values for split buttons
   const [lastColor, setLastColor] = useState<string>(localStorage.getItem('lastColor') || '#ff6b00');
@@ -107,19 +110,31 @@ const NoteEditor: React.FC<NoteEditorProps> = ({ note, groups, onSave, onClose, 
     },
   });
 
-  const handleSave = () => {
+  const registerCopyPasteActivity = () => {
+    if (note?.id && onCopyIncrement) {
+      onCopyIncrement(note.id);
+    } else {
+      setPendingCopyCount(prev => prev + 1);
+    }
+  };
+
+  const handleSave = async () => {
     if (!editor) return;
     const content = editor.getHTML();
     const plainText = editor.getText();
     const title = plainText.split('\n')[0].substring(0, 50) || 'Untitled Note';
     
-    onSave({
+    await onSave({
       ...note,
       title,
       content,
       plainText,
       groupId: selectedGroupId,
+      copyCount: (note?.copyCount ?? 0) + pendingCopyCount,
     });
+    setPendingCopyCount(0);
+    setSaved(true);
+    setTimeout(() => setSaved(false), 1600);
   };
 
   const [copied, setCopied] = useState(false);
@@ -128,6 +143,7 @@ const NoteEditor: React.FC<NoteEditorProps> = ({ note, groups, onSave, onClose, 
     if (!editor) return;
     const text = editor.getText();
     navigator.clipboard.writeText(text);
+    registerCopyPasteActivity();
     setCopied(true);
     setTimeout(() => setCopied(false), 1500);
   };
@@ -174,7 +190,10 @@ const NoteEditor: React.FC<NoteEditorProps> = ({ note, groups, onSave, onClose, 
   return (
     <div className="fixed inset-0 h-[100dvh] z-[9999] flex flex-col bg-matte-black animate-in fade-in slide-in-from-bottom-4 duration-300">
       {/* Sticky Responsive Header & Toolbar */}
-      <div className="sticky top-0 border-b border-white/10 bg-matte-gray/95 backdrop-blur-xl z-30 pt-safe">
+      <div
+        className="sticky top-0 border-b border-white/10 bg-matte-gray/95 backdrop-blur-xl z-30 pt-safe"
+        onMouseDown={(e) => e.preventDefault()}
+      >
         <div className="flex items-center gap-1 px-2 sm:px-4 py-2 overflow-x-auto no-scrollbar sm:flex-wrap max-w-6xl mx-auto">
           <button onClick={onClose} className="shrink-0 p-2 hover:bg-white/10 rounded-md text-gray-400 mr-1 cursor-pointer">
             <X size={20} />
@@ -194,25 +213,25 @@ const NoteEditor: React.FC<NoteEditorProps> = ({ note, groups, onSave, onClose, 
 
           <div className="shrink-0 h-6 w-[1px] bg-white/10 mx-1" />
 
-          <button onClick={() => editor.chain().focus().setTextAlign('left').run()} className={`shrink-0 p-2 rounded-md cursor-pointer ${editor.isActive({ textAlign: 'left' }) ? 'bg-orange-accent/20 text-orange-accent' : 'hover:bg-white/10'}`}>
+          <button onClick={() => applyToAllSelections(editor, (chain) => chain.setTextAlign('left'))} className={`shrink-0 p-2 rounded-md cursor-pointer ${editor.isActive({ textAlign: 'left' }) ? 'bg-orange-accent/20 text-orange-accent' : 'hover:bg-white/10'}`}>
             <AlignLeft size={18} />
           </button>
-          <button onClick={() => editor.chain().focus().setTextAlign('center').run()} className={`shrink-0 p-2 rounded-md cursor-pointer ${editor.isActive({ textAlign: 'center' }) ? 'bg-orange-accent/20 text-orange-accent' : 'hover:bg-white/10'}`}>
+          <button onClick={() => applyToAllSelections(editor, (chain) => chain.setTextAlign('center'))} className={`shrink-0 p-2 rounded-md cursor-pointer ${editor.isActive({ textAlign: 'center' }) ? 'bg-orange-accent/20 text-orange-accent' : 'hover:bg-white/10'}`}>
             <AlignCenter size={18} />
           </button>
-          <button onClick={() => editor.chain().focus().setTextAlign('right').run()} className={`shrink-0 p-2 rounded-md cursor-pointer ${editor.isActive({ textAlign: 'right' }) ? 'bg-orange-accent/20 text-orange-accent' : 'hover:bg-white/10'}`}>
+          <button onClick={() => applyToAllSelections(editor, (chain) => chain.setTextAlign('right'))} className={`shrink-0 p-2 rounded-md cursor-pointer ${editor.isActive({ textAlign: 'right' }) ? 'bg-orange-accent/20 text-orange-accent' : 'hover:bg-white/10'}`}>
             <AlignRight size={18} />
           </button>
-          <button onClick={() => editor.chain().focus().setTextAlign('justify').run()} className={`shrink-0 p-2 rounded-md cursor-pointer ${editor.isActive({ textAlign: 'justify' }) ? 'bg-orange-accent/20 text-orange-accent' : 'hover:bg-white/10'}`}>
+          <button onClick={() => applyToAllSelections(editor, (chain) => chain.setTextAlign('justify'))} className={`shrink-0 p-2 rounded-md cursor-pointer ${editor.isActive({ textAlign: 'justify' }) ? 'bg-orange-accent/20 text-orange-accent' : 'hover:bg-white/10'}`}>
             <AlignJustify size={18} />
           </button>
 
           <div className="shrink-0 h-6 w-[1px] bg-white/10 mx-1" />
 
-          <button onClick={() => editor.chain().focus().toggleHeading({ level: 1 }).run()} className={`shrink-0 p-2 rounded-md cursor-pointer ${editor.isActive('heading', { level: 1 }) ? 'bg-orange-accent/20 text-orange-accent' : 'hover:bg-white/10'}`}>
+          <button onClick={() => applyToAllSelections(editor, (chain) => chain.toggleHeading({ level: 1 }))} className={`shrink-0 p-2 rounded-md cursor-pointer ${editor.isActive('heading', { level: 1 }) ? 'bg-orange-accent/20 text-orange-accent' : 'hover:bg-white/10'}`}>
             <Heading1 size={18} />
           </button>
-          <button onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()} className={`shrink-0 p-2 rounded-md cursor-pointer ${editor.isActive('heading', { level: 2 }) ? 'bg-orange-accent/20 text-orange-accent' : 'hover:bg-white/10'}`}>
+          <button onClick={() => applyToAllSelections(editor, (chain) => chain.toggleHeading({ level: 2 }))} className={`shrink-0 p-2 rounded-md cursor-pointer ${editor.isActive('heading', { level: 2 }) ? 'bg-orange-accent/20 text-orange-accent' : 'hover:bg-white/10'}`}>
             <Heading2 size={18} />
           </button>
 
@@ -453,6 +472,8 @@ const NoteEditor: React.FC<NoteEditorProps> = ({ note, groups, onSave, onClose, 
       <div
         className="flex-grow overflow-y-auto bg-matte-black/50 pb-32 custom-scrollbar"
         onClick={closeAllPickers}
+        onCopy={registerCopyPasteActivity}
+        onPaste={registerCopyPasteActivity}
       >
         <EditorContent editor={editor} className="max-w-4xl mx-auto" />
       </div>
@@ -480,11 +501,15 @@ const NoteEditor: React.FC<NoteEditorProps> = ({ note, groups, onSave, onClose, 
           </button>
           <button 
             onClick={handleSave}
-            className="px-4 h-10 sm:h-11 rounded-xl bg-gradient-to-br from-[#ffa233] via-[#ff6b00] to-[#d94e00] flex items-center justify-center gap-1.5 text-black font-bold text-xs uppercase tracking-wider shadow-[0_6px_20px_rgba(255,107,0,0.35)] transition-transform active:scale-95 cursor-pointer"
+            className={`px-4 h-10 sm:h-11 rounded-xl flex items-center justify-center gap-1.5 font-bold text-xs uppercase tracking-wider transition-all active:scale-95 cursor-pointer ${
+              saved
+                ? 'bg-emerald-500 text-black shadow-[0_6px_20px_rgba(16,185,129,0.4)]'
+                : 'bg-gradient-to-br from-[#ffa233] via-[#ff6b00] to-[#d94e00] text-black shadow-[0_6px_20px_rgba(255,107,0,0.35)]'
+            }`}
             title="Зберегти нотатку"
           >
-            <Save size={17} />
-            <span>Save</span>
+            {saved ? <Check size={17} /> : <Save size={17} />}
+            <span>{saved ? 'Saved' : 'Save'}</span>
           </button>
         </div>
       </div>

@@ -1,0 +1,448 @@
+scale 1.5,1.5
+stroke-antialias 1
+text-antialias 1
+push graphic-context
+fill '#FAFAFA'
+stroke '#D1D5DB'
+stroke-width 1.5
+roundrectangle 14.0,14.0 1186.0,706.0 10,10
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 20
+fill '#111827'
+stroke 'none'
+text-align center
+text 600.0,50.0 'ЧОТИРИРІВНЕВА АРХІТЕКТУРА КОНВЕЄРА B-NoTe CORE v2.5'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 13
+fill '#4B5563'
+stroke 'none'
+text-align center
+text 600.0,74.0 'Детермінований потік обробки україномовного вокально-поетичного тексту в реальному часі (< 0,5 мс)'
+pop graphic-context
+push graphic-context
+fill '#1F2937'
+stroke '#111827'
+stroke-width 1
+roundrectangle 280.0,94.0 760.0,136.0 20,20
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 15
+fill '#FFFFFF'
+stroke 'none'
+text-align center
+text 520.0,121.0 'ВХІД: Сирий рядок + BPM + Розмірність (B/4)'
+pop graphic-context
+push graphic-context
+fill 'none'
+stroke '#1F2937'
+stroke-width 2.2
+line 520.0,136.0 520.0,166.0
+pop graphic-context
+push graphic-context
+fill '#1F2937'
+stroke 'none'
+polygon 520.0,166.0 516.3,157.8 523.7,157.8
+pop graphic-context
+push graphic-context
+fill '#EFF6FF'
+stroke '#2563EB'
+stroke-width 2
+roundrectangle 55.0,168.0 840.0,254.0 8,8
+pop graphic-context
+push graphic-context
+fill '#2563EB'
+stroke 'none'
+stroke-width 0
+roundrectangle 55.0,168.0 167.0,196.0 6,6
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 12.5
+fill '#FFFFFF'
+stroke 'none'
+text-align center
+text 111.0,187.0 'РІВЕНЬ 0'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 15.5
+fill '#111827'
+stroke 'none'
+text-align left
+text 180.0,188.0 'Інкрементальний Dirty-Line LRU Cache + UI Debounce (55 мс)'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 13
+fill '#1F2937'
+stroke 'none'
+text-align left
+text 74.0,215.0 '• Композитний ключ: Hash(text, BPM, beats, subdivisions, userDictVersion)'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 13
+fill '#1F2937'
+stroke 'none'
+text-align left
+text 74.0,237.0 '• Cache Hit -> миттєве повернення O(1) (~0,02 мс); Cache Miss -> аналіз лише зміненого рядка'
+pop graphic-context
+push graphic-context
+fill 'none'
+stroke '#1F2937'
+stroke-width 2.2
+line 520.0,254.0 520.0,282.0
+pop graphic-context
+push graphic-context
+fill '#1F2937'
+stroke 'none'
+polygon 520.0,282.0 516.3,273.8 523.7,273.8
+pop graphic-context
+push graphic-context
+fill '#F0FDF4'
+stroke '#16A34A'
+stroke-width 2
+roundrectangle 55.0,284.0 840.0,374.0 8,8
+pop graphic-context
+push graphic-context
+fill '#16A34A'
+stroke 'none'
+stroke-width 0
+roundrectangle 55.0,284.0 167.0,312.0 6,6
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 12.5
+fill '#FFFFFF'
+stroke 'none'
+text-align center
+text 111.0,303.0 'РІВЕНЬ 1'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 15.5
+fill '#111827'
+stroke 'none'
+text-align left
+text 180.0,304.0 'Орфоепічний G2P-нормалізатор та графемна фільтрація'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 13
+fill '#1F2937'
+stroke 'none'
+text-align left
+text 74.0,331.0 '• Регресивна асиміляція постфіксів (-ться -> [ц], -шся -> [с]) та спрощення (стн -> сн, здн -> зн)'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 13
+fill '#1F2937'
+stroke 'none'
+text-align left
+text 74.0,353.0 '• Синтез диграфів (дж, дз) у монофонеми; зняття орфографічного баласту (ь, апостроф, гемінати)'
+pop graphic-context
+push graphic-context
+fill 'none'
+stroke '#1F2937'
+stroke-width 2.2
+line 520.0,374.0 520.0,402.0
+pop graphic-context
+push graphic-context
+fill '#1F2937'
+stroke 'none'
+polygon 520.0,402.0 516.3,393.8 523.7,393.8
+pop graphic-context
+push graphic-context
+fill '#FFFBEB'
+stroke '#D97706'
+stroke-width 2
+roundrectangle 55.0,404.0 840.0,516.0 8,8
+pop graphic-context
+push graphic-context
+fill '#D97706'
+stroke 'none'
+stroke-width 0
+roundrectangle 55.0,404.0 167.0,432.0 6,6
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 12.5
+fill '#FFFFFF'
+stroke 'none'
+text-align center
+text 111.0,423.0 'РІВЕНЬ 2'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 15.5
+fill '#111827'
+stroke 'none'
+text-align left
+text 180.0,424.0 'Складоподіл (SSP), Міжслівне сандхі та 4-ступенева акцентуація'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 13
+fill '#1F2937'
+stroke 'none'
+text-align left
+text 74.0,451.0 '• SSP-поділ; міжслівне сандхі (O = 0,95); вокалізація глайдів в -> [ў], й -> [й/j] (O = 0,85)'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 13
+fill '#1F2937'
+stroke 'none'
+text-align left
+text 74.0,473.0 '• Каскад наголосу: Explicit (U+0301) -> User Dict -> Binary Diff O(log N) -> detect_stress'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 13
+fill '#1F2937'
+stroke 'none'
+text-align left
+text 74.0,495.0 '• Закритий список клітик CLITICS_SET (збереження наголосу на: зло, дно, гра, сто, три, два, свій)'
+pop graphic-context
+push graphic-context
+fill 'none'
+stroke '#1F2937'
+stroke-width 2.2
+line 520.0,516.0 520.0,544.0
+pop graphic-context
+push graphic-context
+fill '#1F2937'
+stroke 'none'
+polygon 520.0,544.0 516.3,535.8 523.7,535.8
+pop graphic-context
+push graphic-context
+fill '#FEF2F2'
+stroke '#DC2626'
+stroke-width 2
+roundrectangle 55.0,546.0 840.0,664.0 8,8
+pop graphic-context
+push graphic-context
+fill '#DC2626'
+stroke 'none'
+stroke-width 0
+roundrectangle 55.0,546.0 167.0,574.0 6,6
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 12.5
+fill '#FFFFFF'
+stroke 'none'
+text-align center
+text 111.0,565.0 'РІВЕНЬ 3'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 15.5
+fill '#111827'
+stroke 'none'
+text-align left
+text 180.0,566.0 'Векторна біомеханіка, Ізохронія P-центрів та Римовий скоринг'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 13
+fill '#1F2937'
+stroke 'none'
+text-align left
+text 74.0,593.0 '• Кінематика переходів (muta cum liquida 0,12 vs Obstruent Clash 0,36) -> вага W_i та S_eff'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 13
+fill '#1F2937'
+stroke 'none'
+text-align left
+text 74.0,615.0 '• Гладка асимптотика r_max = Z_h / (1 + 1,85·L) · (1 + 0,25·(O - 0,5)) -> граничний BPM_max'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 13
+fill '#1F2937'
+stroke 'none'
+text-align left
+text 74.0,637.0 '• Автодетекція анакрузи (+1/+2), класифікація розмірів (Ямб/Хорей/Дольник) і підбір рим ΔS = 1..3'
+pop graphic-context
+push graphic-context
+fill '#EFF6FF'
+stroke '#2563EB'
+stroke-width 1.8
+roundrectangle 875.0,168.0 1160.0,296.0 8,8
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 14.5
+fill '#1E3A8A'
+stroke 'none'
+text-align center
+text 1017.0,194.0 'LIVE-ІНТЕРФЕЙС (PWA)'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 12.5
+fill '#1E40AF'
+stroke 'none'
+text-align left
+text 890.0,220.0 '• Підсвітка P-центрів і затакту'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 12.5
+fill '#1E40AF'
+stroke 'none'
+text-align left
+text 890.0,242.0 '• Індикатор ліміту BPM_max'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 12.5
+fill '#1E40AF'
+stroke 'none'
+text-align left
+text 890.0,264.0 '• Жива підказка рим біля курсора'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 12.5
+fill '#1E40AF'
+stroke 'none'
+text-align left
+text 890.0,284.0 '• 100% Offline (IndexedDB)'
+pop graphic-context
+push graphic-context
+fill 'none'
+stroke '#2563EB'
+stroke-width 2.2
+line 840.0,212.0 873.0,212.0
+pop graphic-context
+push graphic-context
+fill '#2563EB'
+stroke 'none'
+polygon 873.0,212.0 864.8,215.7 864.8,208.3
+pop graphic-context
+push graphic-context
+fill '#FFF7ED'
+stroke '#EA580C'
+stroke-width 2
+stroke-dasharray 6 3
+roundrectangle 875.0,392.0 1160.0,520.0 8,8
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 14
+fill '#7C2D12'
+stroke 'none'
+text-align center
+text 1017.0,418.0 'ZERO-COPY БІНАРНИЙ ІНДЕКС'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 12.5
+fill '#431407'
+stroke 'none'
+text-align left
+text 890.0,443.0 'Файл: stress-diff-full.bin (15,48 МБ)'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 12.5
+fill '#431407'
+stroke 'none'
+text-align left
+text 890.0,464.0 'Запис: 9 байт <QB (FNV-1a64 + u8)'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 12.5
+fill '#431407'
+stroke 'none'
+text-align left
+text 890.0,485.0 'Охоплення: 2 781 079 словоформ'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 12.5
+fill '#9A3412'
+stroke 'none'
+text-align left
+text 890.0,506.0 'Точність: 100,0000% | Колізій: 0'
+pop graphic-context
+push graphic-context
+fill 'none'
+stroke '#B45309'
+stroke-width 2.2
+line 875.0,458.0 842.0,458.0
+pop graphic-context
+push graphic-context
+fill '#B45309'
+stroke 'none'
+polygon 842.0,458.0 850.2,454.3 850.2,461.7
+pop graphic-context
+push graphic-context
+fill '#FFF7ED'
+stroke '#EA580C'
+stroke-width 2
+stroke-dasharray 6 3
+roundrectangle 875.0,546.0 1160.0,664.0 8,8
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 14
+fill '#7C2D12'
+stroke 'none'
+text-align center
+text 1017.0,572.0 'ІНВЕРТОВАНА БАЗА РИМ'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 12.5
+fill '#431407'
+stroke 'none'
+text-align left
+text 890.0,597.0 'Файл: rhymes.db (SQLite WAL, 32,9 МБ)'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 12.5
+fill '#431407'
+stroke 'none'
+text-align left
+text 890.0,618.0 'Схема: Авто / АБАБ / ААББ / АББА'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 12.5
+fill '#9A3412'
+stroke 'none'
+text-align left
+text 890.0,639.0 'Пошук Топ-30: 0,15 – 0,45 мс'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 12.5
+fill '#431407'
+stroke 'none'
+text-align left
+text 890.0,656.0 'Ранжування: junctionPenalty стику'
+pop graphic-context
+push graphic-context
+fill 'none'
+stroke '#B45309'
+stroke-width 2.2
+line 875.0,605.0 842.0,605.0
+pop graphic-context
+push graphic-context
+fill '#B45309'
+stroke 'none'
+polygon 842.0,605.0 850.2,601.3 850.2,608.7
+pop graphic-context

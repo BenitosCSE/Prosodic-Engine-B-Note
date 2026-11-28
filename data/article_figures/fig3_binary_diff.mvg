@@ -1,0 +1,365 @@
+scale 1.5,1.5
+stroke-antialias 1
+text-antialias 1
+push graphic-context
+fill '#FAFAFA'
+stroke '#D1D5DB'
+stroke-width 1.5
+roundrectangle 14.0,14.0 1186.0,586.0 8,8
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 19
+fill '#111827'
+stroke 'none'
+text-align center
+text 600.0,48.0 'ДИФЕРЕНЦІАЛЬНА КОМПІЛЯЦІЯ СЛОВНИКА НАГОЛОСІВ (2 781 079 СЛОВОФОРМ)'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 13
+fill '#4B5563'
+stroke 'none'
+text-align center
+text 600.0,72.0 'Zero-Copy Binary Diff Index: відсів передбачуваної морфології та 9-байтне пакування винятків (0 колізій, 100,0000% збіг)'
+pop graphic-context
+push graphic-context
+fill '#FFFFFF'
+stroke '#E5E7EB'
+stroke-width 1.5
+roundrectangle 38.0,96.0 583.0,562.0 8,8
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 15.5
+fill '#111827'
+stroke 'none'
+text-align center
+text 310.0,128.0 '1. Диференціальний відсів корпусу'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 13
+fill '#1F2937'
+stroke 'none'
+text-align left
+text 62.0,164.0 'Вихідний орфоепічний корпус (полісилаби): 2 781 079 слів'
+pop graphic-context
+push graphic-context
+fill '#10B981'
+stroke 'none'
+stroke-width 0
+roundrectangle 62.0,176.0 236.0,222.0 4,4
+pop graphic-context
+push graphic-context
+fill '#2563EB'
+stroke 'none'
+stroke-width 0
+roundrectangle 236.0,176.0 558.0,222.0 4,4
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 13
+fill '#FFFFFF'
+stroke 'none'
+text-align center
+text 149.0,204.0 '35,1% (977 127)'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 13
+fill '#FFFFFF'
+stroke 'none'
+text-align center
+text 397.0,204.0 '64,9% (1 803 952 винятки)'
+pop graphic-context
+push graphic-context
+fill '#10B981'
+stroke 'none'
+stroke-width 0
+roundrectangle 62.0,240.0 78.0,256.0 3,3
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 12.5
+fill '#1F2937'
+stroke 'none'
+text-align left
+text 86.0,253.0 'Покрито морфологією detect_stress (відсіяно, 0 байт)'
+pop graphic-context
+push graphic-context
+fill '#2563EB'
+stroke 'none'
+stroke-width 0
+roundrectangle 62.0,266.0 78.0,282.0 3,3
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 12.5
+fill '#1F2937'
+stroke 'none'
+text-align left
+text 86.0,279.0 'Записано у відсортований stress-diff-full.bin (15,48 МБ)'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 15.5
+fill '#1F2937'
+stroke 'none'
+text-align left
+text 62.0,328.0 '2. Порівняння обсягу пам’яті та часу старту'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 12.5
+fill '#374151'
+stroke 'none'
+text-align left
+text 62.0,360.0 'Сирий JSON-словник (~180 МБ на диску, парсинг 3–6 с)'
+pop graphic-context
+push graphic-context
+fill '#FCA5A5'
+stroke '#DC2626'
+stroke-width 1
+roundrectangle 62.0,370.0 558.0,398.0 4,4
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 12.5
+fill '#7F1D1D'
+stroke 'none'
+text-align right
+text 548.0,389.0 '~180 МБ + >600 МБ RAM'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 12.5
+fill '#374151'
+stroke 'none'
+text-align left
+text 62.0,422.0 'Повний Binary Diff (stress-diff-full.bin, mmap)'
+pop graphic-context
+push graphic-context
+fill '#2563EB'
+stroke 'none'
+stroke-width 0
+roundrectangle 62.0,432.0 130.0,460.0 4,4
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 12.5
+fill '#1E40AF'
+stroke 'none'
+text-align left
+text 140.0,451.0 '15,48 МБ | Старт: 0 мс | O(log2 N)'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 12.5
+fill '#374151'
+stroke 'none'
+text-align left
+text 62.0,484.0 'Клієнтський PWA-бандл (stress-diff.bin, DataView)'
+pop graphic-context
+push graphic-context
+fill '#059669'
+stroke 'none'
+stroke-width 0
+roundrectangle 62.0,494.0 96.0,522.0 4,4
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 12.5
+fill '#065F46'
+stroke 'none'
+text-align left
+text 106.0,513.0 '6,77 МБ | Старт: 0 мс | Zero-Copy'
+pop graphic-context
+push graphic-context
+fill '#FFFFFF'
+stroke '#E5E7EB'
+stroke-width 1.5
+roundrectangle 604.0,96.0 1162.0,562.0 8,8
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 15.5
+fill '#111827'
+stroke 'none'
+text-align center
+text 883.0,128.0 '3. Фізична структура 9-байтного запису (<QB)'
+pop graphic-context
+push graphic-context
+fill '#DBEAFE'
+stroke '#2563EB'
+stroke-width 2
+roundrectangle 632.0,154.0 976.0,226.0 6,6
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 15
+fill '#1E3A8A'
+stroke 'none'
+text-align center
+text 804.0,184.0 'u64 FNV-1a 64-bit Hash'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 12.5
+fill '#1E40AF'
+stroke 'none'
+text-align center
+text 804.0,208.0 'Байти 0..7 (8 байт, little-endian, відсортовано)'
+pop graphic-context
+push graphic-context
+fill '#FEF3C7'
+stroke '#D97706'
+stroke-width 2
+roundrectangle 982.0,154.0 1134.0,226.0 6,6
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 15
+fill '#92400E'
+stroke 'none'
+text-align center
+text 1058.0,184.0 'u8 Packed'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 12.5
+fill '#92400E'
+stroke 'none'
+text-align center
+text 1058.0,208.0 'Байт 8 (1 байт)'
+pop graphic-context
+push graphic-context
+fill 'none'
+stroke '#D97706'
+stroke-width 1.8
+line 1058.0,226.0 1058.0,254.0
+pop graphic-context
+push graphic-context
+fill '#FEF9C3'
+stroke '#CA8A04'
+stroke-width 1.2
+roundrectangle 632.0,254.0 1000.0,298.0 5,5
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 12.5
+fill '#713F12'
+stroke 'none'
+text-align center
+text 816.0,281.0 'Біти 0..6: індекс наголошеного складу (0..127)'
+pop graphic-context
+push graphic-context
+fill '#FFEDD5'
+stroke '#EA580C'
+stroke-width 1.2
+roundrectangle 1006.0,254.0 1134.0,298.0 5,5
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 12.5
+fill '#9A3412'
+stroke 'none'
+text-align center
+text 1070.0,281.0 'Біт 7: Омограф'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 15.5
+fill '#111827'
+stroke 'none'
+text-align center
+text 883.0,342.0 '4. Результати автоматичної валідації'
+pop graphic-context
+push graphic-context
+fill '#ECFDF5'
+stroke '#10B981'
+stroke-width 1.5
+roundrectangle 632.0,360.0 876.0,442.0 8,8
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 21
+fill '#065F46'
+stroke 'none'
+text-align center
+text 754.0,396.0 '100,0000%'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 12.5
+fill '#065F46'
+stroke 'none'
+text-align center
+text 754.0,423.0 'Збіг на 2 781 079 словах'
+pop graphic-context
+push graphic-context
+fill '#EFF6FF'
+stroke '#3B82F6'
+stroke-width 1.5
+roundrectangle 890.0,360.0 1134.0,442.0 8,8
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 21
+fill '#1E40AF'
+stroke 'none'
+text-align center
+text 1012.0,396.0 '0 колізій'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 12.5
+fill '#1E40AF'
+stroke 'none'
+text-align center
+text 1012.0,423.0 'Повна унікальність ключів'
+pop graphic-context
+push graphic-context
+fill '#FFF7ED'
+stroke '#F97316'
+stroke-width 1.5
+roundrectangle 632.0,458.0 876.0,540.0 8,8
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 21
+fill '#9A3412'
+stroke 'none'
+text-align center
+text 754.0,494.0 '≤ 21 крок'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 12.5
+fill '#9A3412'
+stroke 'none'
+text-align center
+text 754.0,521.0 'Бінарний пошук O(log2 N)'
+pop graphic-context
+push graphic-context
+fill '#F5F3FF'
+stroke '#8B5CF6'
+stroke-width 1.5
+roundrectangle 890.0,458.0 1134.0,540.0 8,8
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 21
+fill '#5B21B6'
+stroke 'none'
+text-align center
+text 1012.0,494.0 '0 мс старт'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 12.5
+fill '#5B21B6'
+stroke 'none'
+text-align center
+text 1012.0,521.0 'Без JSON-парсингу (mmap)'
+pop graphic-context

@@ -2,7 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { 
   Search as SearchIcon, FileText, Clock, 
   Folder, Plus, Tag, Briefcase, Heart, Star, 
-  Coffee, Zap, Trash2, LayoutGrid, Music, Disc3
+  Coffee, Zap, Trash2, LayoutGrid, Music, Disc3, Flame, Copy, Check
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Note, Group, saveGroup, deleteGroup } from '../db';
@@ -14,6 +14,7 @@ interface NoteListProps {
   onNoteClick: (note: Note) => void;
   onGroupsUpdate: () => void;
   onDelete: (id: number) => void;
+  onCopyIncrement?: (id: number) => void;
   isSearchVisible: boolean;
   onSearchToggle: () => void;
 }
@@ -45,10 +46,12 @@ function extractSongPassport(note: Note): { bpm: number; beats: number; lineCoun
 }
 
 const NoteList: React.FC<NoteListProps> = ({ 
-  notes, groups, onNoteClick, onGroupsUpdate, onDelete, isSearchVisible 
+  notes, groups, onNoteClick, onGroupsUpdate, onDelete, onCopyIncrement, isSearchVisible 
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedGroupId, setSelectedGroupId] = useState<number | 'all' | 'songs'>('all');
+  const [selectedGroupId, setSelectedGroupId] = useState<number | 'all' | 'notes' | 'songs'>('all');
+  const [sortMode, setSortMode] = useState<'popular' | 'recent'>('popular');
+  const [copiedNoteId, setCopiedNoteId] = useState<number | null>(null);
   const [isCreatingGroup, setIsCreatingGroup] = useState(false);
   const [newGroupName, setNewGroupName] = useState('');
   const [newGroupIcon, setNewGroupIcon] = useState('Folder');
@@ -56,9 +59,11 @@ const NoteList: React.FC<NoteListProps> = ({
   const [groupToDelete, setGroupToDelete] = useState<number | null>(null);
 
   const filteredNotes = useMemo(() => {
-    let result = notes;
+    let result = [...notes];
     
-    if (selectedGroupId === 'songs') {
+    if (selectedGroupId === 'notes') {
+      result = result.filter(note => (note.type || 'note') !== 'song');
+    } else if (selectedGroupId === 'songs') {
       result = result.filter(note => note.type === 'song');
     } else if (selectedGroupId !== 'all') {
       result = result.filter(note => note.groupId === selectedGroupId);
@@ -72,8 +77,39 @@ const NoteList: React.FC<NoteListProps> = ({
       );
     }
 
+    result.sort((a, b) => {
+      // Notes (type !== 'song') always come first on the main screen
+      const aIsNote = (a.type || 'note') !== 'song';
+      const bIsNote = (b.type || 'note') !== 'song';
+      if (aIsNote !== bIsNote) {
+        return aIsNote ? -1 : 1;
+      }
+
+      if (sortMode === 'popular') {
+        const copyDiff = (b.copyCount || 0) - (a.copyCount || 0);
+        if (copyDiff !== 0) return copyDiff;
+      }
+
+      return b.updatedAt - a.updatedAt;
+    });
+
     return result;
-  }, [notes, searchQuery, selectedGroupId]);
+  }, [notes, searchQuery, selectedGroupId, sortMode]);
+
+  const handleQuickCopy = (e: React.MouseEvent, note: Note) => {
+    e.stopPropagation();
+    const textToCopy = note.plainText || '';
+    navigator.clipboard.writeText(textToCopy);
+    if (note.id && onCopyIncrement) {
+      onCopyIncrement(note.id);
+    }
+    if (note.id) {
+      setCopiedNoteId(note.id);
+      setTimeout(() => {
+        setCopiedNoteId(prev => (prev === note.id ? null : prev));
+      }, 1400);
+    }
+  };
 
   const handleCreateGroup = async () => {
     if (!newGroupName.trim()) return;
@@ -140,20 +176,51 @@ const NoteList: React.FC<NoteListProps> = ({
       <div className="flex-grow overflow-y-auto custom-scrollbar">
         {/* Horizontal Studio Filter Bar */}
         <div className="px-4 sm:px-6 lg:px-8 py-2">
-          <div className="flex items-center justify-between mb-2.5">
+          <div className="flex items-center justify-between gap-2 flex-wrap mb-2.5">
             <h2 className="text-[9px] uppercase tracking-[0.25em] text-gray-500 font-black">Каталог студії</h2>
-            <button 
-              onClick={() => setIsCreatingGroup(true)}
-              className="flex items-center gap-1 text-[10px] uppercase tracking-wider font-bold text-orange-accent/80 hover:text-orange-accent transition-colors cursor-pointer py-1 px-2 rounded-lg hover:bg-orange-accent/10"
-              title="Створити групу"
-            >
-              <Plus size={14} />
-              <span>Група</span>
-            </button>
+            
+            <div className="flex items-center gap-2">
+              {/* Sort Mode Switcher: Popular (by copy-pastes) vs Recent */}
+              <div className="flex items-center p-0.5 rounded-xl bg-white/5 border border-white/10">
+                <button
+                  onClick={() => setSortMode('popular')}
+                  className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all cursor-pointer ${
+                    sortMode === 'popular'
+                      ? 'bg-orange-accent text-black shadow-[0_0_12px_rgba(255,107,0,0.3)]'
+                      : 'text-gray-400 hover:text-gray-200'
+                  }`}
+                  title="Сортувати за кількістю копіпастів (найчастіше використовувані)"
+                >
+                  <Flame size={12} />
+                  <span>Часті</span>
+                </button>
+                <button
+                  onClick={() => setSortMode('recent')}
+                  className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all cursor-pointer ${
+                    sortMode === 'recent'
+                      ? 'bg-orange-accent text-black shadow-[0_0_12px_rgba(255,107,0,0.3)]'
+                      : 'text-gray-400 hover:text-gray-200'
+                  }`}
+                  title="Сортувати за часом останнього редагування"
+                >
+                  <Clock size={12} />
+                  <span>Останні</span>
+                </button>
+              </div>
+
+              <button 
+                onClick={() => setIsCreatingGroup(true)}
+                className="flex items-center gap-1 text-[10px] uppercase tracking-wider font-bold text-orange-accent/80 hover:text-orange-accent transition-colors cursor-pointer py-1 px-2 rounded-lg hover:bg-orange-accent/10 border border-orange-accent/20"
+                title="Створити категорію"
+              >
+                <Plus size={14} />
+                <span>Категорія</span>
+              </button>
+            </div>
           </div>
           
           <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1.5 sm:flex-wrap mb-4">
-            {/* All Notes Button */}
+            {/* All Items Button */}
             <button
               onClick={() => setSelectedGroupId('all')}
               className={`shrink-0 flex items-center gap-2 px-3.5 py-2 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
@@ -167,7 +234,21 @@ const NoteList: React.FC<NoteListProps> = ({
               <span className="text-[10px] opacity-50 font-mono">{notes.length}</span>
             </button>
 
-            {/* Songs Virtual Group */}
+            {/* Notes Virtual Category */}
+            <button
+              onClick={() => setSelectedGroupId('notes')}
+              className={`shrink-0 flex items-center gap-2 px-3.5 py-2 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
+                selectedGroupId === 'notes' 
+                  ? 'bg-orange-accent/20 border-orange-accent/60 text-orange-accent shadow-[0_0_20px_rgba(255,107,0,0.15)]' 
+                  : 'matte-card text-gray-400 hover:text-gray-200 hover:border-white/20'
+              }`}
+            >
+              <FileText size={15} />
+              <span>Нотатки</span>
+              <span className="text-[10px] opacity-50 font-mono">{notes.filter(n => (n.type || 'note') !== 'song').length}</span>
+            </button>
+
+            {/* Songs Virtual Category */}
             <button
               onClick={() => setSelectedGroupId('songs')}
               className={`shrink-0 flex items-center gap-2 px-3.5 py-2 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
@@ -216,6 +297,8 @@ const NoteList: React.FC<NoteListProps> = ({
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
               {filteredNotes.map((note, idx) => {
                 const passport = extractSongPassport(note);
+                const copyCount = note.copyCount || 0;
+                const isCopied = copiedNoteId === note.id;
                 return (
                   <motion.div 
                     key={note.id}
@@ -249,16 +332,34 @@ const NoteList: React.FC<NoteListProps> = ({
                           )}
                         </div>
 
-                        {passport && passport.preview && (
-                          <p className="text-xs text-gray-400/80 italic truncate">
-                            «{passport.preview}»
-                          </p>
+                        {passport ? (
+                          passport.preview && (
+                            <p className="text-xs text-gray-400/80 italic truncate">
+                              «{passport.preview}»
+                            </p>
+                          )
+                        ) : (
+                          note.plainText && (
+                            <p className="text-xs text-gray-400/70 truncate">
+                              {note.plainText.split('\n').slice(1).join(' ').trim() || note.plainText}
+                            </p>
+                          )
                         )}
 
-                        <div className="flex items-center gap-3 text-[9px] uppercase tracking-widest text-gray-500 font-bold pt-1">
+                        <div className="flex items-center gap-3 text-[9px] uppercase tracking-widest text-gray-500 font-bold pt-1 flex-wrap">
                           <span className="flex items-center gap-1">
                             <Clock size={10} />
                             {formatDate(note.updatedAt)}
+                          </span>
+                          <span className="opacity-30">•</span>
+                          <span
+                            className={`flex items-center gap-1 ${
+                              copyCount > 0 ? 'text-orange-accent font-mono' : 'text-gray-500 font-mono'
+                            }`}
+                            title="Кількість копіпастів"
+                          >
+                            <Copy size={10} />
+                            {copyCount}
                           </span>
                           {note.groupId && (
                             <>
@@ -272,6 +373,17 @@ const NoteList: React.FC<NoteListProps> = ({
                         </div>
                       </div>
                       <div className="flex items-center gap-1.5 shrink-0">
+                        <button
+                          onClick={(e) => handleQuickCopy(e, note)}
+                          className={`p-2 rounded-lg transition-all cursor-pointer ${
+                            isCopied
+                              ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40'
+                              : 'hover:bg-orange-accent/15 text-gray-400 hover:text-orange-accent'
+                          }`}
+                          title="Швидке копіювання тексту"
+                        >
+                          {isCopied ? <Check size={15} /> : <Copy size={15} />}
+                        </button>
                         {note.type === 'song' && (
                           <div className="p-2 bg-orange-accent/10 border border-orange-accent/25 rounded-xl text-orange-accent group-hover:scale-105 transition-transform">
                             <Disc3 size={16} />

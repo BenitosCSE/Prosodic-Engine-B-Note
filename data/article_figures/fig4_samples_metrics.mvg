@@ -1,0 +1,641 @@
+scale 1.5,1.5
+stroke-antialias 1
+text-antialias 1
+push graphic-context
+fill '#FFFFFF'
+stroke '#D1D5DB'
+stroke-width 1.5
+roundrectangle 14.0,14.0 1186.0,606.0 8,8
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 18.5
+fill '#111827'
+stroke 'none'
+text-align center
+text 600.0,48.0 'ЕМПІРИЧНА ВЕРИФІКАЦІЯ: ІЛЮЗІЯ РІВНОВАЖНОСТІ СКЛАДІВ ТА ЛІМІТ BPM_max'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 13
+fill '#4B5563'
+stroke 'none'
+text-align center
+text 600.0,72.0 'Чому рядок із 10 складів (Зразок Г) має S_eff = 18,9 і «зривається» на 120 BPM, тоді як 12-складовий дольник звучить вільно'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 14.5
+fill '#111827'
+stroke 'none'
+text-align center
+text 318.0,108.0 'А) Номінальні склади (S) проти Ефективної ваги (S_eff)'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 14.5
+fill '#111827'
+stroke 'none'
+text-align center
+text 908.0,108.0 'Б) Граничний темп BPM_max (ціль = 120 BPM, 4/4)'
+pop graphic-context
+push graphic-context
+fill 'none'
+stroke '#E5E7EB'
+stroke-width 1
+line 78.0,499.0 558.0,499.0
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 12.5
+fill '#374151'
+stroke 'none'
+text-align right
+text 68.0,503.0 '0'
+pop graphic-context
+push graphic-context
+fill 'none'
+stroke '#E5E7EB'
+stroke-width 1
+line 78.0,413.8 558.0,413.8
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 12.5
+fill '#374151'
+stroke 'none'
+text-align right
+text 68.0,417.8 '5'
+pop graphic-context
+push graphic-context
+fill 'none'
+stroke '#E5E7EB'
+stroke-width 1
+line 78.0,328.5 558.0,328.5
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 12.5
+fill '#374151'
+stroke 'none'
+text-align right
+text 68.0,332.5 '10'
+pop graphic-context
+push graphic-context
+fill 'none'
+stroke '#E5E7EB'
+stroke-width 1
+line 78.0,243.3 558.0,243.3
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 12.5
+fill '#374151'
+stroke 'none'
+text-align right
+text 68.0,247.3 '15'
+pop graphic-context
+push graphic-context
+fill 'none'
+stroke '#E5E7EB'
+stroke-width 1
+line 78.0,158.1 558.0,158.1
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 12.5
+fill '#374151'
+stroke 'none'
+text-align right
+text 68.0,162.1 '20'
+pop graphic-context
+push graphic-context
+fill 'none'
+stroke '#E5E7EB'
+stroke-width 1
+line 668.0,499.0 1148.0,499.0
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 12.5
+fill '#374151'
+stroke 'none'
+text-align right
+text 658.0,503.0 '0'
+pop graphic-context
+push graphic-context
+fill 'none'
+stroke '#E5E7EB'
+stroke-width 1
+line 668.0,445.4 1148.0,445.4
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 12.5
+fill '#374151'
+stroke 'none'
+text-align right
+text 658.0,449.4 '30'
+pop graphic-context
+push graphic-context
+fill 'none'
+stroke '#E5E7EB'
+stroke-width 1
+line 668.0,391.9 1148.0,391.9
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 12.5
+fill '#374151'
+stroke 'none'
+text-align right
+text 658.0,395.9 '60'
+pop graphic-context
+push graphic-context
+fill 'none'
+stroke '#E5E7EB'
+stroke-width 1
+line 668.0,338.3 1148.0,338.3
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 12.5
+fill '#374151'
+stroke 'none'
+text-align right
+text 658.0,342.3 '90'
+pop graphic-context
+push graphic-context
+fill 'none'
+stroke '#E5E7EB'
+stroke-width 1
+line 668.0,284.7 1148.0,284.7
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 12.5
+fill '#374151'
+stroke 'none'
+text-align right
+text 658.0,288.7 '120'
+pop graphic-context
+push graphic-context
+fill 'none'
+stroke '#E5E7EB'
+stroke-width 1
+line 668.0,231.1 1148.0,231.1
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 12.5
+fill '#374151'
+stroke 'none'
+text-align right
+text 658.0,235.1 '150'
+pop graphic-context
+push graphic-context
+fill 'none'
+stroke '#E5E7EB'
+stroke-width 1
+line 668.0,177.6 1148.0,177.6
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 12.5
+fill '#374151'
+stroke 'none'
+text-align right
+text 658.0,181.6 '180'
+pop graphic-context
+push graphic-context
+fill 'none'
+stroke '#E5E7EB'
+stroke-width 1
+line 668.0,124.0 1148.0,124.0
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 12.5
+fill '#374151'
+stroke 'none'
+text-align right
+text 658.0,128.0 '210'
+pop graphic-context
+push graphic-context
+fill '#93C5FD'
+stroke '#2563EB'
+stroke-width 1
+roundrectangle 102.0,345.6 134.0,499.0 4,4
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 13
+fill '#1E40AF'
+stroke 'none'
+text-align center
+text 118.0,338.6 '9'
+pop graphic-context
+push graphic-context
+fill '#2563EB'
+stroke 'none'
+stroke-width 0
+roundrectangle 142.0,303.0 174.0,499.0 4,4
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 13
+fill '#2563EB'
+stroke 'none'
+text-align center
+text 158.0,296.0 '11,5'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 13
+fill '#111827'
+stroke 'none'
+text-align center
+text 138.0,521.0 'Зразок А'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 12
+fill '#4B5563'
+stroke 'none'
+text-align center
+text 138.0,539.0 'Кантилена'
+pop graphic-context
+push graphic-context
+fill '#059669'
+stroke 'none'
+stroke-width 0
+roundrectangle 702.0,170.4 754.0,499.0 5,5
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 13
+fill '#059669'
+stroke 'none'
+text-align center
+text 728.0,162.4 '184'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 13
+fill '#111827'
+stroke 'none'
+text-align center
+text 728.0,521.0 'Зразок А'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 12
+fill '#4B5563'
+stroke 'none'
+text-align center
+text 728.0,539.0 'O = 86%'
+pop graphic-context
+push graphic-context
+fill '#93C5FD'
+stroke '#2563EB'
+stroke-width 1
+roundrectangle 222.0,311.5 254.0,499.0 4,4
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 13
+fill '#1E40AF'
+stroke 'none'
+text-align center
+text 238.0,304.5 '11'
+pop graphic-context
+push graphic-context
+fill '#2563EB'
+stroke 'none'
+stroke-width 0
+roundrectangle 262.0,263.8 294.0,499.0 4,4
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 13
+fill '#2563EB'
+stroke 'none'
+text-align center
+text 278.0,256.8 '13,8'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 13
+fill '#111827'
+stroke 'none'
+text-align center
+text 258.0,521.0 'Зразок Б'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 12
+fill '#4B5563'
+stroke 'none'
+text-align center
+text 258.0,539.0 'Сандхі+Глайд'
+pop graphic-context
+push graphic-context
+fill '#059669'
+stroke 'none'
+stroke-width 0
+roundrectangle 822.0,209.7 874.0,499.0 5,5
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 13
+fill '#059669'
+stroke 'none'
+text-align center
+text 848.0,201.7 '162'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 13
+fill '#111827'
+stroke 'none'
+text-align center
+text 848.0,521.0 'Зразок Б'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 12
+fill '#4B5563'
+stroke 'none'
+text-align center
+text 848.0,539.0 'O = 82%'
+pop graphic-context
+push graphic-context
+fill '#93C5FD'
+stroke '#2563EB'
+stroke-width 1
+roundrectangle 342.0,294.5 374.0,499.0 4,4
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 13
+fill '#1E40AF'
+stroke 'none'
+text-align center
+text 358.0,287.5 '12'
+pop graphic-context
+push graphic-context
+fill '#2563EB'
+stroke 'none'
+stroke-width 0
+roundrectangle 382.0,219.5 414.0,499.0 4,4
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 13
+fill '#2563EB'
+stroke 'none'
+text-align center
+text 398.0,212.5 '16,4'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 13
+fill '#111827'
+stroke 'none'
+text-align center
+text 378.0,521.0 'Зразок В'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 12
+fill '#4B5563'
+stroke 'none'
+text-align center
+text 378.0,539.0 'Реп-дольник'
+pop graphic-context
+push graphic-context
+fill '#D97706'
+stroke 'none'
+stroke-width 0
+roundrectangle 942.0,259.7 994.0,499.0 5,5
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 13
+fill '#D97706'
+stroke 'none'
+text-align center
+text 968.0,251.7 '134'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 13
+fill '#111827'
+stroke 'none'
+text-align center
+text 968.0,521.0 'Зразок В'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 12
+fill '#4B5563'
+stroke 'none'
+text-align center
+text 968.0,539.0 'O = 68%'
+pop graphic-context
+push graphic-context
+fill '#93C5FD'
+stroke '#2563EB'
+stroke-width 1
+roundrectangle 462.0,328.5 494.0,499.0 4,4
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 13
+fill '#1E40AF'
+stroke 'none'
+text-align center
+text 478.0,321.5 '10'
+pop graphic-context
+push graphic-context
+fill '#DC2626'
+stroke 'none'
+stroke-width 0
+roundrectangle 502.0,176.8 534.0,499.0 4,4
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 13
+fill '#DC2626'
+stroke 'none'
+text-align center
+text 518.0,169.8 '18,9'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 13
+fill '#111827'
+stroke 'none'
+text-align center
+text 498.0,521.0 'Зразок Г'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 12
+fill '#4B5563'
+stroke 'none'
+text-align center
+text 498.0,539.0 'Кластери'
+pop graphic-context
+push graphic-context
+fill '#DC2626'
+stroke 'none'
+stroke-width 0
+roundrectangle 1062.0,327.6 1114.0,499.0 5,5
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 13
+fill '#DC2626'
+stroke 'none'
+text-align center
+text 1088.0,319.6 '96'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 13
+fill '#111827'
+stroke 'none'
+text-align center
+text 1088.0,521.0 'Зразок Г'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 12
+fill '#4B5563'
+stroke 'none'
+text-align center
+text 1088.0,539.0 'O = 39%'
+pop graphic-context
+push graphic-context
+fill 'none'
+stroke '#111827'
+stroke-width 2
+line 78.0,499.0 558.0,499.0
+pop graphic-context
+push graphic-context
+fill 'none'
+stroke '#111827'
+stroke-width 2
+line 78.0,124.0 78.0,499.0
+pop graphic-context
+push graphic-context
+fill 'none'
+stroke '#111827'
+stroke-width 2
+line 668.0,499.0 1148.0,499.0
+pop graphic-context
+push graphic-context
+fill 'none'
+stroke '#111827'
+stroke-width 2
+line 668.0,124.0 668.0,499.0
+pop graphic-context
+push graphic-context
+fill 'none'
+stroke '#DC2626'
+stroke-width 2.2
+stroke-dasharray 8 5
+line 668.0,284.7 1148.0,284.7
+pop graphic-context
+push graphic-context
+fill '#FEE2E2'
+stroke '#DC2626'
+stroke-width 1.2
+roundrectangle 918.0,142.0 1142.0,166.0 5,5
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 12
+fill '#991B1B'
+stroke 'none'
+text-align center
+text 1030.0,159.0 'Цільовий темп: 120 BPM'
+pop graphic-context
+push graphic-context
+fill 'none'
+stroke '#DC2626'
+stroke-width 1.3
+stroke-dasharray 4 3
+line 1088.0,166.0 1088.0,282.7
+pop graphic-context
+push graphic-context
+fill '#93C5FD'
+stroke '#2563EB'
+stroke-width 1
+roundrectangle 125.0,562.0 141.0,576.0 3,3
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 12.5
+fill '#1F2937'
+stroke 'none'
+text-align left
+text 148.0,574.0 'Номінальні склади (S)'
+pop graphic-context
+push graphic-context
+fill '#2563EB'
+stroke 'none'
+stroke-width 0
+roundrectangle 325.0,562.0 341.0,576.0 3,3
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 12.5
+fill '#1F2937'
+stroke 'none'
+text-align left
+text 348.0,574.0 'Ефективна вага (S_eff)'
+pop graphic-context
+push graphic-context
+fill '#059669'
+stroke 'none'
+stroke-width 0
+roundrectangle 680.0,562.0 696.0,576.0 3,3
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 12.5
+fill '#1F2937'
+stroke 'none'
+text-align left
+text 703.0,574.0 'Комфортно'
+pop graphic-context
+push graphic-context
+fill '#D97706'
+stroke 'none'
+stroke-width 0
+roundrectangle 805.0,562.0 821.0,576.0 3,3
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 12.5
+fill '#1F2937'
+stroke 'none'
+text-align left
+text 828.0,574.0 'На межі'
+pop graphic-context
+push graphic-context
+fill '#DC2626'
+stroke 'none'
+stroke-width 0
+roundrectangle 910.0,562.0 926.0,576.0 3,3
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 12.5
+fill '#1F2937'
+stroke 'none'
+text-align left
+text 933.0,574.0 'Дикційний збій (<120 BPM)'
+pop graphic-context

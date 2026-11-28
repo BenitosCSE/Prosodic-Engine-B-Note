@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Search, Pencil, Download, Upload, Plus, Check } from 'lucide-react';
-import { Note, Group, getAllNotes, saveNote, deleteNote, getAllGroups, importDatabase, getSavedCustomDictionary, getSavedCustomMetatags } from './db';
+import { Note, Group, getAllNotes, saveNote, deleteNote, getAllGroups, importDatabase, getSavedCustomDictionary, getSavedCustomMetatags, incrementNoteCopyCount } from './db';
 import { ensureExtendedStressDB } from './utils/prosodyEngine';
 import NoteEditor from './components/NoteEditor';
 import NoteList from './components/NoteList';
@@ -46,6 +46,7 @@ export default function App() {
           `,
           plainText: 'Презентація. Progressive Web Application. Prosodic Engine. B-NoTe - це унікальний записник...',
           type: 'note',
+          copyCount: 0,
           createdAt: now,
           updatedAt: now,
         };
@@ -89,27 +90,23 @@ export default function App() {
       plainText: noteData.plainText || '',
       groupId: noteData.groupId,
       type: noteData.type || 'note',
-      createdAt: noteData.createdAt || now,
+      copyCount: noteData.copyCount ?? editingNote?.copyCount ?? 0,
+      createdAt: noteData.createdAt || editingNote?.createdAt || now,
       updatedAt: now,
-      ...(noteData.id ? { id: noteData.id } : {}),
+      ...(noteData.id ? { id: noteData.id } : editingNote?.id ? { id: editingNote.id } : {}),
     };
 
     const id = await saveNote(newNote);
+    const savedRecord: Note = { ...newNote, id };
+    setEditingNote(savedRecord);
     await loadData();
-    
-    // Update editingNote with the new ID so subsequent saves use the same record
-    if (!noteData.id) {
-      setEditingNote({ ...newNote, id });
-    } else {
-      setEditingNote(newNote);
-    }
-
-    // Don't automatically switch to list for song editor as it auto-saves
-    if (currentView !== 'song-editor') {
-      setCurrentView('list');
-      setEditingNote(null);
-    }
     return id;
+  };
+
+  const handleIncrementCopy = async (id: number) => {
+    const nextCount = await incrementNoteCopyCount(id);
+    setNotes(prev => prev.map(n => (n.id === id ? { ...n, copyCount: nextCount } : n)));
+    setEditingNote(prev => (prev && prev.id === id ? { ...prev, copyCount: nextCount } : prev));
   };
 
   const handleDeleteNote = async (id: number) => {
@@ -176,6 +173,7 @@ export default function App() {
             onSave={handleSaveNote} 
             onClose={() => setCurrentView('list')}
             onDelete={handleDeleteNote}
+            onCopyIncrement={handleIncrementCopy}
           />
         );
       case 'song-editor':
@@ -196,6 +194,7 @@ export default function App() {
             onNoteClick={handleEditNote} 
             onGroupsUpdate={loadData}
             onDelete={handleDeleteNote}
+            onCopyIncrement={handleIncrementCopy}
             isSearchVisible={isSearchVisible}
             onSearchToggle={() => setIsSearchVisible(!isSearchVisible)}
           />

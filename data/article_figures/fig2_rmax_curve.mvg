@@ -1,0 +1,439 @@
+scale 1.5,1.5
+stroke-antialias 1
+text-antialias 1
+push graphic-context
+fill '#FFFFFF'
+stroke '#D1D5DB'
+stroke-width 1.5
+roundrectangle 14.0,14.0 1186.0,656.0 8,8
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 19
+fill '#111827'
+stroke 'none'
+text-align center
+text 600.0,48.0 'ЕВОЛЮЦІЯ МОДЕЛІ ГРАНИЧНОЇ ШВИДКОСТІ АРТИКУЛЯЦІЇ r_max(L_cluster)'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 13
+fill '#4B5563'
+stroke 'none'
+text-align center
+text 600.0,72.0 'Лінійний колапс моделі v2.4 (L ≥ 0,714) проти гладкої гіперболічної асимптотики Core v2.5 (Z_h = 6,0 скл/с, k = 1,85)'
+pop graphic-context
+push graphic-context
+fill '#FEE2E2'
+stroke 'none'
+stroke-width 0
+rectangle 622.5,98.0 1110.0,558.0
+pop graphic-context
+push graphic-context
+fill 'none'
+stroke '#E5E7EB'
+stroke-width 1.0
+line 115.0,558.0 1110.0,558.0
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 13
+fill '#374151'
+stroke 'none'
+text-align right
+text 103.0,563.0 '0,0'
+pop graphic-context
+push graphic-context
+fill 'none'
+stroke '#E5E7EB'
+stroke-width 1.0
+line 115.0,492.3 1110.0,492.3
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 13
+fill '#374151'
+stroke 'none'
+text-align right
+text 103.0,497.3 '1,0'
+pop graphic-context
+push graphic-context
+fill 'none'
+stroke '#E5E7EB'
+stroke-width 1.0
+line 115.0,426.6 1110.0,426.6
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 13
+fill '#374151'
+stroke 'none'
+text-align right
+text 103.0,431.6 '2,0'
+pop graphic-context
+push graphic-context
+fill 'none'
+stroke '#E5E7EB'
+stroke-width 1.0
+line 115.0,360.9 1110.0,360.9
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 13
+fill '#374151'
+stroke 'none'
+text-align right
+text 103.0,365.9 '3,0'
+pop graphic-context
+push graphic-context
+fill 'none'
+stroke '#E5E7EB'
+stroke-width 1.0
+line 115.0,295.1 1110.0,295.1
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 13
+fill '#374151'
+stroke 'none'
+text-align right
+text 103.0,300.1 '4,0'
+pop graphic-context
+push graphic-context
+fill 'none'
+stroke '#E5E7EB'
+stroke-width 1.0
+line 115.0,229.4 1110.0,229.4
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 13
+fill '#374151'
+stroke 'none'
+text-align right
+text 103.0,234.4 '5,0'
+pop graphic-context
+push graphic-context
+fill 'none'
+stroke '#E5E7EB'
+stroke-width 1.0
+line 115.0,163.7 1110.0,163.7
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 13
+fill '#374151'
+stroke 'none'
+text-align right
+text 103.0,168.7 '6,0'
+pop graphic-context
+push graphic-context
+fill 'none'
+stroke '#E5E7EB'
+stroke-width 1.0
+line 115.0,98.0 1110.0,98.0
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 13
+fill '#374151'
+stroke 'none'
+text-align right
+text 103.0,103.0 '7,0'
+pop graphic-context
+push graphic-context
+fill 'none'
+stroke '#E5E7EB'
+stroke-width 1.0
+line 115.0,98.0 115.0,558.0
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 13
+fill '#374151'
+stroke 'none'
+text-align center
+text 115.0,582.0 '0,0'
+pop graphic-context
+push graphic-context
+fill 'none'
+stroke '#E5E7EB'
+stroke-width 1.0
+line 257.1,98.0 257.1,558.0
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 13
+fill '#374151'
+stroke 'none'
+text-align center
+text 257.1,582.0 '0,2'
+pop graphic-context
+push graphic-context
+fill 'none'
+stroke '#E5E7EB'
+stroke-width 1.0
+line 399.3,98.0 399.3,558.0
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 13
+fill '#374151'
+stroke 'none'
+text-align center
+text 399.3,582.0 '0,4'
+pop graphic-context
+push graphic-context
+fill 'none'
+stroke '#E5E7EB'
+stroke-width 1.0
+line 541.4,98.0 541.4,558.0
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 13
+fill '#374151'
+stroke 'none'
+text-align center
+text 541.4,582.0 '0,6'
+pop graphic-context
+push graphic-context
+fill 'none'
+stroke '#E5E7EB'
+stroke-width 1.0
+line 683.6,98.0 683.6,558.0
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 13
+fill '#374151'
+stroke 'none'
+text-align center
+text 683.6,582.0 '0,8'
+pop graphic-context
+push graphic-context
+fill 'none'
+stroke '#E5E7EB'
+stroke-width 1.0
+line 825.7,98.0 825.7,558.0
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 13
+fill '#374151'
+stroke 'none'
+text-align center
+text 825.7,582.0 '1,0'
+pop graphic-context
+push graphic-context
+fill 'none'
+stroke '#E5E7EB'
+stroke-width 1.0
+line 967.9,98.0 967.9,558.0
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 13
+fill '#374151'
+stroke 'none'
+text-align center
+text 967.9,582.0 '1,2'
+pop graphic-context
+push graphic-context
+fill 'none'
+stroke '#E5E7EB'
+stroke-width 1.0
+line 1110.0,98.0 1110.0,558.0
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 13
+fill '#374151'
+stroke 'none'
+text-align center
+text 1110.0,582.0 '1,4'
+pop graphic-context
+push graphic-context
+fill 'none'
+stroke '#DC2626'
+stroke-width 1.6
+stroke-dasharray 6 4
+line 622.5,98.0 622.5,558.0
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 13
+fill '#991B1B'
+stroke 'none'
+text-align left
+text 636.5,126.0 'Зона лінійного колапсу v2.4 (L ≥ 0,714)'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 12
+fill '#991B1B'
+stroke 'none'
+text-align left
+text 636.5,146.0 'Стара формула давала r_max ≤ 0 або'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 12
+fill '#991B1B'
+stroke 'none'
+text-align left
+text 636.5,163.0 'штучне плато, втрачаючи чутливість'
+pop graphic-context
+push graphic-context
+fill 'none'
+stroke '#111827'
+stroke-width 2.2
+line 115.0,558.0 1110.0,558.0
+pop graphic-context
+push graphic-context
+fill 'none'
+stroke '#111827'
+stroke-width 2.2
+line 115.0,98.0 115.0,558.0
+pop graphic-context
+push graphic-context
+fill 'none'
+stroke '#DC2626'
+stroke-width 3.0
+stroke-linejoin round
+stroke-linecap round
+stroke-dasharray 10 6
+polyline 115.0,163.7 122.1,169.2 129.2,174.8 136.3,180.3 143.4,185.8 150.5,191.3 157.6,196.8 164.8,202.4 171.9,207.9 179.0,213.4 186.1,218.9 193.2,224.4 200.3,230.0 207.4,235.5 214.5,241.0 221.6,246.5 228.7,252.0 235.8,257.6 242.9,263.1 250.0,268.6 257.1,274.1 264.2,279.6 271.4,285.2 278.5,290.7 285.6,296.2 292.7,301.7 299.8,307.2 306.9,312.8 314.0,318.3 321.1,323.8 328.2,329.3 335.3,334.8 342.4,340.4 349.5,345.9 356.6,351.4 363.8,356.9 370.9,362.4 378.0,368.0 385.1,373.5 392.2,379.0 399.3,384.5 406.4,390.0 413.5,395.6 420.6,401.1 427.7,406.6 434.8,412.1 441.9,417.6 449.0,423.2 456.1,428.7 463.2,434.2 470.4,439.7 477.5,445.2 484.6,450.8 491.7,456.3 498.8,461.8 505.9,467.3 513.0,472.8 520.1,478.4 527.2,483.9 534.3,489.4 541.4,494.9 548.5,500.4 555.6,506.0 562.8,511.5 569.9,517.0 577.0,522.5 584.1,528.0 591.2,533.6 598.3,539.1 605.4,544.6 612.5,550.1 619.6,555.6 626.7,558.0 633.8,558.0 640.9,558.0 648.0,558.0 655.1,558.0 662.2,558.0 669.4,558.0 676.5,558.0 683.6,558.0 690.7,558.0 697.8,558.0 704.9,558.0 712.0,558.0 719.1,558.0 726.2,558.0 733.3,558.0 740.4,558.0 747.5,558.0 754.6,558.0 761.8,558.0 768.9,558.0 776.0,558.0 783.1,558.0 790.2,558.0 797.3,558.0 804.4,558.0 811.5,558.0 818.6,558.0 825.7,558.0 832.8,558.0 839.9,558.0 847.0,558.0 854.1,558.0 861.3,558.0 868.4,558.0 875.5,558.0 882.6,558.0 889.7,558.0 896.8,558.0 903.9,558.0 911.0,558.0 918.1,558.0 925.2,558.0 932.3,558.0 939.4,558.0 946.5,558.0 953.6,558.0 960.8,558.0 967.9,558.0 975.0,558.0 982.1,558.0 989.2,558.0 996.3,558.0 1003.4,558.0 1010.5,558.0 1017.6,558.0 1024.7,558.0 1031.8,558.0 1038.9,558.0 1046.0,558.0 1053.1,558.0 1060.2,558.0 1067.4,558.0 1074.5,558.0 1081.6,558.0 1088.7,558.0 1095.8,558.0 1102.9,558.0 1110.0,558.0
+pop graphic-context
+push graphic-context
+fill 'none'
+stroke '#2563EB'
+stroke-width 3.5
+stroke-linejoin round
+stroke-linecap round
+polyline 115.0,163.7 122.1,170.9 129.2,177.8 136.3,184.4 143.4,190.9 150.5,197.1 157.6,203.1 164.8,208.9 171.9,214.5 179.0,220.0 186.1,225.3 193.2,230.4 200.3,235.3 207.4,240.2 214.5,244.8 221.6,249.4 228.7,253.8 235.8,258.0 242.9,262.2 250.0,266.3 257.1,270.2 264.2,274.0 271.4,277.8 278.5,281.4 285.6,284.9 292.7,288.4 299.8,291.8 306.9,295.1 314.0,298.3 321.1,301.4 328.2,304.4 335.3,307.4 342.4,310.3 349.5,313.2 356.6,316.0 363.8,318.7 370.9,321.3 378.0,323.9 385.1,326.5 392.2,329.0 399.3,331.4 406.4,333.8 413.5,336.1 420.6,338.4 427.7,340.6 434.8,342.8 441.9,345.0 449.0,347.1 456.1,349.2 463.2,351.2 470.4,353.2 477.5,355.1 484.6,357.0 491.7,358.9 498.8,360.8 505.9,362.6 513.0,364.3 520.1,366.1 527.2,367.8 534.3,369.5 541.4,371.1 548.5,372.8 555.6,374.4 562.8,375.9 569.9,377.5 577.0,379.0 584.1,380.5 591.2,381.9 598.3,383.4 605.4,384.8 612.5,386.2 619.6,387.6 626.7,388.9 633.8,390.3 640.9,391.6 648.0,392.9 655.1,394.1 662.2,395.4 669.4,396.6 676.5,397.8 683.6,399.0 690.7,400.2 697.8,401.4 704.9,402.5 712.0,403.6 719.1,404.7 726.2,405.8 733.3,406.9 740.4,408.0 747.5,409.0 754.6,410.1 761.8,411.1 768.9,412.1 776.0,413.1 783.1,414.0 790.2,415.0 797.3,416.0 804.4,416.9 811.5,417.8 818.6,418.8 825.7,419.7 832.8,420.5 839.9,421.4 847.0,422.3 854.1,423.2 861.3,424.0 868.4,424.8 875.5,425.7 882.6,426.5 889.7,427.3 896.8,428.1 903.9,428.9 911.0,429.7 918.1,430.4 925.2,431.2 932.3,431.9 939.4,432.7 946.5,433.4 953.6,434.1 960.8,434.8 967.9,435.6 975.0,436.3 982.1,436.9 989.2,437.6 996.3,438.3 1003.4,439.0 1010.5,439.6 1017.6,440.3 1024.7,440.9 1031.8,441.6 1038.9,442.2 1046.0,442.8 1053.1,443.4 1060.2,444.1 1067.4,444.7 1074.5,445.3 1081.6,445.9 1088.7,446.4 1095.8,447.0 1102.9,447.6 1110.0,448.2
+pop graphic-context
+push graphic-context
+fill 'none'
+stroke '#059669'
+stroke-width 3.5
+stroke-linejoin round
+stroke-linecap round
+polyline 115.0,129.2 122.1,137.0 129.2,144.5 136.3,151.8 143.4,158.8 150.5,165.5 157.6,172.1 164.8,178.4 171.9,184.5 179.0,190.4 186.1,196.2 193.2,201.7 200.3,207.1 207.4,212.3 214.5,217.4 221.6,222.4 228.7,227.1 235.8,231.8 242.9,236.3 250.0,240.7 257.1,245.0 264.2,249.2 271.4,253.2 278.5,257.2 285.6,261.1 292.7,264.8 299.8,268.5 306.9,272.0 314.0,275.5 321.1,278.9 328.2,282.3 335.3,285.5 342.4,288.7 349.5,291.8 356.6,294.8 363.8,297.7 370.9,300.6 378.0,303.5 385.1,306.2 392.2,308.9 399.3,311.6 406.4,314.2 413.5,316.7 420.6,319.2 427.7,321.6 434.8,324.0 441.9,326.3 449.0,328.6 456.1,330.9 463.2,333.1 470.4,335.3 477.5,337.4 484.6,339.5 491.7,341.5 498.8,343.5 505.9,345.5 513.0,347.4 520.1,349.3 527.2,351.2 534.3,353.0 541.4,354.8 548.5,356.6 555.6,358.3 562.8,360.0 569.9,361.7 577.0,363.3 584.1,364.9 591.2,366.5 598.3,368.1 605.4,369.6 612.5,371.2 619.6,372.7 626.7,374.1 633.8,375.6 640.9,377.0 648.0,378.4 655.1,379.8 662.2,381.1 669.4,382.5 676.5,383.8 683.6,385.1 690.7,386.4 697.8,387.6 704.9,388.9 712.0,390.1 719.1,391.3 726.2,392.5 733.3,393.7 740.4,394.8 747.5,396.0 754.6,397.1 761.8,398.2 768.9,399.3 776.0,400.4 783.1,401.5 790.2,402.5 797.3,403.5 804.4,404.6 811.5,405.6 818.6,406.6 825.7,407.5 832.8,408.5 839.9,409.5 847.0,410.4 854.1,411.4 861.3,412.3 868.4,413.2 875.5,414.1 882.6,415.0 889.7,415.9 896.8,416.7 903.9,417.6 911.0,418.4 918.1,419.3 925.2,420.1 932.3,420.9 939.4,421.7 946.5,422.5 953.6,423.3 960.8,424.1 967.9,424.8 975.0,425.6 982.1,426.3 989.2,427.1 996.3,427.8 1003.4,428.6 1010.5,429.3 1017.6,430.0 1024.7,430.7 1031.8,431.4 1038.9,432.1 1046.0,432.8 1053.1,433.4 1060.2,434.1 1067.4,434.8 1074.5,435.4 1081.6,436.0 1088.7,436.7 1095.8,437.3 1102.9,437.9 1110.0,438.6
+pop graphic-context
+push graphic-context
+fill '#059669'
+stroke '#FFFFFF'
+stroke-width 2.0
+circle 221.6,222.4 227.6,222.4
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 12.5
+fill '#065F46'
+stroke 'none'
+text-align left
+text 235.6,210.4 'Кантилена (L=0,15; r≈5,1 скл/с)'
+pop graphic-context
+push graphic-context
+fill '#2563EB'
+stroke '#FFFFFF'
+stroke-width 2.0
+circle 434.8,342.8 440.8,342.8
+pop graphic-context
+push graphic-context
+fill 'none'
+stroke '#2563EB'
+stroke-width 1.4
+stroke-dasharray 3 2
+line 437.8,350.8 452.8,390.8
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 12.5
+fill '#1E40AF'
+stroke 'none'
+text-align left
+text 450.8,408.8 'Реп-дольник (L=0,45; r≈3,3 скл/с)'
+pop graphic-context
+push graphic-context
+fill '#2563EB'
+stroke '#FFFFFF'
+stroke-width 2.0
+circle 861.3,424.0 867.3,424.0
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 12.5
+fill '#1E40AF'
+stroke 'none'
+text-align center
+text 861.3,454.0 'Важкі кластери (L=1,05; r≈2,04 скл/с)'
+pop graphic-context
+push graphic-context
+fill '#FFFFFF'
+stroke '#D1D5DB'
+stroke-width 1.5
+roundrectangle 655.0,195.0 1090.0,303.0 8,8
+pop graphic-context
+push graphic-context
+fill 'none'
+stroke '#059669'
+stroke-width 3.5
+line 675.0,222.0 725.0,222.0
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 13
+fill '#111827'
+stroke 'none'
+text-align left
+text 738.0,227.0 'Core v2.5 (відкриті склади, O = 0,85)'
+pop graphic-context
+push graphic-context
+fill 'none'
+stroke '#2563EB'
+stroke-width 3.5
+line 675.0,252.0 725.0,252.0
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 13
+fill '#111827'
+stroke 'none'
+text-align left
+text 738.0,257.0 'Core v2.5 (нейтральна відкритість, O = 0,50)'
+pop graphic-context
+push graphic-context
+fill 'none'
+stroke '#DC2626'
+stroke-width 3.0
+stroke-dasharray 9 5
+line 675.0,282.0 725.0,282.0
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 13
+fill '#111827'
+stroke 'none'
+text-align left
+text 738.0,287.0 'Застаріла лінійна модель v2.4 (1 − 1,4·L)'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 15
+fill '#111827'
+stroke 'none'
+text-align center
+text 612.5,618.0 'Середнє біомеханічне кластерне навантаження рядка (L_cluster)'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 15
+fill '#111827'
+stroke 'none'
+text-align center
+translate 44.0,328.0
+rotate -90.0
+text 0,0 'Гранична швидкість r_max (складів / сек)'
+pop graphic-context

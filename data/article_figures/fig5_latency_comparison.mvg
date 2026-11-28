@@ -1,0 +1,296 @@
+scale 1.5,1.5
+stroke-antialias 1
+text-antialias 1
+push graphic-context
+fill '#FFFFFF'
+stroke '#D1D5DB'
+stroke-width 1.5
+roundrectangle 14.0,14.0 1186.0,566.0 8,8
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 19
+fill '#111827'
+stroke 'none'
+text-align center
+text 600.0,48.0 'ПОРІВНЯННЯ ЗАТРИМКИ АНАЛІЗУ (LATENCY): ЛОГАРИФМІЧНА ШКАЛА'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 13
+fill '#4B5563'
+stroke 'none'
+text-align center
+text 600.0,72.0 'Детерміноване ядро B-NoTe Core v2.5 випереджає ML/LLM-платформи на 2–4 порядки без GPU та інтернету'
+pop graphic-context
+push graphic-context
+fill '#ECFDF5'
+stroke 'none'
+stroke-width 0
+rectangle 355.0,118.0 776.3,493.0
+pop graphic-context
+push graphic-context
+fill 'none'
+stroke '#E5E7EB'
+stroke-width 1
+line 355.0,118.0 355.0,493.0
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 12.5
+fill '#374151'
+stroke 'none'
+text-align center
+text 355.0,517.0 '0,01 мс'
+pop graphic-context
+push graphic-context
+fill 'none'
+stroke '#E5E7EB'
+stroke-width 1
+line 485.8,118.0 485.8,493.0
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 12.5
+fill '#374151'
+stroke 'none'
+text-align center
+text 485.8,517.0 '0,1 мс'
+pop graphic-context
+push graphic-context
+fill 'none'
+stroke '#E5E7EB'
+stroke-width 1
+line 616.7,118.0 616.7,493.0
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 12.5
+fill '#374151'
+stroke 'none'
+text-align center
+text 616.7,517.0 '1 мс'
+pop graphic-context
+push graphic-context
+fill 'none'
+stroke '#E5E7EB'
+stroke-width 1
+line 747.5,118.0 747.5,493.0
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 12.5
+fill '#374151'
+stroke 'none'
+text-align center
+text 747.5,517.0 '10 мс'
+pop graphic-context
+push graphic-context
+fill 'none'
+stroke '#E5E7EB'
+stroke-width 1
+line 878.3,118.0 878.3,493.0
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 12.5
+fill '#374151'
+stroke 'none'
+text-align center
+text 878.3,517.0 '100 мс'
+pop graphic-context
+push graphic-context
+fill 'none'
+stroke '#E5E7EB'
+stroke-width 1
+line 1009.2,118.0 1009.2,493.0
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 12.5
+fill '#374151'
+stroke 'none'
+text-align center
+text 1009.2,517.0 '1 000 мс'
+pop graphic-context
+push graphic-context
+fill 'none'
+stroke '#E5E7EB'
+stroke-width 1
+line 1140.0,118.0 1140.0,493.0
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 12.5
+fill '#374151'
+stroke 'none'
+text-align center
+text 1140.0,517.0 '10 000 мс'
+pop graphic-context
+push graphic-context
+fill 'none'
+stroke '#059669'
+stroke-width 2
+stroke-dasharray 7 4
+line 776.3,118.0 776.3,493.0
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 12.5
+fill '#065F46'
+stroke 'none'
+text-align right
+text 770.3,108.0 'Поріг 60 FPS (16,6 мс) — відчуття миттєвості'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 13
+fill '#1F2937'
+stroke 'none'
+text-align right
+text 341.0,154.2 'B-NoTe Core v2.5 (Dirty-Line Cache Hit)'
+pop graphic-context
+push graphic-context
+fill '#059669'
+stroke 'none'
+stroke-width 0
+roundrectangle 355.0,133.2 394.4,165.2 5,5
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 12.5
+fill '#059669'
+stroke 'none'
+text-align left
+text 404.4,154.2 '0,02 мс — миттєво'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 13
+fill '#1F2937'
+stroke 'none'
+text-align right
+text 341.0,216.8 'B-NoTe Core v2.5 (SQLite WAL Топ-30 рим)'
+pop graphic-context
+push graphic-context
+fill '#10B981'
+stroke 'none'
+stroke-width 0
+roundrectangle 355.0,195.8 548.3,227.8 5,5
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 12.5
+fill '#10B981'
+stroke 'none'
+text-align left
+text 558.3,216.8 '0,30 мс — субмілісекундно'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 13
+fill '#1F2937'
+stroke 'none'
+text-align right
+text 341.0,279.2 'B-NoTe Core v2.5 (Повний аналіз рядка)'
+pop graphic-context
+push graphic-context
+fill '#2563EB'
+stroke 'none'
+stroke-width 0
+roundrectangle 355.0,258.2 575.0,290.2 5,5
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 12.5
+fill '#2563EB'
+stroke 'none'
+text-align left
+text 585.0,279.2 '0,48 мс — < 1 мс (Offline)'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 13
+fill '#1F2937'
+stroke 'none'
+text-align right
+text 341.0,341.8 'Локальний PyTorch / ONNX трансформер'
+pop graphic-context
+push graphic-context
+fill '#D97706'
+stroke 'none'
+stroke-width 0
+roundrectangle 355.0,320.8 911.7,352.8 5,5
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 12.5
+fill '#D97706'
+stroke 'none'
+text-align left
+text 921.7,341.8 '180 мс — лаг, >1 ГБ RAM'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 13
+fill '#1F2937'
+stroke 'none'
+text-align right
+text 341.0,404.2 'Хмарні LLM API (GPT / Claude / Gemini)'
+pop graphic-context
+push graphic-context
+fill '#EA580C'
+stroke 'none'
+stroke-width 0
+roundrectangle 355.0,383.2 1051.3,415.2 5,5
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 12.5
+fill '#FFFFFF'
+stroke 'none'
+text-align right
+text 1041.3,404.2 '2 100 мс — мережа + BPE'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 13
+fill '#1F2937'
+stroke 'none'
+text-align right
+text 341.0,466.8 'Praat / MFA Forced Aligner (аудіо+текст)'
+pop graphic-context
+push graphic-context
+fill '#DC2626'
+stroke 'none'
+stroke-width 0
+roundrectangle 355.0,445.8 1094.6,477.8 5,5
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 12.5
+fill '#FFFFFF'
+stroke 'none'
+text-align right
+text 1084.6,466.8 '4 500 мс — після запису'
+pop graphic-context
+push graphic-context
+fill 'none'
+stroke '#111827'
+stroke-width 2
+line 355.0,493.0 1140.0,493.0
+pop graphic-context
+push graphic-context
+fill 'none'
+stroke '#111827'
+stroke-width 2
+line 355.0,118.0 355.0,493.0
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 14.5
+fill '#111827'
+stroke 'none'
+text-align center
+text 747.5,548.0 'Час відгуку на обробку одного рядка / запиту (мілісекунди, шкала log10)'
+pop graphic-context

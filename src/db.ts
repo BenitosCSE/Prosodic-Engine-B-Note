@@ -14,6 +14,7 @@ export interface Note {
   plainText: string;
   groupId?: number; // Reference to Group
   type?: 'note' | 'song';
+  copyCount?: number;
   createdAt: number;
   updatedAt: number;
 }
@@ -107,9 +108,22 @@ export async function saveNote(note: Note): Promise<number> {
   const db = await initDB();
   const id = await db.put(STORE_NAME, {
     ...note,
-    type: note.type || 'note'
+    type: note.type || 'note',
+    copyCount: note.copyCount ?? 0,
   });
   return id as number;
+}
+
+export async function incrementNoteCopyCount(id: number): Promise<number> {
+  const db = await initDB();
+  const existing = await db.get(STORE_NAME, id);
+  if (!existing) return 0;
+  const nextCount = (existing.copyCount || 0) + 1;
+  await db.put(STORE_NAME, {
+    ...existing,
+    copyCount: nextCount,
+  });
+  return nextCount;
 }
 
 export async function deleteNote(id: number): Promise<void> {
@@ -122,7 +136,8 @@ export async function getAllNotes(): Promise<Note[]> {
   const notes = await db.getAllFromIndex(STORE_NAME, 'updatedAt');
   return notes.map(note => ({
     ...note,
-    type: note.type || 'note'
+    type: note.type || 'note',
+    copyCount: note.copyCount ?? 0,
   }));
 }
 
