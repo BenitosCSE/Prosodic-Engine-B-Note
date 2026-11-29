@@ -9,11 +9,13 @@ interface RhymeSuggestionsDropdownProps {
   selectedIndex: number;
   insertWithAccent: boolean;
   excludeVerbs: boolean;
+  includeNear: boolean;
   queryTimeMs: number;
   source: 'sqlite' | 'offline';
   onSelectCandidate: (candidate: RankedRhymeCandidate) => void;
   onToggleInsertWithAccent: () => void;
   onToggleExcludeVerbs: () => void;
+  onToggleIncludeNear: () => void;
   onClose: () => void;
 }
 
@@ -55,11 +57,13 @@ const RhymeSuggestionsDropdown: React.FC<RhymeSuggestionsDropdownProps> = ({
   selectedIndex,
   insertWithAccent,
   excludeVerbs,
+  includeNear,
   queryTimeMs,
   source,
   onSelectCandidate,
   onToggleInsertWithAccent,
   onToggleExcludeVerbs,
+  onToggleIncludeNear,
   onClose,
 }) => {
   if (candidates.length === 0) return null;
@@ -103,6 +107,20 @@ const RhymeSuggestionsDropdown: React.FC<RhymeSuggestionsDropdownProps> = ({
             title="Вставляти слово одразу з правильним знаком наголосу (U+0301)"
           >
             Наголос ´: {insertWithAccent ? 'ON' : 'OFF'}
+          </button>
+
+          {/* Toggle Same-Stress Near Rhymes */}
+          <button
+            type="button"
+            onClick={onToggleIncludeNear}
+            className={`px-1.5 py-0.5 rounded border text-[9px] font-bold uppercase transition-all cursor-pointer ${
+              includeNear
+                ? 'bg-cyan-500/20 border-cyan-400/50 text-cyan-300'
+                : 'bg-white/5 border-white/10 text-gray-400 hover:text-gray-200'
+            }`}
+            title="Показувати фонетично співзвучні рими з тим самим наголосом (напр. бра́те ↔ ха́ті / ма́пі)"
+          >
+            Співзвучні: {includeNear ? 'ON' : 'OFF'}
           </button>
 
           {/* Toggle Exclude Verbal Rhymes */}
@@ -169,7 +187,7 @@ const RhymeSuggestionsDropdown: React.FC<RhymeSuggestionsDropdownProps> = ({
                       : 'bg-cyan-500/15 text-cyan-300 border-cyan-400/30'
                   }`}
                 >
-                  {cand.matchType === 'exact' ? 'Точна' : 'Асонанс'}
+                  {cand.matchType === 'exact' ? 'Точна' : 'Співзвучна'}
                 </span>
 
                 {/* Meter Match Badge */}

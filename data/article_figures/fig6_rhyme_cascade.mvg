@@ -1,0 +1,455 @@
+scale 1.5,1.5
+stroke-antialias 1
+text-antialias 1
+push graphic-context
+fill '#FAFAFA'
+stroke '#D1D5DB'
+stroke-width 1.5
+roundrectangle 14.0,14.0 1186.0,666.0 10,10
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 18.5
+fill '#111827'
+stroke 'none'
+text-align center
+text 600.0,48.0 'ДЕТЕРМІНОВАНИЙ 5-РІВНЕВИЙ КАСКАД ПІДБОРУ РИМИ ТА СПІВЗВУЧНИХ (CORE v2.6)'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 12.5
+fill '#4B5563'
+stroke 'none'
+text-align center
+text 600.0,72.0 'Монолітна SQLite rhymes.db (18,91 МБ, 141 729 живих записів, 0 нейромереж) • Поскладові індексні скани без temp B-tree'
+pop graphic-context
+push graphic-context
+fill '#FFFFFF'
+stroke '#2563EB'
+stroke-width 1.8
+roundrectangle 34.0,96.0 596.0,572.0 8,8
+pop graphic-context
+push graphic-context
+fill '#2563EB'
+stroke 'none'
+stroke-width 0
+roundrectangle 34.0,96.0 596.0,134.0 6,6
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 13.3
+fill '#FFFFFF'
+stroke 'none'
+text-align center
+text 315.0,121.0 'А) 5-рівневий фонетичний каскад справа наліво: «людЕй» (-Ей, 2,50 мс)'
+pop graphic-context
+push graphic-context
+fill '#ECFDF5'
+stroke '#10B981'
+stroke-width 1.5
+roundrectangle 50.0,148.0 580.0,216.0 6,6
+pop graphic-context
+push graphic-context
+fill '#10B981'
+stroke 'none'
+stroke-width 0
+roundrectangle 50.0,148.0 114.0,216.0 6,6
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 16
+fill '#FFFFFF'
+stroke 'none'
+text-align center
+text 82.0,188.0 '5.0'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 12.0
+fill '#065F46'
+stroke 'none'
+text-align left
+text 128.0,173.0 'Переднагол. голосний + опорний приголосний (-удЕй)'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 12.5
+fill '#111827'
+stroke 'none'
+text-align left
+text 128.0,199.0 'Живий вивід: грудЕй  (+420 балів)'
+pop graphic-context
+push graphic-context
+fill 'none'
+stroke '#10B981'
+stroke-width 1.8
+line 82.0,216.0 82.0,228.0
+pop graphic-context
+push graphic-context
+fill '#10B981'
+stroke 'none'
+polygon 82.0,228.0 79.3,222.1 84.7,222.1
+pop graphic-context
+push graphic-context
+fill '#EFF6FF'
+stroke '#3B82F6'
+stroke-width 1.5
+roundrectangle 50.0,228.0 580.0,296.0 6,6
+pop graphic-context
+push graphic-context
+fill '#3B82F6'
+stroke 'none'
+stroke-width 0
+roundrectangle 50.0,228.0 114.0,296.0 6,6
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 16
+fill '#FFFFFF'
+stroke 'none'
+text-align center
+text 82.0,268.0 '4.0'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 12.0
+fill '#1E40AF'
+stroke 'none'
+text-align left
+text 128.0,253.0 'Будь-який голосний + точний опорний (-ідЕй/-адЕй)'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 12.5
+fill '#111827'
+stroke 'none'
+text-align left
+text 128.0,279.0 'Живий вивід: ідЕй, юдЕй  (+320 балів)'
+pop graphic-context
+push graphic-context
+fill 'none'
+stroke '#3B82F6'
+stroke-width 1.8
+line 82.0,296.0 82.0,308.0
+pop graphic-context
+push graphic-context
+fill '#3B82F6'
+stroke 'none'
+polygon 82.0,308.0 79.3,302.1 84.7,302.1
+pop graphic-context
+push graphic-context
+fill '#F5F3FF'
+stroke '#8B5CF6'
+stroke-width 1.5
+roundrectangle 50.0,308.0 580.0,376.0 6,6
+pop graphic-context
+push graphic-context
+fill '#8B5CF6'
+stroke 'none'
+stroke-width 0
+roundrectangle 50.0,308.0 114.0,376.0 6,6
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 16
+fill '#FFFFFF'
+stroke 'none'
+text-align center
+text 82.0,348.0 '3.4'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 12.0
+fill '#6D28D9'
+stroke 'none'
+text-align left
+text 128.0,333.0 'Переднагол. голосний + парний дзвінкий/глухий (д <-> т)'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 12.5
+fill '#111827'
+stroke 'none'
+text-align left
+text 128.0,359.0 'Живий вивід: путЕй (-утЕй)  (+228 балів)'
+pop graphic-context
+push graphic-context
+fill 'none'
+stroke '#8B5CF6'
+stroke-width 1.8
+line 82.0,376.0 82.0,388.0
+pop graphic-context
+push graphic-context
+fill '#8B5CF6'
+stroke 'none'
+polygon 82.0,388.0 79.3,382.1 84.7,382.1
+pop graphic-context
+push graphic-context
+fill '#FFF7ED'
+stroke '#F97316'
+stroke-width 1.5
+roundrectangle 50.0,388.0 580.0,456.0 6,6
+pop graphic-context
+push graphic-context
+fill '#F97316'
+stroke 'none'
+stroke-width 0
+roundrectangle 50.0,388.0 114.0,456.0 6,6
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 16
+fill '#FFFFFF'
+stroke 'none'
+text-align center
+text 82.0,428.0 '3.1'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 12.0
+fill '#9A3412'
+stroke 'none'
+text-align left
+text 128.0,413.0 'Інший голосний / кластер + парний опорний (-тЕй)'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 12.5
+fill '#111827'
+stroke 'none'
+text-align left
+text 128.0,439.0 'Живий вивід: дітЕй, гостЕй, смертЕй  (+180..192)'
+pop graphic-context
+push graphic-context
+fill 'none'
+stroke '#F97316'
+stroke-width 1.8
+line 82.0,456.0 82.0,468.0
+pop graphic-context
+push graphic-context
+fill '#F97316'
+stroke 'none'
+polygon 82.0,468.0 79.3,462.1 84.7,462.1
+pop graphic-context
+push graphic-context
+fill '#F3F4F6'
+stroke '#6B7280'
+stroke-width 1.5
+roundrectangle 50.0,468.0 580.0,536.0 6,6
+pop graphic-context
+push graphic-context
+fill '#6B7280'
+stroke 'none'
+stroke-width 0
+roundrectangle 50.0,468.0 114.0,536.0 6,6
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 16
+fill '#FFFFFF'
+stroke 'none'
+text-align center
+text 82.0,508.0 '2.0'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 12.0
+fill '#374151'
+stroke 'none'
+text-align left
+text 128.0,493.0 'Точна наголошена клаузула (-Ей) у вікні ΔS ± 2'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 12.5
+fill '#111827'
+stroke 'none'
+text-align left
+text 128.0,519.0 'Живий вивід: очЕй, ночЕй, полЕй, клЕй  (+60)'
+pop graphic-context
+push graphic-context
+fill '#FFFFFF'
+stroke '#0D9488'
+stroke-width 1.8
+roundrectangle 612.0,96.0 1166.0,572.0 8,8
+pop graphic-context
+push graphic-context
+fill '#0D9488'
+stroke 'none'
+stroke-width 0
+roundrectangle 612.0,96.0 1166.0,134.0 6,6
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 13.3
+fill '#FFFFFF'
+stroke 'none'
+text-align center
+text 889.0,121.0 'Б) Підкаскад співзвучних рим (Співзвучні: ON): «брАте» (-Ате, 4,82 мс)'
+pop graphic-context
+push graphic-context
+fill '#EFF6FF'
+stroke '#2563EB'
+stroke-width 1.5
+roundrectangle 628.0,148.0 1150.0,222.0 6,6
+pop graphic-context
+push graphic-context
+fill '#2563EB'
+stroke 'none'
+stroke-width 0
+roundrectangle 628.0,148.0 752.0,222.0 6,6
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 12.5
+fill '#FFFFFF'
+stroke 'none'
+text-align center
+text 690.0,191.0 'ТОЧНА (2.0)'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 11.8
+fill '#1E40AF'
+stroke 'none'
+text-align left
+text 764.0,175.0 'Точна клаузула -Ате (2 склади, наголос на А)'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 12.2
+fill '#111827'
+stroke 'none'
+text-align left
+text 764.0,202.0 'крАте, грАте, клЯте, штАте, нАте (+60)'
+pop graphic-context
+push graphic-context
+fill '#F0FDFA'
+stroke '#0D9488'
+stroke-width 1.5
+roundrectangle 628.0,236.0 1150.0,310.0 6,6
+pop graphic-context
+push graphic-context
+fill '#0D9488'
+stroke 'none'
+stroke-width 0
+roundrectangle 628.0,236.0 752.0,310.0 6,6
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 12.5
+fill '#FFFFFF'
+stroke 'none'
+text-align center
+text 690.0,279.0 'CLOSE (1.6)'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 11.8
+fill '#0F766E'
+stroke 'none'
+text-align left
+text 764.0,263.0 'Редукція ненаголошеної (е/и/і) + парність (т <-> д)'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 12.2
+fill '#111827'
+stroke 'none'
+text-align left
+text 764.0,290.0 'мАти, взЯти, знАти, хАті, влАді, рАди (+20)'
+pop graphic-context
+push graphic-context
+fill '#FFFBEB'
+stroke '#D97706'
+stroke-width 1.5
+roundrectangle 628.0,324.0 1150.0,398.0 6,6
+pop graphic-context
+push graphic-context
+fill '#D97706'
+stroke 'none'
+stroke-width 0
+roundrectangle 628.0,324.0 752.0,398.0 6,6
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 12.5
+fill '#FFFFFF'
+stroke 'none'
+text-align center
+text 690.0,367.0 'NEAR (1.2)'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 11.8
+fill '#92400E'
+stroke 'none'
+text-align left
+text 764.0,351.0 'Артикуляційні класи (глухі проривні т/п/к + е/и/і)'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 12.2
+fill '#111827'
+stroke 'none'
+text-align left
+text 764.0,378.0 'мАпі, лАпі (-Апі), знАки (-Аки) (−5)'
+pop graphic-context
+push graphic-context
+fill '#FEF2F2'
+stroke '#DC2626'
+stroke-width 1.5
+roundrectangle 628.0,412.0 1150.0,486.0 6,6
+pop graphic-context
+push graphic-context
+fill '#DC2626'
+stroke 'none'
+stroke-width 0
+roundrectangle 628.0,412.0 752.0,486.0 6,6
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 12.5
+fill '#FFFFFF'
+stroke 'none'
+text-align center
+text 690.0,455.0 'ВІДСІВ (0%)'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 11.8
+fill '#991B1B'
+stroke 'none'
+text-align left
+text 764.0,439.0 'Жорстке вилучення збитого наголосу (clause_syl ≥ 2)'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 12.2
+fill '#111827'
+stroke 'none'
+text-align left
+text 764.0,466.0 'Усі незбіги наголосу виключено з видачі'
+pop graphic-context
+push graphic-context
+fill '#1F2937'
+stroke '#111827'
+stroke-width 1.5
+roundrectangle 34.0,588.0 1166.0,650.0 8,8
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+font-size 12.8
+fill '#FFFFFF'
+stroke 'none'
+text-align center
+text 600.0,613.0 'ПОВНА ФУНКЦІЯ РАНЖУВАННЯ CORE v2.6:  Score(w) = M_win(ΔS ± 2) + D_cascade(w) + W_seff(ΔS_eff) + J_bio(prev, w) + F_freq(log10 rank)'
+pop graphic-context
+push graphic-context
+font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+font-size 12.0
+fill '#D1D5DB'
+stroke 'none'
+text-align center
+text 600.0,637.0 'Вікно складів ΔS ± 2 (+ Крок 5 фолбек)  •  Баланс ваги такту |S_eff,curr + S_eff,w − S_eff,anchor|  •  М’який частотний tie-breaker (~10–15%)'
+pop graphic-context

@@ -21,7 +21,7 @@ font-size 12.2
 fill '#4B5563'
 stroke 'none'
 text-align center
-text 600.0,72.0 'Живі заміри ядра Core v2.5 (двотактовий квадрат B=8, ціль 120 BPM): 10-складовий Зразок Г зривається (110 BPM), 13-складовий В тримає (122 BPM)'
+text 600.0,72.0 'Живі заміри ядра Core v2.6 (двотактовий квадрат B=8, ціль 120 BPM): 10-складовий Зразок Г зривається (110 BPM), 13-складовий В тримає (122 BPM)'
 pop graphic-context
 push graphic-context
 font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'

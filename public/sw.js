@@ -1,13 +1,15 @@
-const CACHE_NAME = 'b-note-v2';
+const CACHE_NAME = 'b-note-v3';
 const DICT_CACHE_NAME = 'b-note-dicts-v2';
 
 const CORE_ASSETS = [
   '/',
   '/index.html',
   '/manifest.json',
-  '/icon.svg',
+  '/favicon-32.png',
   '/icon-192.png',
   '/icon-512.png',
+  '/icon-maskable-512.png',
+  '/apple-touch-icon.png',
 ];
 
 const SWR_PATHS = new Set([

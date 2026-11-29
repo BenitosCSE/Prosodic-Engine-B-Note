@@ -9,31 +9,31 @@ roundrectangle 14.0,14.0 1186.0,566.0 8,8
 pop graphic-context
 push graphic-context
 font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
-font-size 19
+font-size 18.5
 fill '#111827'
 stroke 'none'
 text-align center
-text 600.0,48.0 'ПОРІВНЯННЯ ЗАТРИМКИ АНАЛІЗУ (LATENCY): ЛОГАРИФМІЧНА ШКАЛА'
+text 600.0,48.0 'ПОРІВНЯННЯ ЗАТРИМКИ АНАЛІЗУ ТА ПІДБОРУ РИМИ: ЛОГАРИФМІЧНА ШКАЛА'
 pop graphic-context
 push graphic-context
 font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
-font-size 12.5
+font-size 12.2
 fill '#4B5563'
 stroke 'none'
 text-align center
-text 600.0,72.0 'Виміряні P50/P95 B-NoTe Core v2.5 (Node v22, 2 vCPU, N=1 200 рядків) проти референтних ML/LLM та аудіо-конвеєрів'
+text 600.0,72.0 'Виміряні показники B-NoTe Core v2.6 (Node v22, 2 vCPU, 141 729 записів rhymes.db) проти референтних ML/LLM та аудіо-конвеєрів'
 pop graphic-context
 push graphic-context
 fill '#ECFDF5'
 stroke 'none'
 stroke-width 0
-rectangle 375.0,118.0 836.2,493.0
+rectangle 385.0,118.0 840.2,493.0
 pop graphic-context
 push graphic-context
 fill 'none'
 stroke '#E5E7EB'
 stroke-width 1
-line 375.0,118.0 375.0,493.0
+line 385.0,118.0 385.0,493.0
 pop graphic-context
 push graphic-context
 font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
@@ -41,13 +41,13 @@ font-size 12
 fill '#374151'
 stroke 'none'
 text-align center
-text 375.0,517.0 '0,001'
+text 385.0,517.0 '0,001'
 pop graphic-context
 push graphic-context
 fill 'none'
 stroke '#E5E7EB'
 stroke-width 1
-line 484.3,118.0 484.3,493.0
+line 492.9,118.0 492.9,493.0
 pop graphic-context
 push graphic-context
 font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
@@ -55,13 +55,13 @@ font-size 12
 fill '#374151'
 stroke 'none'
 text-align center
-text 484.3,517.0 '0,01'
+text 492.9,517.0 '0,01'
 pop graphic-context
 push graphic-context
 fill 'none'
 stroke '#E5E7EB'
 stroke-width 1
-line 593.6,118.0 593.6,493.0
+line 600.7,118.0 600.7,493.0
 pop graphic-context
 push graphic-context
 font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
@@ -69,13 +69,13 @@ font-size 12
 fill '#374151'
 stroke 'none'
 text-align center
-text 593.6,517.0 '0,1'
+text 600.7,517.0 '0,1'
 pop graphic-context
 push graphic-context
 fill 'none'
 stroke '#E5E7EB'
 stroke-width 1
-line 702.9,118.0 702.9,493.0
+line 708.6,118.0 708.6,493.0
 pop graphic-context
 push graphic-context
 font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
@@ -83,13 +83,13 @@ font-size 12
 fill '#374151'
 stroke 'none'
 text-align center
-text 702.9,517.0 '1'
+text 708.6,517.0 '1'
 pop graphic-context
 push graphic-context
 fill 'none'
 stroke '#E5E7EB'
 stroke-width 1
-line 812.1,118.0 812.1,493.0
+line 816.4,118.0 816.4,493.0
 pop graphic-context
 push graphic-context
 font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
@@ -97,13 +97,13 @@ font-size 12
 fill '#374151'
 stroke 'none'
 text-align center
-text 812.1,517.0 '10'
+text 816.4,517.0 '10'
 pop graphic-context
 push graphic-context
 fill 'none'
 stroke '#E5E7EB'
 stroke-width 1
-line 921.4,118.0 921.4,493.0
+line 924.3,118.0 924.3,493.0
 pop graphic-context
 push graphic-context
 font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
@@ -111,13 +111,13 @@ font-size 12
 fill '#374151'
 stroke 'none'
 text-align center
-text 921.4,517.0 '100'
+text 924.3,517.0 '100'
 pop graphic-context
 push graphic-context
 fill 'none'
 stroke '#E5E7EB'
 stroke-width 1
-line 1030.7,118.0 1030.7,493.0
+line 1032.1,118.0 1032.1,493.0
 pop graphic-context
 push graphic-context
 font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
@@ -125,7 +125,7 @@ font-size 12
 fill '#374151'
 stroke 'none'
 text-align center
-text 1030.7,517.0 '1 000'
+text 1032.1,517.0 '1 000'
 pop graphic-context
 push graphic-context
 fill 'none'
@@ -146,7 +146,7 @@ fill 'none'
 stroke '#059669'
 stroke-width 2
 stroke-dasharray 7 4
-line 836.2,118.0 836.2,493.0
+line 840.2,118.0 840.2,493.0
 pop graphic-context
 push graphic-context
 font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
@@ -154,21 +154,21 @@ font-size 12.5
 fill '#065F46'
 stroke 'none'
 text-align right
-text 830.2,108.0 'Поріг 60 FPS (16,6 мс) — бюджет одного кадру'
+text 834.2,108.0 'Поріг 60 FPS (16,6 мс) — бюджет одного кадру'
 pop graphic-context
 push graphic-context
 font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
-font-size 12.2
+font-size 12.0
 fill '#1F2937'
 stroke 'none'
 text-align right
-text 361.0,154.2 'B-NoTe Core v2.5 (Dirty-Line Cache Hit, P50)'
+text 371.0,154.2 'B-NoTe Core v2.6 (Dirty-Line Cache Hit, P50)'
 pop graphic-context
 push graphic-context
 fill '#059669'
 stroke 'none'
 stroke-width 0
-roundrectangle 375.0,133.2 394.2,165.2 5,5
+roundrectangle 385.0,133.2 404.0,165.2 5,5
 pop graphic-context
 push graphic-context
 font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
@@ -176,21 +176,21 @@ font-size 12
 fill '#059669'
 stroke 'none'
 text-align left
-text 404.2,154.2 '0,0015 мс (P95: 0,0048 мс)'
+text 414.0,154.2 '0,0015 мс (P95: 0,0048 мс)'
 pop graphic-context
 push graphic-context
 font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
-font-size 12.2
+font-size 12.0
 fill '#1F2937'
 stroke 'none'
 text-align right
-text 361.0,216.8 'B-NoTe Core v2.5 (SQLite WAL Топ-30 рим, P50)'
+text 371.0,216.8 'B-NoTe Core v2.6 (Повний аналіз рядка, P50/P95)'
 pop graphic-context
 push graphic-context
 fill '#10B981'
 stroke 'none'
 stroke-width 0
-roundrectangle 375.0,195.8 585.9,227.8 5,5
+roundrectangle 385.0,195.8 622.7,227.8 5,5
 pop graphic-context
 push graphic-context
 font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
@@ -198,43 +198,43 @@ font-size 12
 fill '#10B981'
 stroke 'none'
 text-align left
-text 595.9,216.8 '0,085 мс (P95: 0,144 мс)'
+text 632.7,216.8 '0,16 мс P50 | 0,48 мс P95'
 pop graphic-context
 push graphic-context
 font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
-font-size 12.2
+font-size 12.0
 fill '#1F2937'
 stroke 'none'
 text-align right
-text 361.0,279.2 'B-NoTe Core v2.5 (Повний аналіз рядка, P50/P95)'
+text 371.0,279.2 'B-NoTe Core v2.6 (Каскад рим SQLite 141,7 тис.)'
 pop graphic-context
 push graphic-context
 fill '#2563EB'
 stroke 'none'
 stroke-width 0
-roundrectangle 375.0,258.2 615.9,290.2 5,5
+roundrectangle 385.0,258.2 751.5,290.2 5,5
 pop graphic-context
 push graphic-context
 font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
 font-size 12
-fill '#2563EB'
+fill '#FFFFFF'
 stroke 'none'
-text-align left
-text 625.9,279.2 '0,16 мс P50 | 0,48 мс P95'
+text-align right
+text 741.5,279.2 '1,91–4,82 мс (0 нейромереж)'
 pop graphic-context
 push graphic-context
 font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
-font-size 12.2
+font-size 12.0
 fill '#1F2937'
 stroke 'none'
 text-align right
-text 361.0,341.8 'Локальний PyTorch / ONNX трансформер (оцінка)'
+text 371.0,341.8 'Локальний PyTorch / ONNX трансформер (оцінка)'
 pop graphic-context
 push graphic-context
 fill '#D97706'
 stroke 'none'
 stroke-width 0
-roundrectangle 375.0,320.8 949.3,352.8 5,5
+roundrectangle 385.0,320.8 951.8,352.8 5,5
 pop graphic-context
 push graphic-context
 font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
@@ -242,21 +242,21 @@ font-size 12
 fill '#FFFFFF'
 stroke 'none'
 text-align right
-text 939.3,341.8 '~180 мс — лаг, >1 ГБ RAM'
+text 941.8,341.8 '~180 мс — лаг, >1 ГБ RAM'
 pop graphic-context
 push graphic-context
 font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
-font-size 12.2
+font-size 12.0
 fill '#1F2937'
 stroke 'none'
 text-align right
-text 361.0,404.2 'Хмарні LLM API (GPT / Claude / Gemini, оцінка)'
+text 371.0,404.2 'Хмарні LLM API (GPT / Claude / Gemini, оцінка)'
 pop graphic-context
 push graphic-context
 fill '#EA580C'
 stroke 'none'
 stroke-width 0
-roundrectangle 375.0,383.2 1065.9,415.2 5,5
+roundrectangle 385.0,383.2 1066.9,415.2 5,5
 pop graphic-context
 push graphic-context
 font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
@@ -264,21 +264,21 @@ font-size 12
 fill '#FFFFFF'
 stroke 'none'
 text-align right
-text 1055.9,404.2 '~2 100 мс — мережа + BPE'
+text 1056.9,404.2 '~2 100 мс — мережа + BPE'
 pop graphic-context
 push graphic-context
 font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
-font-size 12.2
+font-size 12.0
 fill '#1F2937'
 stroke 'none'
 text-align right
-text 361.0,466.8 'Praat / MFA Forced Aligner (аудіо+текст, оцінка)'
+text 371.0,466.8 'Praat / MFA Forced Aligner (аудіо+текст, оцінка)'
 pop graphic-context
 push graphic-context
 fill '#DC2626'
 stroke 'none'
 stroke-width 0
-roundrectangle 375.0,445.8 1102.1,477.8 5,5
+roundrectangle 385.0,445.8 1102.6,477.8 5,5
 pop graphic-context
 push graphic-context
 font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
@@ -286,19 +286,19 @@ font-size 12
 fill '#FFFFFF'
 stroke 'none'
 text-align right
-text 1092.1,466.8 '~4 500 мс — після запису'
+text 1092.6,466.8 '~4 500 мс — після запису'
 pop graphic-context
 push graphic-context
 fill 'none'
 stroke '#111827'
 stroke-width 2
-line 375.0,493.0 1140.0,493.0
+line 385.0,493.0 1140.0,493.0
 pop graphic-context
 push graphic-context
 fill 'none'
 stroke '#111827'
 stroke-width 2
-line 375.0,118.0 375.0,493.0
+line 385.0,118.0 385.0,493.0
 pop graphic-context
 push graphic-context
 font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
@@ -306,5 +306,5 @@ font-size 14.5
 fill '#111827'
 stroke 'none'
 text-align center
-text 757.5,548.0 'Час відгуку на обробку одного рядка / запиту (мілісекунди, шкала log10)'
+text 762.5,548.0 'Час відгуку на обробку одного рядка / запиту (мілісекунди, шкала log10)'
 pop graphic-context

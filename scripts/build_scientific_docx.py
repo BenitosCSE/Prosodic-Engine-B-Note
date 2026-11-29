@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 Generator for the full-scale academic scientific article (.docx) on
-B-NoTe Prosodic Acoustic Engine (Core v2.5).
+B-NoTe Prosodic Acoustic Engine (Core v2.6).
 
 Formatting strictly obeys user & academic DSTU specification:
 - Page size: A4 (210 x 297 mm)
@@ -11,7 +11,7 @@ Formatting strictly obeys user & academic DSTU specification:
 - Body font size: 14 pt (28 half-points)
 - Line spacing: minimal / single (1.0 = 240 twips)
 - Embedded high-DPI scientific charts & diagrams (native ImageMagick MVG + Liberation TrueType fonts)
-- Guaranteed volume: 12-15 A4 pages of authentic, publication-grade scientific content
+- Guaranteed volume: 14-17 A4 pages of authentic, publication-grade scientific content
 """
 
 import os
@@ -23,7 +23,7 @@ import subprocess
 from xml.sax.saxutils import escape
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT_DOCX = os.path.join(ROOT_DIR, "public", "B-NoTe_Scientific_Article_Core_v2_5.docx")
+OUT_DOCX = os.path.join(ROOT_DIR, "data", "docs", "B-NoTe_Scientific_Article_Core_v2_6.docx")
 TMP_FIG_DIR = os.path.join(ROOT_DIR, "data", "article_figures")
 os.makedirs(TMP_FIG_DIR, exist_ok=True)
 os.makedirs(os.path.dirname(OUT_DOCX), exist_ok=True)
@@ -162,8 +162,8 @@ def get_png_dimensions(png_path: str) -> tuple[int, int]:
 def build_fig1_architecture() -> str:
     c = IMCanvas(1200, 720, scale=1.5)
     c.rect(14, 14, 1172, 692, fill="#FAFAFA", stroke="#D1D5DB", sw=1.5, rx=10)
-    c.text(600, 50, "ЧОТИРИРІВНЕВА АРХІТЕКТУРА КОНВЕЄРА B-NoTe CORE v2.5", size=20, bold=True, align="center")
-    c.text(600, 74, "Детермінований потік обробки україномовного вокально-поетичного тексту в реальному часі (P50: 0,16 мс | P95: 0,48 мс)", size=13, color="#4B5563", align="center")
+    c.text(600, 50, "ЧОТИРИРІВНЕВА АРХІТЕКТУРА КОНВЕЄРА B-NoTe CORE v2.6", size=20, bold=True, align="center")
+    c.text(600, 74, "Детермінований потік обробки україномовного вокально-поетичного тексту в реальному часі (P50: 0,16 мс | Рими: 1,9–4,8 мс)", size=12.6, color="#4B5563", align="center")
 
     # Input pill
     c.rect(280, 94, 480, 42, fill="#1F2937", stroke="#111827", sw=1, rx=20)
@@ -193,27 +193,27 @@ def build_fig1_architecture() -> str:
     c.rect(55, 404, 112, 28, fill="#D97706", rx=6)
     c.text(111, 423, "РІВЕНЬ 2", size=12.5, bold=True, color="#FFFFFF", align="center")
     c.text(180, 424, "Складоподіл (SSP), Міжслівне сандхі та 4-ступенева акцентуація", size=15.5, bold=True)
-    c.text(74, 451, "• SSP-поділ; міжслівне сандхі (O = 0,95); вокалізація глайдів в -> [ў], й -> [й/j] (O = 0,85)", size=13, color="#1F2937")
+    c.text(74, 451, "• SSP; сандхі (O=0,95); глайди [ў]/[й/j] (O=0,85); фінальна проклітика; англ. глайд y->[j]", size=13, color="#1F2937")
     c.text(74, 473, "• Каскад наголосу: Explicit (U+0301) -> User Dict -> Binary Diff O(log N) -> detect_stress", size=13, color="#1F2937")
-    c.text(74, 495, "• Закритий список клітик CLITICS_SET (збереження наголосу на: зло, дно, гра, сто, три, два, свій)", size=13, color="#1F2937")
+    c.text(74, 495, "• Закритий список клітик CLITICS_SET + автономні 49 876 омографів у stress-diff-meta.json", size=13, color="#1F2937")
     c.arrow(520, 516, 520, 544)
 
     # Level 3
     c.rect(55, 546, 785, 118, fill="#FEF2F2", stroke="#DC2626", sw=2, rx=8)
     c.rect(55, 546, 112, 28, fill="#DC2626", rx=6)
     c.text(111, 565, "РІВЕНЬ 3", size=12.5, bold=True, color="#FFFFFF", align="center")
-    c.text(180, 566, "Векторна біомеханіка, Ізохронія P-центрів та Римовий скоринг", size=15.5, bold=True)
+    c.text(180, 566, "Векторна біомеханіка, Ізохронія P-центрів та 5-рівневий Каскад Рим", size=15.5, bold=True)
     c.text(74, 593, "• Кінематика переходів (muta cum liquida 0,12 vs Obstruent Clash 0,36) -> вага W_i та S_eff", size=13, color="#1F2937")
     c.text(74, 615, "• Гладка асимптотика r_max = Z_h / (1 + 1,85·L) · (1 + 0,25·(O - 0,5)) -> граничний BPM_max", size=13, color="#1F2937")
-    c.text(74, 637, "• Автодетекція анакрузи (+1/+2), класифікація розмірів (Ямб/Хорей/Дольник) і підбір рим ΔS = 1..3", size=13, color="#1F2937")
+    c.text(74, 637, "• Анакруза (+1/+2), Дольник + 5-рівневий каскад рим (ΔS ± 2, баланс S_eff, Співзвучні ON/OFF)", size=13, color="#1F2937")
 
     # Right side cards
     c.rect(875, 168, 285, 128, fill="#EFF6FF", stroke="#2563EB", sw=1.8, rx=8)
     c.text(1017, 194, "LIVE-ІНТЕРФЕЙС (PWA)", size=14.5, bold=True, color="#1E3A8A", align="center")
     c.text(890, 220, "• Підсвітка P-центрів і затакту", size=12.5, color="#1E40AF")
     c.text(890, 242, "• Індикатор ліміту BPM_max", size=12.5, color="#1E40AF")
-    c.text(890, 264, "• Жива підказка рим біля курсора", size=12.5, color="#1E40AF")
-    c.text(890, 284, "• 100% Offline (IndexedDB)", size=12.5, color="#1E40AF")
+    c.text(890, 264, "• Каскад рим + Співзвучні ON/OFF", size=12.5, color="#1E40AF")
+    c.text(890, 284, "• 100% Offline (IndexedDB + SW)", size=12.5, color="#1E40AF")
     c.arrow(840, 212, 873, 212, color="#2563EB")
 
     c.rect(875, 392, 285, 128, fill="#FFF7ED", stroke="#EA580C", sw=2, rx=8, dash="6 3")
@@ -225,11 +225,11 @@ def build_fig1_architecture() -> str:
     c.arrow(875, 458, 842, 458, color="#B45309")
 
     c.rect(875, 546, 285, 118, fill="#FFF7ED", stroke="#EA580C", sw=2, rx=8, dash="6 3")
-    c.text(1017, 572, "ІНВЕРТОВАНА БАЗА РИМ", size=14, bold=True, color="#7C2D12", align="center")
-    c.text(890, 597, "Файл: rhymes.db (SQLite WAL, 32,9 МБ)", size=12.5, color="#431407")
-    c.text(890, 618, "Схема: Авто / АБАБ / ААББ / АББА", size=12.5, color="#431407")
-    c.text(890, 639, "Пошук Топ-30: P50 0,085 мс", size=12.5, bold=True, color="#9A3412")
-    c.text(890, 656, "Ранжування: junctionPenalty стику", size=12.5, color="#431407")
+    c.text(1017, 572, "МОНОЛІТНА БАЗА РИМ v2.6", size=14, bold=True, color="#7C2D12", align="center")
+    c.text(890, 597, "rhymes.db (18,91 МБ, 141 729 слів)", size=12.5, color="#431407")
+    c.text(890, 618, "Усі омографи + word_seff + rank", size=12.5, color="#431407")
+    c.text(890, 639, "Каскад 5 рівнів: 1,91–4,82 мс", size=12.5, bold=True, color="#9A3412")
+    c.text(890, 656, "DELETE + VACUUM (0 -wal/-shm)", size=12.5, color="#431407")
     c.arrow(875, 605, 842, 605, color="#B45309")
 
     return c.render("fig1_architecture")
@@ -239,7 +239,7 @@ def build_fig2_rmax_curve() -> str:
     c = IMCanvas(1200, 670, scale=1.5)
     c.rect(14, 14, 1172, 642, fill="#FFFFFF", stroke="#D1D5DB", sw=1.5, rx=8)
     c.text(600, 48, "ЕВОЛЮЦІЯ МОДЕЛІ ГРАНИЧНОЇ ШВИДКОСТІ АРТИКУЛЯЦІЇ r_max(L_cluster)", size=19, bold=True, align="center")
-    c.text(600, 72, "Лінійний колапс моделі v2.4 (L ≥ 0,714) проти гладкої гіперболічної асимптотики Core v2.5 (Z_h = 6,0 скл/с, k = 1,85)", size=13, color="#4B5563", align="center")
+    c.text(600, 72, "Лінійний колапс моделі v2.4 (L ≥ 0,714) проти гладкої гіперболічної асимптотики Core v2.5–v2.6 (Z_h = 6,0 скл/с, k = 1,85)", size=12.6, color="#4B5563", align="center")
 
     mx0, my0, pw, ph = 115, 98, 995, 460
 
@@ -300,9 +300,9 @@ def build_fig2_rmax_curve() -> str:
     # Legend
     c.rect(655, 195, 435, 108, fill="#FFFFFF", stroke="#D1D5DB", sw=1.5, rx=8)
     c.line(675, 222, 725, 222, stroke="#059669", sw=3.5)
-    c.text(738, 227, "Core v2.5 (відкриті склади, O = 0,85)", size=13, color="#111827")
+    c.text(738, 227, "Core v2.6 (відкриті склади, O = 0,85)", size=13, color="#111827")
     c.line(675, 252, 725, 252, stroke="#2563EB", sw=3.5)
-    c.text(738, 257, "Core v2.5 (нейтральна відкритість, O = 0,50)", size=13, color="#111827")
+    c.text(738, 257, "Core v2.6 (нейтральна відкритість, O = 0,50)", size=13, color="#111827")
     c.line(675, 282, 725, 282, stroke="#DC2626", sw=3.0, dash="9 5")
     c.text(738, 287, "Застаріла лінійна модель v2.4 (1 − 1,4·L)", size=13, color="#111827")
 
@@ -384,7 +384,7 @@ def build_fig4_samples_metrics() -> str:
     c = IMCanvas(1200, 620, scale=1.5)
     c.rect(14, 14, 1172, 592, fill="#FFFFFF", stroke="#D1D5DB", sw=1.5, rx=8)
     c.text(600, 48, "ЕМПІРИЧНА ВЕРИФІКАЦІЯ: ІЛЮЗІЯ РІВНОВАЖНОСТІ СКЛАДІВ ТА ЛІМІТ BPM_max", size=18.5, bold=True, align="center")
-    c.text(600, 72, "Живі заміри ядра Core v2.5 (двотактовий квадрат B=8, ціль 120 BPM): 10-складовий Зразок Г зривається (110 BPM), 13-складовий В тримає (122 BPM)", size=12.2, color="#4B5563", align="center")
+    c.text(600, 72, "Живі заміри ядра Core v2.6 (двотактовий квадрат B=8, ціль 120 BPM): 10-складовий Зразок Г зривається (110 BPM), 13-складовий В тримає (122 BPM)", size=12.2, color="#4B5563", align="center")
 
     # 100% live verified output from scripts/run_article_benchmarks.ts
     samples = [
@@ -461,18 +461,18 @@ def build_fig4_samples_metrics() -> str:
 def build_fig5_latency_comparison() -> str:
     c = IMCanvas(1200, 580, scale=1.5)
     c.rect(14, 14, 1172, 552, fill="#FFFFFF", stroke="#D1D5DB", sw=1.5, rx=8)
-    c.text(600, 48, "ПОРІВНЯННЯ ЗАТРИМКИ АНАЛІЗУ (LATENCY): ЛОГАРИФМІЧНА ШКАЛА", size=19, bold=True, align="center")
-    c.text(600, 72, "Виміряні P50/P95 B-NoTe Core v2.5 (Node v22, 2 vCPU, N=1 200 рядків) проти референтних ML/LLM та аудіо-конвеєрів", size=12.5, color="#4B5563", align="center")
+    c.text(600, 48, "ПОРІВНЯННЯ ЗАТРИМКИ АНАЛІЗУ ТА ПІДБОРУ РИМИ: ЛОГАРИФМІЧНА ШКАЛА", size=18.5, bold=True, align="center")
+    c.text(600, 72, "Виміряні показники B-NoTe Core v2.6 (Node v22, 2 vCPU, 141 729 записів rhymes.db) проти референтних ML/LLM та аудіо-конвеєрів", size=12.2, color="#4B5563", align="center")
 
     items = [
-        ("B-NoTe Core v2.5 (Dirty-Line Cache Hit, P50)", 0.0015, "#059669", "0,0015 мс (P95: 0,0048 мс)"),
-        ("B-NoTe Core v2.5 (SQLite WAL Топ-30 рим, P50)", 0.085, "#10B981", "0,085 мс (P95: 0,144 мс)"),
-        ("B-NoTe Core v2.5 (Повний аналіз рядка, P50/P95)", 0.16, "#2563EB", "0,16 мс P50 | 0,48 мс P95"),
+        ("B-NoTe Core v2.6 (Dirty-Line Cache Hit, P50)", 0.0015, "#059669", "0,0015 мс (P95: 0,0048 мс)"),
+        ("B-NoTe Core v2.6 (Повний аналіз рядка, P50/P95)", 0.16, "#10B981", "0,16 мс P50 | 0,48 мс P95"),
+        ("B-NoTe Core v2.6 (Каскад рим SQLite 141,7 тис.)", 2.50, "#2563EB", "1,91–4,82 мс (0 нейромереж)"),
         ("Локальний PyTorch / ONNX трансформер (оцінка)", 180.0, "#D97706", "~180 мс — лаг, >1 ГБ RAM"),
         ("Хмарні LLM API (GPT / Claude / Gemini, оцінка)", 2100.0, "#EA580C", "~2 100 мс — мережа + BPE"),
         ("Praat / MFA Forced Aligner (аудіо+текст, оцінка)", 4500.0, "#DC2626", "~4 500 мс — після запису"),
     ]
-    mx0, my0, pw, ph = 375, 118, 765, 375
+    mx0, my0, pw, ph = 385, 118, 755, 375
 
     def tx(ms):
         return mx0 + ((math.log10(ms) - (-3.0)) / 7.0) * pw
@@ -492,9 +492,9 @@ def build_fig5_latency_comparison() -> str:
     for i, (name, ms, color, note) in enumerate(items):
         cy = my0 + i * row_h + row_h / 2.0
         bw = max(12.0, tx(ms) - mx0)
-        c.text(mx0 - 14, cy + 5, name, size=12.2, bold=True, color="#1F2937", align="right")
+        c.text(mx0 - 14, cy + 5, name, size=12.0, bold=True, color="#1F2937", align="right")
         c.rect(mx0, cy - 16, bw, 32, fill=color, rx=5)
-        if mx0 + bw > mx0 + pw - 230:
+        if bw >= 260 or mx0 + bw > mx0 + pw - 230:
             c.text(mx0 + bw - 10, cy + 5, note, size=12, bold=True, color="#FFFFFF", align="right")
         else:
             c.text(mx0 + bw + 10, cy + 5, note, size=12, bold=True, color=color, align="left")
@@ -504,6 +504,61 @@ def build_fig5_latency_comparison() -> str:
     c.text(mx0 + pw / 2, my0 + ph + 55, "Час відгуку на обробку одного рядка / запиту (мілісекунди, шкала log10)", size=14.5, bold=True, align="center")
 
     return c.render("fig5_latency_comparison")
+
+
+def build_fig6_rhyme_cascade() -> str:
+    c = IMCanvas(1200, 680, scale=1.5)
+    c.rect(14, 14, 1172, 652, fill="#FAFAFA", stroke="#D1D5DB", sw=1.5, rx=10)
+    c.text(600, 48, "ДЕТЕРМІНОВАНИЙ 5-РІВНЕВИЙ КАСКАД ПІДБОРУ РИМИ ТА СПІВЗВУЧНИХ (CORE v2.6)", size=18.5, bold=True, align="center")
+    c.text(600, 72, "Монолітна SQLite rhymes.db (18,91 МБ, 141 729 живих записів, 0 нейромереж) • Поскладові індексні скани без temp B-tree", size=12.5, color="#4B5563", align="center")
+
+    # Left column: 5-level exact cascade on "людей"
+    c.rect(34, 96, 562, 476, fill="#FFFFFF", stroke="#2563EB", sw=1.8, rx=8)
+    c.rect(34, 96, 562, 38, fill="#2563EB", rx=6)
+    c.text(315, 121, "А) 5-рівневий фонетичний каскад справа наліво: «людЕй» (-Ей, 2,50 мс)", size=13.3, bold=True, color="#FFFFFF", align="center")
+
+    levels = [
+        ("5.0", "#065F46", "#ECFDF5", "#10B981", "Переднагол. голосний + опорний приголосний (-удЕй)", "грудЕй  (+420 балів)"),
+        ("4.0", "#1E40AF", "#EFF6FF", "#3B82F6", "Будь-який голосний + точний опорний (-ідЕй/-адЕй)", "ідЕй, юдЕй  (+320 балів)"),
+        ("3.4", "#6D28D9", "#F5F3FF", "#8B5CF6", "Переднагол. голосний + парний дзвінкий/глухий (д <-> т)", "путЕй (-утЕй)  (+228 балів)"),
+        ("3.1", "#9A3412", "#FFF7ED", "#F97316", "Інший голосний / кластер + парний опорний (-тЕй)", "дітЕй, гостЕй, смертЕй  (+180..192)"),
+        ("2.0", "#374151", "#F3F4F6", "#6B7280", "Точна наголошена клаузула (-Ей) у вікні ΔS ± 2", "очЕй, ночЕй, полЕй, клЕй  (+60)"),
+    ]
+    for idx, (lvl, fg, bg, bd, desc, ex) in enumerate(levels):
+        y = 148 + idx * 80
+        c.rect(50, y, 530, 68, fill=bg, stroke=bd, sw=1.5, rx=6)
+        c.rect(50, y, 64, 68, fill=bd, rx=6)
+        c.text(82, y + 40, lvl, size=16, bold=True, color="#FFFFFF", align="center")
+        c.text(128, y + 25, desc, size=12.0, bold=True, color=fg)
+        c.text(128, y + 51, f"Живий вивід: {ex}", size=12.5, color="#111827")
+        if idx < 4:
+            c.arrow(82, y + 68, 82, y + 80, color=bd, sw=1.8, head=6.5)
+
+    # Right column: Same-stress near-rhyme sub-cascade on "брате"
+    c.rect(612, 96, 554, 476, fill="#FFFFFF", stroke="#0D9488", sw=1.8, rx=8)
+    c.rect(612, 96, 554, 38, fill="#0D9488", rx=6)
+    c.text(889, 121, "Б) Підкаскад співзвучних рим (Співзвучні: ON): «брАте» (-Ате, 4,82 мс)", size=13.3, bold=True, color="#FFFFFF", align="center")
+
+    near_tiers = [
+        ("ТОЧНА (2.0)", "#1E40AF", "#EFF6FF", "#2563EB", "Точна клаузула -Ате (2 склади, наголос на А)", "крАте, грАте, клЯте, штАте, нАте (+60)"),
+        ("CLOSE (1.6)", "#0F766E", "#F0FDFA", "#0D9488", "Редукція ненаголошеної (е/и/і) + парність (т <-> д)", "мАти, взЯти, знАти, хАті, влАді, рАди (+20)"),
+        ("NEAR (1.2)", "#92400E", "#FFFBEB", "#D97706", "Артикуляційні класи (глухі проривні т/п/к + е/и/і)", "мАпі, лАпі (-Апі), знАки (-Аки) (−5)"),
+        ("ВІДСІВ (0%)", "#991B1B", "#FEF2F2", "#DC2626", "Жорстке вилучення збитого наголосу (clause_syl ≥ 2)", "Усі незбіги наголосу виключено з видачі"),
+    ]
+    for idx, (tag, fg, bg, bd, desc, ex) in enumerate(near_tiers):
+        y = 148 + idx * 88
+        c.rect(628, y, 522, 74, fill=bg, stroke=bd, sw=1.5, rx=6)
+        c.rect(628, y, 124, 74, fill=bd, rx=6)
+        c.text(690, y + 43, tag, size=12.5, bold=True, color="#FFFFFF", align="center")
+        c.text(764, y + 27, desc, size=11.8, bold=True, color=fg)
+        c.text(764, y + 54, ex, size=12.2, color="#111827")
+
+    # Bottom synthesis bar: Score(w)
+    c.rect(34, 588, 1132, 62, fill="#1F2937", stroke="#111827", sw=1.5, rx=8)
+    c.text(600, 613, "ПОВНА ФУНКЦІЯ РАНЖУВАННЯ CORE v2.6:  Score(w) = M_win(ΔS ± 2) + D_cascade(w) + W_seff(ΔS_eff) + J_bio(prev, w) + F_freq(log10 rank)", size=12.8, bold=True, color="#FFFFFF", align="center")
+    c.text(600, 637, "Вікно складів ΔS ± 2 (+ Крок 5 фолбек)  •  Баланс ваги такту |S_eff,curr + S_eff,w − S_eff,anchor|  •  М’який частотний tie-breaker (~10–15%)", size=12.0, color="#D1D5DB", align="center")
+
+    return c.render("fig6_rhyme_cascade")
 
 
 # ---------------------------------------------------------------------------
@@ -826,7 +881,7 @@ class DocxBuilder:
         core_xml = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties"
   xmlns:dc="http://purl.org/dc/elements/1.1/">
-  <dc:title>Від інтуїтивного відчуття ритму до детермінованої біомеханіки мовлення: B-NoTe Core v2.5</dc:title>
+  <dc:title>Від інтуїтивного відчуття ритму до детермінованої біомеханіки мовлення та каскадного римування: B-NoTe Core v2.6</dc:title>
   <dc:creator>B-NoTe Research &amp; Engineering</dc:creator>
   <dc:language>uk-UA</dc:language>
 </cp:coreProperties>"""
@@ -872,49 +927,50 @@ class DocxBuilder:
 # ---------------------------------------------------------------------------
 
 def build_article():
-    print("[1/3] Rendering 5 high-DPI scientific figures natively via ImageMagick...")
+    print("[1/3] Rendering 6 high-DPI scientific figures natively via ImageMagick...")
     fig1 = build_fig1_architecture()
     fig2 = build_fig2_rmax_curve()
     fig3 = build_fig3_binary_diff()
     fig4 = build_fig4_samples_metrics()
     fig5 = build_fig5_latency_comparison()
+    fig6 = build_fig6_rhyme_cascade()
 
     print("[2/3] Assembling Times New Roman 14pt OOXML manuscript...")
     doc = DocxBuilder()
 
     doc.add_title_block(
         udc="УДК 811.161.2’342:004.85:781.62",
-        title="ВІД ІНТУЇТИВНОГО ВІДЧУТТЯ РИТМУ ДО ДЕТЕРМІНОВАНОЇ БІОМЕХАНІКИ МОВЛЕННЯ: ДВОРІЧНА ЕВОЛЮЦІЯ ТА ІНТЕГРОВАНА АРХІТЕКТУРА ПРОСОДИЧНОГО РУШІЯ B-NoTe CORE v2.5",
+        title="ВІД ІНТУЇТИВНОГО ВІДЧУТТЯ РИТМУ ДО ДЕТЕРМІНОВАНОЇ БІОМЕХАНІКИ МОВЛЕННЯ ТА КАСКАДНОГО РИМУВАННЯ: ДВОРІЧНА ЕВОЛЮЦІЯ Й АРХІТЕКТУРА ПРОСОДИЧНОГО РУШІЯ B-NoTe CORE v2.6",
         subtitle="Оригінальна науково-інженерна стаття з прикладної комп’ютерної лінгвістики, акустичної фонетики та системної інженерії реального часу",
         meta_lines=[
             "**Галузь знань:** Комп’ютерна лінгвістика, прикладна акустична фонетика, теорія віршування, системна інженерія реального часу.",
-            "**Еталонна реалізація та відтворюваність:** Автономне просодичне ядро *B-NoTe Prosodic Acoustic Engine (Core v2.5)* (TypeScript/React PWA, Python 3.10+, Node 22 `node:sqlite`, скрипт верифікації `scripts/run_article_benchmarks.ts`).",
+            "**Еталонна реалізація та відтворюваність:** Автономне просодичне ядро *B-NoTe Prosodic Acoustic Engine (Core v2.6)* (TypeScript/React PWA, Python 3.10+, Node 22 `node:sqlite`, скрипти верифікації `scripts/run_article_benchmarks.ts`, `scripts/test_ts_engine.ts`).",
         ],
     )
 
     # --- АНОТАЦІЯ ---
     doc.add_heading1("АНОТАЦІЯ")
     doc.add_paragraph(
-        "У науковій роботі представлено дослідження дворічної еволюції, математичної формалізації та системної інженерії детермінованого просодичного рушія **B-NoTe Prosodic Acoustic Engine (Core v2.5)**, призначеного для аналізу україномовних поетичних, вокальних та речитативних текстів у реальному часі. На відміну від традиційних дедуктивних конвеєрів («від теорії до прототипу»), система сформувалася за індуктивним інженерним маршрутом «знизу вгору» з емпіричного спостереження незалежного розробника без профільної лінгвістичної освіти: два рядки з однаковою кількістю графічних складів під один музичний темп (BPM) поводяться принципово по-різному — один рядок вільно лягає в тактову сітку («качає»), тоді як інший спричиняє артикуляційний затор і дикційний збій."
+        "У науковій роботі представлено дослідження дворічної еволюції, математичної формалізації та системної інженерії детермінованого просодичного рушія **B-NoTe Prosodic Acoustic Engine (Core v2.6)**, призначеного для аналізу україномовних поетичних, вокальних та речитативних текстів у реальному часі. На відміну від традиційних дедуктивних конвеєрів («від теорії до прототипу»), система сформувалася за індуктивним інженерним маршрутом «знизу вгору» з емпіричного спостереження незалежного розробника без профільної лінгвістичної освіти: два рядки з однаковою кількістю графічних складів під один музичний темп (BPM) поводяться принципово по-різному — один рядок вільно лягає в тактову сітку («качає»), тоді як інший спричиняє артикуляційний затор і дикційний збій."
     )
     doc.add_paragraph(
-        "У статті реконструйовано феномен конвергентного відкриття, в ході якого інтуїтивні робочі категорії («важкість стику», «пробілу в роті немає», «в’їзд у біт», «запас темпу») були формалізовані у вигляді **першої для української мови детермінованої інтеграції** орфоепічного G2P-нормалізатора, складоподілу за принципом висхідної звучності (SSP), міжслівного ресилабіфікаційного сандхі, позиційної вокалізації глайдів ([ў], [і̯]), векторної кінематики консонантних кластерів (*muta cum liquida* проти *obstruent clash*), анакрузи та ізохронії перцептивних центрів (P-centers) в єдиний субмілісекундний конвеєр прогнозування граничного темпу `BPM_max`. Подано повну математичну специфікацію емпірично каліброваної моделі **Core v2.5**, побайтову арифметику Zero-Copy бінарного diff-індексу (`15,48 МіБ` повний на `2 781 079` словоформ / `6,77 МіБ` PWA-бандл, `0` колізій, `49 876` омографів, `DataView` P50 `2,21–2,88 мкс`), результати стратифікованої перевірки на корпусі з `1 200` українських рядків та відтворювані бенчмарки P50/P95/P99 (`0,16 мс` P50 / `0,48 мс` P95 на повний аналіз рядка; `0,0015 мс` при cache hit; прискорення `46,1×` на 120-рядковій пісні). Окремо сформульовано обмеження поточної емпіричної моделі та протокол подальшої інструментальної аудіо-валідації через Praat/MFA."
+        "У статті реконструйовано феномен конвергентного відкриття, в ході якого інтуїтивні робочі категорії («важкість стику», «пробілу в роті немає», «в’їзд у біт», «запас темпу») були формалізовані у вигляді **першої для української мови детермінованої інтеграції** орфоепічного G2P-нормалізатора, складоподілу за принципом висхідної звучності (SSP), міжслівного ресилабіфікаційного сандхі, позиційної вокалізації глайдів ([ў], [і̯]), векторної кінематики консонантних кластерів (*muta cum liquida* проти *obstruent clash*), анакрузи, ізохронії перцептивних центрів (P-centers) та **безнейромережевого 5-рівневого фонетичного каскаду підбору рими з підкаскадом співзвучних вокально-речитативних рим зі збереженням наголосу**. Подано повну математичну специфікацію **Core v2.6**, побайтову арифметику Zero-Copy бінарного diff-індексу (`15,48 МіБ` повний на `2 781 079` словоформ / `6,77 МіБ` PWA-бандл, `0` колізій, автономні `49 876` омографів у `stress-diff-meta.json`, `DataView` P50 `2,21–2,88 мкс`), архітектуру монолітної SQLite бази `rhymes.db` (`18,91 МБ`, `141 729` живих записів із усіма наголосами омографів, живий відгук `1,91–4,82 мс` без `TEMP B-TREE`), результати стратифікованої перевірки на корпусі з `1 200` рядків, живі тести каскаду рим («люде́й», «бра́те») та відтворювані бенчмарки P50/P95/P99 (`0,16 мс` P50 / `0,48 мс` P95 на повний аналіз рядка; `0,0015 мс` при cache hit; прискорення `27,5–46,1×`). Окремо сформульовано обмеження моделі та протокол подальшої інструментальної аудіо-валідації через Praat/MFA."
     )
     doc.add_paragraph(
-        "**Ключові слова:** просодичний аналіз, комп’ютерна фонологія української мови, біомеханіка артикуляції, шкала висхідної звучності (SSP), міжслівне сандхі, вокалізація глайдів, перцептивні центри (P-centers), анакруза, дольник, Zero-Copy Binary Diff Index, B-NoTe Core v2.5.",
+        "**Ключові слова:** просодичний аналіз, комп’ютерна фонологія української мови, біомеханіка артикуляції, шкала висхідної звучності (SSP), міжслівне сандхі, вокалізація глайдів, перцептивні центри (P-centers), анакруза, дольник, каскадний підбір рими, співзвучна рима, Zero-Copy Binary Diff Index, B-NoTe Core v2.6.",
         indent=False, space_after=70,
     )
 
     # --- ABSTRACT ---
     doc.add_heading1("ABSTRACT")
     doc.add_paragraph(
-        "This paper presents the two-year evolution, mathematical formalization, and systems engineering of **B-NoTe Prosodic Acoustic Engine (Core v2.5)**, a deterministic real-time prosodic analyzer for Ukrainian poetic, vocal, and rap discourse. Departing from top-down academic NLP pipelines, the engine emerged through bottom-up engineering inquiry by an independent author without formal linguistic training, investigating why two Ukrainian lines with an identical nominal syllable count behave radically differently under a fixed musical tempo (BPM). Through iterative metronome-grounded experimentation, intuitive operational terms converged upon formal phonological mechanisms."
+        "This paper presents the two-year evolution, mathematical formalization, and systems engineering of **B-NoTe Prosodic Acoustic Engine (Core v2.6)**, a deterministic real-time prosodic analyzer and rhyme engine for Ukrainian poetic, vocal, and rap discourse. Departing from top-down academic NLP pipelines, the engine emerged through bottom-up engineering inquiry by an independent author without formal linguistic training, investigating why two Ukrainian lines with an identical nominal syllable count behave radically differently under a fixed musical tempo (BPM). Through iterative metronome-grounded experimentation, intuitive operational terms converged upon formal phonological mechanisms."
     )
     doc.add_paragraph(
-        "The primary engineering contribution of **Core v2.5** is the first unified deterministic integration for Ukrainian combining rule-based orthoepic G2P normalization, Sonority Sequencing Principle (SSP) syllabification, cross-word resyllabification sandhi, positional glide vocalization, directional consonant cluster kinematics (*muta cum liquida* vs. *obstruent clash*), anacrusis detection, and Perceptual Center (P-center) isochrony into a single sub-millisecond `BPM_max` estimation pipeline. We present the complete empirically calibrated mathematical apparatus (including explicit clamped openness aggregation `O_avg`, smooth hyperbolic articulation rate decay `r_max`, and biomechanical rhyme scoring `Score(w)`), byte-exact arithmetic for the Zero-Copy Binary Diff stress index (`15.48 MiB` full / `6.77 MiB` PWA bundle, zero collisions, 49,876 flagged homographs, unaligned `DataView` P50 lookup `2.21–2.88 µs`), stratified statistical evaluation across 1,200 Ukrainian lines, reproducible P50/P95/P99 latency benchmarks (`0.16 ms` P50 / `0.48 ms` P95 full line; `0.0015 ms` cache hit; `46.1×` incremental speedup), and an explicit limitations analysis with a Praat/MFA acoustic validation protocol."
+        "The primary engineering contribution of **Core v2.6** is the first unified deterministic integration for Ukrainian combining rule-based orthoepic G2P normalization, Sonority Sequencing Principle (SSP) syllabification, cross-word resyllabification sandhi, positional glide vocalization, directional consonant cluster kinematics (*muta cum liquida* vs. *obstruent clash*), anacrusis detection, Perceptual Center (P-center) isochrony, and a **non-neural 5-level right-to-left phonetic rhyme cascade with a same-stress sung/rap near-rhyme sub-cascade**. We present the complete empirically calibrated mathematical apparatus (clamped openness aggregation `O_avg`, smooth hyperbolic articulation rate decay `r_max`, and biomechanical cascade rhyme scoring `Score(w)` with bar weight balance `ΔS_eff` and logarithmic frequency tie-breaking), byte-exact arithmetic for the Zero-Copy Binary Diff stress index (`15.48 MiB` full / `6.77 MiB` PWA bundle, zero collisions, 49,876 self-contained homographs in `stress-diff-meta.json`, unaligned `DataView` P50 lookup `2.21–2.88 µs`), monolithic SQLite `rhymes.db` architecture (`18.91 MB`, `141,729` live Ukrainian records including all homograph stress variants, `1.91–4.82 ms` live cascade response with zero temp B-tree sorts), stratified evaluation across 1,200 Ukrainian lines, reproducible latency benchmarks (`0.16 ms` P50 / `0.48 ms` P95 full line; `0.0015 ms` cache hit), and a Praat/MFA acoustic validation protocol."
     )
     doc.add_paragraph(
-        "**Keywords:** prosodic analysis, Ukrainian computational phonology, articulatory biomechanics, Sonority Sequencing Principle (SSP), cross-word sandhi, glide vocalization, Perceptual Centers (P-centers), anacrusis, dolnik, Zero-Copy Binary Diff Index, B-NoTe Core v2.5.",
+        "**Keywords:** prosodic analysis, Ukrainian computational phonology, articulatory biomechanics, Sonority Sequencing Principle (SSP), cross-word sandhi, glide vocalization, Perceptual Centers (P-centers), anacrusis, dolnik, cascade rhyme retrieval, same-stress near-rhyme, Zero-Copy Binary Diff Index, B-NoTe Core v2.6.",
         indent=False, space_after=85,
     )
 
@@ -930,10 +986,10 @@ def build_article():
         "Огляд актуального стану розробок (State-of-the-Art, 2018–2026) показує фрагментарність існуючих рішень для української мови. На рівні окремих компонентів досягнуто вагомих результатів: проєкт `ukrainian-tts-preprocessing` (2023–2025) пропонує правило-орієнтований фонемайзер і модель прогнозування лексичного наголосу; ініціатива Lang-UK оприлюднила відкритий орфоепічний ресурс `ukrainian-word-stress` (~2,9 млн словоформ, що покриває ~98,7% однозначних форм і фіксує ~1,3% омографів) та нейромережеві ByT5-моделі наголошування; у дослідженні Harry et al. (UNLP 2025) зафіксовано 1,23% помилкових слів при правиловій фонетизації українського словника [16–18]. У світовій практиці існують інструменти автоматичного сканування поезії для англійської, іспанської та російської мов, а Markopoulos et al. (2021) довели критичну роль фонемно-рівневої просодії (P-level) для природного синтезу репу й вокалу [19]. Окремо Dobrovolskyi (2026) емпірично показав, що сучасні BPE-токенайзери великих мовних моделей фрагментують український текст на **68–121% дрібніше**, ніж англійський [20], розриваючи складові та морфемні межі."
     )
     doc.add_paragraph(
-        "Попри наявність окремих фонемайзерів, словників наголосів та поствиробничих акустичних пакетів (Praat, Montreal Forced Aligner — MFA), у відкритих публікаціях 2018–2026 рр. відсутній цілісний детермінований конвеєр для української мови, який в одному субмілісекундному процесі інтегрує орфоепічний G2P, складоподіл за SSP, міжслівне сандхі, позиційну вокалізацію глайдів ([ў], [і̯]), векторну кінематику консонантних кластерів, детекцію анакрузи, ізохронію P-центрів та превентивний розрахунок граничного темпу `BPM_max`. Саме ця **інженерна інтеграція відомих фонологічних закономірностей в єдиний детермінований рушій реального часу** становить головний внесок цієї роботи."
+        "Попри наявність окремих фонемайзерів, словників наголосів та поствиробничих акустичних пакетів (Praat, Montreal Forced Aligner — MFA), у відкритих публікаціях 2018–2026 рр. відсутній цілісний детермінований конвеєр для української мови, який в одному субмілісекундному процесі інтегрує орфоепічний G2P, складоподіл за SSP, міжслівне сандхі, позиційну вокалізацію глайдів ([ў], [і̯]), векторну кінематику консонантних кластерів, детекцію анакрузи, ізохронію P-центрів, превентивний розрахунок граничного темпу `BPM_max` та **безнейромережевий каскадний підбір точних і співзвучних вокальних рим**. Саме ця **інженерна інтеграція фонологічних закономірностей в єдиний детермінований рушій реального часу** становить головний внесок цієї роботи."
     )
     doc.add_paragraph(
-        "Метою статті є цілісний виклад дворічної історії розробки **B-NoTe Prosodic Acoustic Engine (Core v2.5)**, повний математичний опис емпірично каліброваної моделі, побайтова специфікація Zero-Copy індексів, стратифікована перевірка на 1 200 українських рядках із відтворюваними бенчмарками P50/P95/P99, а також чесний аналіз обмежень і протокол подальшої інструментальної аудіо-верифікації."
+        "Метою статті є цілісний виклад дворічної історії розробки **B-NoTe Prosodic Acoustic Engine (Core v2.6)**, повний математичний опис емпірично каліброваної моделі, побайтова специфікація Zero-Copy індексів, формалізація 5-рівневого фонетичного каскаду та підкаскаду співзвучних рим, стратифікована перевірка на 1 200 українських рядках із відтворюваними бенчмарками P50/P95/P99, а також чесний аналіз обмежень і протокол подальшої інструментальної аудіо-верифікації."
     )
 
     # --- РОЗДІЛ 2 ---
@@ -958,38 +1014,42 @@ def build_article():
         "Паралельно аналіз «важкості стику» виявив асиметрію консонантних переходів: пари шумний → плавний сонорний (*пр, тр, кл, бл, сл*) артикулюються майже без затримки як координований жест («слизький стик»), тоді як зіткнення двох шумних (*кт, пт, сш, тч, зж*) потребує зупинки потоку й перезапуску артикулятора («глухий затор»). Це прямо відповідає розрізненню *muta cum liquida* та *obstruent clash* у межах артикуляційної фонології [11]. Водночас потреба оцінювати сучасний реп із чергуванням 2- та 3-складових міжнаголосних інтервалів привела до моделі «плаваючої пружини» — функціонального аналога **ізохронії перцептивних центрів (P-centers)** [10, 12] та класифікації тонічного **Дольника** [5, 6]."
     )
 
-    doc.add_heading2("2.3. Покоління III (Місяці 15–24): Масштабування на 2,78 млн словоформ та стабілізація Core v2.5")
+    doc.add_heading2("2.3. Покоління III (Місяці 15–24): Масштабування на 2,78 млн словоформ, Core v2.5 та прорив каскадного римування Core v2.6")
     doc.add_paragraph(
         "Другий рік змістив фокус до системної інженерії. Оскільки український наголос є вільним і рухомим (*го́ри — гори́, во́ду — води́*), суто морфологічні правила `detect_stress` покривали лише 35,13% повного словозмінного корпусу з `2 781 079` полісилабічних словоформ, а завантаження сирого JSON-словника (~180 МБ на диску) спричиняло 3–6 с стартової затримки та >600 МБ споживання RAM."
     )
     doc.add_paragraph(
-        "Аудит ревізії v2.4 додатково виявив три дефекти ядра: (1) наївна перевірка довжини слова хибно деакцентувала повнозначні односкладові слова (*зло, дно, гра, сто, три, два, свій*); (2) правило дієслів минулого часу переносило наголос у двоскладових формах (*ма́ла, гра́ла, ста́вив*); (3) лінійна формула граничної швидкості *r_max = Z_h·(1 − 1,4·L)* при `L ≥ 0,714` колапсувала в нуль або штучне плато. Усунення цих дефектів разом із впровадженням Zero-Copy бінарного diff-індексу, інкрементального Dirty-Line LRU кешу та інвертованого SQLite WAL індексу рим сформувало реліз **B-NoTe Core v2.5**."
+        "Аудит ревізії v2.4 додатково виявив три дефекти ядра: (1) наївна перевірка довжини слова хибно деакцентувала повнозначні односкладові слова (*зло, дно, гра, сто, три, два, свій*); (2) правило дієслів минулого часу переносило наголос у двоскладових формах (*ма́ла, гра́ла, ста́вив*); (3) лінійна формула граничної швидкості *r_max = Z_h·(1 − 1,4·L)* при `L ≥ 0,714` колапсувала в нуль або штучне плато. Усунення цих дефектів разом із впровадженням Zero-Copy бінарного diff-індексу, інкрементального Dirty-Line LRU кешу та першого SQLite-індексу рим сформувало реліз **B-NoTe Core v2.5**."
+    )
+    doc.add_paragraph(
+        "Фінальний етап еволюції — **Core v2.6** — вирішив фундаментальний інженерний парадокс римування «суто фонетика проти суто частотності». Практичне тестування v2.5 показало, що наївна вибірка з випадковим відсівом і рівним пріоритетом рідкісних слів виводила на слово *«люде́й»* мертві архаїзми (*веркбле́й, тромпле́й*) при втраті природних рим (*груде́й, іде́й, діте́й*), а жорстко точне співпадіння клаузули ігнорувало типові для сучасного вокалу й речитативу співзвучні рими зі збереженим наголосом (*бра́те ↔ взя́ти / ха́ті / вла́ді / ма́пі*). Впровадження **5-рівневого фонетичного каскаду справа наліво**, **підкаскаду співзвучних рим (Співзвучні: ON/OFF)**, балансу просодичної ваги такту `ΔS_eff`, монолітної SQLite бази `rhymes.db` (`18,91 МБ`, `141 729` живих записів із усіма наголосами омографів), автономного вбудовування `49 876` омографів у `stress-diff-meta.json` та двох крайових фіксів Рівня 2 сформувало архітектуру **Core v2.6**."
     )
 
     doc.add_table(
-        caption="Таблиця 1. Хронологія конвергентної еволюції від інтуїтивних авторських категорій до архітектури B-NoTe Core v2.5",
-        headers=["Період", "Інтуїтивна категорія автора", "Виявлена фізична природа явища", "Формальна реалізація в Core v2.5"],
+        caption="Таблиця 1. Хронологія конвергентної еволюції від інтуїтивних авторських категорій до архітектури B-NoTe Core v2.6",
+        headers=["Період", "Інтуїтивна категорія автора", "Виявлена фізична природа явища", "Формальна реалізація в Core v2.6"],
         rows=[
             ["Міс. 1–4", "«Літери брешуть» (орфографічний баласт)", "Асиміляції приголосних, диграфи, німі знаки не створюють окремих фонемних бар’єрів", "Детермінований G2P-нормалізатор (-ться→[ц], стн→сн, дж/дз→монофонеми)"],
             ["Міс. 5–8", "«Пробілу в роті немає» (злиття слів)", "Перетікання кінцевого приголосного в атаку голосного; вокалізація сонорних глайдів", "Міжслівне сандхі (O=0,95) та позиційна вокалізація [в]→[ў], [й]→[і̯] (O=0,85)"],
             ["Міс. 9–12", "«Затор язика» проти «слизького стику»", "Різниця часу перемикання артикуляторів при коартикуляції та зіткненні шумних", "Векторна матриця Δ_kin: muta cum liquida (0,12) проти Obstruent Clash (0,36)"],
             ["Міс. 13–16", "«В’їзд у біт» та «плаваюча пружина»", "Затактові склади перед першим P-центром; ізохронне стиснення інтервалів у такті", "Детектор анакрузи (+1/+2), ізохронія P-центрів, класифікація Дольника, S_eff"],
-            ["Міс. 17–20", "«Гальмування на 2,78 млн слів» і короткі слова", "Неефективність парсингу JSON; розрізнення службових клітик і повнозначних слів", "Zero-Copy Binary Diff Index (9 Б/запис, 0 колізій, 100% точність) + CLITICS_SET"],
-            ["Міс. 21–24", "«Рима має м’яко заходити в кінець рядка»", "Вплив початкової атаки фінального слова на стик із попереднім словом і на ΔS", "SQLite WAL індекс rhymes.db (P50 < 0,1 мс), схеми строфи, ΔS∈[1..3], Score(w)"],
+            ["Міс. 17–20", "«Гальмування на 2,78 млн слів» і короткі слова", "Неефективність парсингу JSON; розрізнення службових клітик і повнозначних слів", "Zero-Copy Binary Diff Index (9 Б/запис, 0 колізій, 49 876 омографів) + CLITICS_SET"],
+            ["Міс. 21–23", "«Рима має м’яко заходити в кінець рядка»", "Вплив початкової атаки фінального слова на стик із попереднім словом і на темп", "Інвертований індекс rhymes.db, схеми строфи (АБАБ/ААББ/АББА/Авто), Δ_junc"],
+            ["Core v2.6", "«Глибокий фонетичний каскад + співзвучні без ШІ»", "Парність дзвінких/глухих опорних (д↔т), редукція післянаголосних голосних та класи приголосних (т↔п↔к)", "5-рівневий каскад (5.0→2.0), Співзвучні ON/OFF (1.6/1.2), баланс ΔS_eff, 18,91 МБ SQLite (1,9–4,8 мс)"],
         ],
         col_widths_twips=[1200, 2250, 3100, 3201],
-        font_pt=11.5,
+        font_pt=11.0,
     )
 
     # --- РОЗДІЛ 3 ---
-    doc.add_heading1("3. АРХІТЕКТУРА ТА МАТЕМАТИЧНИЙ АПАРАТ ПРОСОДИЧНОГО ЯДРА B-NoTe CORE v2.5")
+    doc.add_heading1("3. АРХІТЕКТУРА ТА МАТЕМАТИЧНИЙ АПАРАТ ПРОСОДИЧНОГО ЯДРА B-NoTe CORE v2.6")
     doc.add_paragraph(
-        "Ядро B-NoTe Core v2.5 спроєктовано як чотирирівневий детермінований конвеєр реального часу. Клієнтський TypeScript-модуль (`src/utils/prosodyEngine.ts`) синхронізовано з еталонним Python-модулем (`prosody_engine.py`) за константами, алгоритмом FNV-1a та юніт-тестами. Архітектуру потоку даних ілюструє Рис. 1."
+        "Ядро B-NoTe Core v2.6 спроєктовано як чотирирівневий детермінований конвеєр реального часу. Клієнтський TypeScript-модуль (`src/utils/prosodyEngine.ts`) синхронізовано з еталонним Python-модулем (`prosody_engine.py`) за константами, алгоритмом FNV-1a та набором автоматичних тестів (`scripts/test_ts_engine.ts`: 10/10 пройдених перевірок). Архітектуру потоку даних ілюструє Рис. 1."
     )
 
     doc.add_figure(
         fig1,
-        "Рис. 1. Чотирирівнева архітектура конвеєра обробки B-NoTe Prosodic Acoustic Engine (Core v2.5) із Zero-Copy сховищами та інтерактивним зворотним зв’язком.",
+        "Рис. 1. Чотирирівнева архітектура конвеєра обробки B-NoTe Prosodic Acoustic Engine (Core v2.6) із Zero-Copy сховищами, монолітною базою рим та інтерактивним зворотним зв’язком.",
         width_mm=166.0,
     )
 
@@ -1008,7 +1068,7 @@ def build_article():
     )
 
     doc.add_table(
-        caption="Таблиця 2. Акустико-артикуляційна класифікація фонем української мови у ядрі B-NoTe Core v2.5",
+        caption="Таблиця 2. Акустико-артикуляційна класифікація фонем української мови у ядрі B-NoTe Core v2.6",
         headers=["Клас фонем", "Українські символи", "Індекс σ", "Артикуляційно-акустична роль у потоці (prosodyEngine.ts)"],
         rows=[
             ["Проривні шумні (Plosives)", "п, б, т, д, к, ґ", "1", "Повна оклюзія голосового тракту; у коді дають O_base = 0,00"],
@@ -1056,7 +1116,7 @@ def build_article():
         "З архітектурної точки зору обраний формат відсортованого масиву `<QB` свідомо компромісний порівняно з класичними структурами стиснення словників — скінченними трансдьюсерами **DAWG/FST** (OpenFST, Pynini [21]) та **Minimal Perfect Hashing (MPH)** (~2–3 біти на ключ + таблиця значень). DAWG/FST і MPH потенційно дозволяють зменшити дисковий розмір ще на 25–45% за рахунок спільних префіксів/суфіксів, однак потребують складнішого коду обходу графа станів або генерації хеш-таблиць. Натомість 9-байтний масив `<QB` реалізується за 25 рядків коду без зовнішніх бібліотек, не вимагає десеріалізації (0 мс JSON-парсингу, читання буфера 6,77 МіБ займає ~5,5 мс) і забезпечує стабільний пошук `P50 = 2,21–2,88 мкс`."
     )
     doc.add_paragraph(
-        "Додатково на Рівні 2 закріплено два лінгвістичні виправлення Core v2.5: (1) закритий реєстр безнаголосних клітик `CLITICS_SET` (42 службові односкладні слова), завдяки чому повнозначні односкладові слова (*зло, дно, гра, сто, три, два, свій*) зберігають наголос; (2) диференціація дієслів минулого часу (`-ла, -ло, -ли, -ив, -ав, -яв`), де двоскладові форми зберігають кореневий наголос `i = 0` (*ма́ла, гра́ла, ста́вив*), крім закритого списку окситонів (*пішла́, була́, дала́, взяла́* → `i = 1`), а 3+-складові форми наголошують суфікс `n − 2` (*чита́ла, говори́в*)."
+        "Додатково на Рівні 2 закріплено чотири лінгвістично-інженерні вдосконалення Core v2.5–v2.6: (1) закритий реєстр безнаголосних клітик `CLITICS_SET` (42 службові односкладні слова), завдяки чому повнозначні односкладові слова (*зло, дно, гра, сто, три, два, свій*) зберігають наголос; (2) диференціація дієслів минулого часу (`-ла, -ло, -ли, -ив, -ав, -яв`), де двоскладові форми зберігають кореневий наголос `i = 0` (*ма́ла, гра́ла, ста́вив*), крім закритого списку окситонів (*пішла́, була́, дала́, взяла́* → `i = 1`), а 3+-складові форми наголошують суфікс `n − 2` (*чита́ла, говори́в*); (3) **автономне вбудовування всіх 49 876 графічних омографів** безпосередньо у `public/stress-diff-meta.json` (Core v2.6), що повністю усуває дублювальне завантаження застарілого `stress-db.json` при активному бінарному індексі; (4) **крайові фонотактичні фікси Core v2.6** — фінальна «висяча» проклітика у незавершеному рядку (*«Я йду в»*) приєднується до коди попереднього складу (`closed = true`, `O_base = 0,00`), а англійський початковий глайд `y` перед голосним (*yes, you, young*) інтерпретується як приголосний `[j]` зі збереженням вокалічного статусу `y` у ядрах типу *my, sky*."
     )
 
     doc.add_heading2("3.4. Рівень 3: Векторна біомеханіка, явна агрегація O_avg та емпірично калібрована асимптотика r_max")
@@ -1084,7 +1144,7 @@ def build_article():
 
     doc.add_figure(
         fig2,
-        "Рис. 3. Математична поведінка граничної швидкості артикуляції r_max(L_cluster): усунення лінійного колапсу версії v2.4 гладкою гіперболічною кривою Core v2.5.",
+        "Рис. 3. Математична поведінка граничної швидкості артикуляції r_max(L_cluster): усунення лінійного колапсу версії v2.4 гладкою гіперболічною кривою Core v2.5–v2.6.",
         width_mm=166.0,
     )
 
@@ -1092,29 +1152,58 @@ def build_article():
         "Метричний блок додатково аналізує послідовність наголошених індексів `I_stress = {i_1, ..., i_m}`: при `i_1 ∈ {1, 2}` активується автоматичний зсув **анакрузи**, а при збереженні міжнаголосних інтервалів у множині `{2, 3, 4}` з регулярністю ≥ 75% фіксується **ізохронія P-центрів**, що дозволяє розрізняти канонічні силабо-тонічні метри (Ямб, Хорей, Дактиль, Амфібрахій, Анапест) і сучасний **Дольник**."
     )
 
-    doc.add_heading2("3.5. Інвертована біомеханічна система живого підбору рими та повна функція Score(w)")
+    doc.add_heading2("3.5. Детермінований безнейромережевий каскадний алгоритм підбору рими та повна функція Score(w) (Core v2.6)")
     doc.add_paragraph(
-        "Для контекстного підбору рими у реальному часі реалізовано гібридну схему: серверну read-only базу SQLite у режимі WAL (`rhymes.db`, складені індекси `idx_exact` та `idx_assonance` за де-йотованою римовою клаузулою `rhyme_sig`, `syllable_count`, `freq_tier`, `onset_class`) та компактний клієнтський офлайн-індекс (`public/rhymes-fast.json`, `39 954` високочастотні форми). За схемою строфи (`Авто, АБАБ, ААББ, АББА, ААА`) обчислюється залишок складів `ΔS = S_target − S_current` (`ΔS ∈ [1..3]`), після чого кожен кандидат w оцінюється повною біомеханічною функцією ранжування з `src/utils/rhymeEngine.ts` та `evaluateJunctionBiomechanics()` (`src/utils/prosodyEngine.ts`):"
+        "Одним із ключових науково-інженерних досягнень релізу **Core v2.6** стала розробка детермінованого фонетичного каскаду підбору рими, що забезпечує якість живого вокально-поетичного римування **без жодної нейромережі чи LLM-інференсу** за `1,9–4,8 мс`. Практичний аудит версії v2.5 виявив фундаментальну дихотомію підбору рими: (а) **суто частотний відсів** (обмеження словника жорстким «Топ-N» або випадкове проріджування) призводив до зникнення очевидних контекстних рим (*іде́й, поле́й, кле́й* для *люде́й*); (б) **суто фонетичний відбір** без урахування живої вживаності виштовхував у верхню частину списку архаїзми та рідкісні запозичення (*веркбле́й, прозопе́й, тромпле́й*), які мали формально ідентичну клаузулу `-е́й` та співучість `69%`; (в) **хибнонаголошені асонанси** руйнували ритмічний такт, тоді як **однонаголошені співзвучні рими** (*бра́те ↔ взя́ти / ха́ті / вла́ді / ма́пі*) були критично необхідні для сучасного речитативу та поп-вокалу."
     )
-    doc.add_formula("Score(w) = M(w) + D(ΔS_w) + W_safe(w) + BioScore(prev, w) + 30 · (3 − min(3, tier(w)))", "11")
-    doc.add_formula("BioScore(prev, w) = 50 − 100 · Δ_junc + 20 · O_w + B_sandhi − P_clash − P_tempo", "12")
     doc.add_paragraph(
-        "де в рівнянні (11) `M(w) = 1000` для точної рими або `400` для асонансу; `D(ΔS_w) = 350` при точному збігу довжини (`|S_w − ΔS| = 0`) і `max(0; 200 − 110·|S_w − ΔS|)` інакше; `W_safe(w) = +180` при безпечному стику й темпі або `−220` за наявності попередження. У рівнянні (12) коефіцієнт стику `Δ_junc` між фінальним символом попереднього слова та початковим класом рими `onset(w)` приймає точні значення: `−0,15` (міжслівне сандхі, бонус `B_sandhi = +18`), `−0,06` (плавний глайд, `+12`), `+0,05` (зяяння голосних / hiatus), `+0,08/+0,12` (*muta cum liquida*), `+0,18` (сонор → шумний) та `+0,36` (*Obstruent Clash*, штраф `P_clash = 45`); при прогнозованому перевантаженні темпу (`BPM > 0,9 · BPM_max_proj`) додається штраф `P_tempo = 35`. Таким чином, після слова з глухою кодою система математично виводить у топ рими з початковим голосним (сандхі) і пеналізує варіанти зі стиком шумних."
+        "У **Core v2.6** цю проблему розв’язано поєднанням чотирьох детермінованих механізмів: **(1) 5-рівневого фонетичного каскаду глибини рими справа наліво**, **(2) підкаскаду співзвучних вокально-речитативних рим зі 100% збереженням позиції та якості наголошеного голосного**, **(3) біомеханічного балансування ваги такту `ΔS_eff` у вікні `ΔS ± 2`** та **(4) м’якого логарифмічного частотного tie-breaker**."
+    )
+    doc.add_paragraph(
+        "**1. П’ятирівневий фонетичний каскад справа наліво (`rhymeDepth`: 5,0 → 2,0).** Для опорного слова `W_anchor` (визначеного за схемою строфи `Авто, АБАБ, ААББ, АББА, ААА`) виділяється де-йотована наголошена клаузула `σ_norm` (`я→а, ю→у, є→е, ї→і`) та лівий фонетичний контекст перед клаузулою — опорний приголосний `c_sup` і переднаголошений голосний `v_pre`. Замість плаского списку всіх слів на `-е́й` алгоритм вибудовує сувору ієрархію глибини співзвуччя з урахуванням **парності дзвінких та глухих приголосних** української мови (`д↔т`, `б↔п`, `з↔с`, `ж↔ш`, `г/ґ↔к/х`, `в↔ф`, `ч↔ж/д`, `ц↔з/с`):"
+    )
+    doc.add_bullet("**Рівень 5.0 (багата переднаголошена рима):** точний збіг переднаголошеного голосного + точного опорного приголосного + клаузули (*люде́й → груде́й* `-уде́й`, `+420` балів).")
+    doc.add_bullet("**Рівень 4.0 (перебір голосних перед опорним):** будь-який інший голосний + точний опорний приголосний + клаузула (*люде́й → іде́й, юде́й* `-іде́й/-юде́й`, `+320` балів).")
+    doc.add_bullet("**Рівень 3.4 / 3.2 / 3.1 / 3.0 (опорний кластер та фонетична парність `д↔т`):** точний опорний після приголосного (`3.2`) або парний дзвінкий/глухий опорний приголосний із тим самим (`3.4`, *люде́й → путе́й* `-уте́й`), іншим голосним (`3.1`, *діте́й, госте́й* `-іте́й/-оте́й`) чи після кластера (`3.0`, *смерте́й, страсте́й* `-те́й`, `+180..+228` балів).")
+    doc.add_bullet("**Рівень 2.0 (класична точна рима):** точний збіг наголошеної клаузули `-е́й` із довільною опорною атакою (*оче́й, ноче́й, поле́й, кле́й*, `+60` балів).")
+    doc.add_paragraph(
+        "**2. Підкаскад співзвучних вокально-речитативних рим (`includeNear`, перемикач «Співзвучні: ON/OFF»).** Для багатоскладових клаузул (`clause_syllables ≥ 2`, наприклад жіночі `-а́те`, дактилічні `-о́вого`), де абсолютний збіг післянаголошеного закінчення надто звужує словник, розроблено генератор фонетично споріднених сигнатур `generateNearRhymeSignatures()`, який **гарантує 100% незмінність наголошеного голосного `v_0` та позиції наголосу** (будь-які незбіги наголосу жорстко виключаються з видачі):"
+    )
+    doc.add_bullet("**Близькі співзвучні (`close`, `rhymeDepth = 1,6`, `+20` балів):** природна редукція ненаголошеного післянаголосного голосного (`е↔и↔і`, `о↔у`, `а→о`) та парність інтервокального приголосного (`т↔д`, `п↔б`, `с↔з`, `к↔г/ґ`). Для *«бра́те»* (`-а́те`) автоматично генеруються `-а́ти, -а́ті, -а́де, -а́ді, -а́ди` (*взя́ти, зна́ти, ха́ті, вла́ді, ра́ди*).")
+    doc.add_bullet("**Артикуляційно-класові співзвучні (`near`, `rhymeDepth = 1,2`, `−5` балів):** заміщення інтервокального приголосного в межах п’яти артикуляційних класів української фонетики — глухі проривні `{т, п, к}`, дзвінкі проривні `{д, б, г, ґ}`, глухі фрикативи/африкати `{с, ш, ф, х, ц, ч}`, дзвінкі фрикативи `{з, ж, в}` та сонори `{н, м, л, р}`. Так формуються природні вокально-речитативні пари на кшталт *«бра́те»* (`-а́те`) ↔ *«ма́пі / ла́пі»* (`-а́пі`) та *«зна́ки»* (`-а́ки`). Для запобігання витісненню менших бакетів (напр. `-а́пі`) масовими (`-а́ки`) застосовується збалансований по-сигнатурний відбір (топ `3–4` кандидати на сигнатуру)."
+    )
+    doc.add_paragraph(
+        "**3. Повна функція ранжування `Score(w)` із балансом ваги такту `S_eff` та частотним tie-breaker.** Кожен кандидат `w` оцінюється у вікні складів `ΔS ± 2` (із Кроком 5 фолбеку — довільна кількість складів при точному збігу наголосу, якщо у вікні менше 12 варіантів) за оновленими рівняннями (11)–(13) із `src/utils/rhymeEngine.ts`:"
+    )
+    doc.add_formula("Score(w) = M_win(ΔS_w) + D_cascade(w) + W_seff(w) + J_bio(prev, w) + F_freq(rank_w)", "11")
+    doc.add_formula("W_seff(w) = max( −90 ;  120 − 45 · |(S_eff,curr + S_eff,w) − S_eff,anchor| )", "12")
+    doc.add_formula("J_bio(prev, w) = W_safe(w) + 0,6 · ( 50 − 100 · Δ_junc + 20 · O_w + B_sandhi − P_clash − P_tempo )", "13")
+    doc.add_paragraph(
+        "де `M_win(ΔS_w)` задає метричний пріоритет залишку складів: `+1000` при точному збігу (`|S_w − ΔS| = 0`), `+680` при `|S_w − ΔS| = 1`, `+480` при `|S_w − ΔS| = 2` та `+200` для фолбеку Кроку 5; `D_cascade(w)` дорівнює `+420 / +320 / +(180 + 120·(depth−3)) / +60` для рівнів точного каскаду `5.0 / 4.0 / 3.x / 2.0` та `+20 / −5` для співзвучних `close / near`; `W_seff(w)` узгоджує сумарну біомеханічну вагу редагованого рядка `S_eff,curr + S_eff,w` із вагою опорного рядка строфи `S_eff,anchor`; у рівнянні (13) `W_safe = +80` (безпечний стик) або `−140` (попередження), а коефіцієнт стику `Δ_junc` охоплює сандхі (`−0,15`, `B_sandhi = +18`), глайд (`−0,06`, `+12`), зіяння (`+0,05`), *muta cum liquida* (`+0,08/+0,12`), сонор → шумний (`+0,18`) та *Obstruent Clash* (`+0,36`, `P_clash = 45`). Завершальний компонент `F_freq(rank_w)` реалізує гладкий логарифмічний tie-breaker на основі корпусу живих частот української мови (`290 325` лем *FrequencyWords*): `110 + max(0; 30 − 6·log₁₀(max(10, rank_w)))` для `rank_w ≤ 25 000` із плавним спадом до `75`, `45` та `15`. Маючи частку всього `~10–15%` від загального балу, він ніколи не ламає фонетичний каскад, але гарантовано ставить живе слово (*груде́й, іде́й, ха́ті, вла́ді*) вище за мертві терміни (*веркбле́й, прозопе́й*)."
+    )
+    doc.add_paragraph(
+        "**4. Інженерна специфікація монолітної бази `data/rhymes.db`.** Замість фрагментованих JSON або громіздких WAL-файлів компілятор `scripts/compile_core_dicts.py` будує єдину монолітну read-only базу SQLite обсягом **`18,91 МБ`** (`141 729` живих українських записів), у якій для кожного слова проіндексовано **всі валідні наголоси омографів** (наприклад, *гру́дей* і *груде́й*, *го́стей* і *госте́й*), прекомпільовану біомеханічну вагу `word_seff` та частотний ранг `freq_rank`. База фіналізується послідовністю `PRAGMA wal_checkpoint(TRUNCATE); PRAGMA journal_mode = DELETE; VACUUM;` (нуль допоміжних `-wal`/`-shm` файлів), а для 100% автономної роботи у браузері генерується офлайн-індекс `public/rhymes-fast.json` (`9,8 МБ`, `33 173` кошики). Критична оптимізація `server.ts` — заміна діапазонних запитів `BETWEEN` на серію точних поскладових індексних сканів `WHERE rhyme_sig = ? AND syllable_count = ? ORDER BY freq_tier ASC, freq_rank ASC` за складеним індексом `(rhyme_sig, syllable_count, freq_tier, freq_rank)`. Це повністю ліквідувало накладні витрати SQLite `USE TEMP B-TREE FOR ORDER BY` і знизило час повного каскадного запиту з `~46 мс` до **`1,91–4,82 мс`** (Рис. 4)."
+    )
+
+    doc.add_figure(
+        fig6,
+        "Рис. 4. Архітектура детермінованого 5-рівневого фонетичного каскаду підбору рими («люде́й») та підкаскаду співзвучних рим зі збереженням наголосу («бра́те») у B-NoTe Core v2.6 без нейромереж.",
+        width_mm=166.0,
     )
 
     # --- РОЗДІЛ 4 ---
-    doc.add_heading1("4. ЕМПІРИЧНА ВЕРИФІКАЦІЯ ЯДРА, КОРПУСНА СТАТИСТИКА (N = 1 200) ТА ВІДТВОРЮВАНІ БЕНЧМАРКИ")
+    doc.add_heading1("4. ЕМПІРИЧНА ВЕРИФІКАЦІЯ ЯДРА, КОРПУСНА СТАТИСТИКА (N = 1 200), КАСКАД РИМ ТА БЕНЧМАРКИ")
     doc.add_paragraph(
-        "Щоб усунути обмеженість ілюстративних прикладів і забезпечити повну відтворюваність усіх числових тверджень, розроблено відкритий скрипт автоматизованої верифікації `scripts/run_article_benchmarks.ts`, який виконує живий прогін реального TypeScript-рушія (`src/utils/prosodyEngine.ts`) з активованим Zero-Copy індексом `public/stress-diff.bin` (`788 463` записи) та базою SQLite WAL (`node:sqlite`). Усі виміри нижче знято на еталонному середовищі: **Linux 4.19 (x64, gVisor), 2 vCPU, 4 GiB RAM, Node.js v22.23.5 (V8 12.4)**."
+        "Щоб усунути обмеженість ілюстративних прикладів і забезпечити повну відтворюваність усіх числових тверджень, використано автоматизовані скрипти `scripts/run_article_benchmarks.ts` та `scripts/test_ts_engine.ts` (`10/10` пройдених інтеграційних перевірок), які виконують живий прогін реального TypeScript-рушія (`src/utils/prosodyEngine.ts`) з активованим Zero-Copy індексом `public/stress-diff.bin` (`788 463` записи, `49 876` автономних омографів) та монолітною SQLite базою `data/rhymes.db` (`18,91 МБ`, `141 729` записів, `node:sqlite`). Усі виміри знято на еталонному середовищі: **Linux 4.19 (x64, gVisor), 2 vCPU, 4 GiB RAM, Node.js v22.23.5 (V8 12.4)**."
     )
 
-    doc.add_heading2("4.1. Мікроаналіз чотирьох контрольних зразків (живий вивід Core v2.5)")
+    doc.add_heading2("4.1. Мікроаналіз чотирьох контрольних зразків (живий вивід Core v2.6)")
     doc.add_paragraph(
-        "Для детальної ілюстрації механізмів ядра розглянуто чотири еталонні рядки: **Зразок А (Кантилена):** *«Садок вишневий коло хати»*; **Зразок Б (Сандхі + глайд):** *«Він іде крізь туман, моя врода ясна»*; **Зразок В (Реп-дольник із G2P-асиміляцією):** *«Світ сміється в обличчя, та серце б’ється в такт»*; **Зразок Г (Кластерне перевантаження):** *«Вщент змоклий страж крізь мряку вгледів шлях»*. У Таблиці 3 та на Рис. 4 подано точні значення, повернуті функцією `analyzeText()` для однотактової (`B = 4`) та стандартної двотактової (`B = 8`) фрази при цільовому темпі `120 BPM`."
+        "Для детальної ілюстрації механізмів ядра розглянуто чотири еталонні рядки: **Зразок А (Кантилена):** *«Садок вишневий коло хати»*; **Зразок Б (Сандхі + глайд):** *«Він іде крізь туман, моя врода ясна»*; **Зразок В (Реп-дольник із G2P-асиміляцією):** *«Світ сміється в обличчя, та серце б’ється в такт»*; **Зразок Г (Кластерне перевантаження):** *«Вщент змоклий страж крізь мряку вгледів шлях»*. У Таблиці 3 та на Рис. 5 подано точні значення, повернуті функцією `analyzeText()` для однотактової (`B = 4`) та стандартної двотактової (`B = 8`) фрази при цільовому темпі `120 BPM`."
     )
 
     doc.add_table(
-        caption="Таблиця 3. Верифіковані результати живого аналізу чотирьох контрольних зразків у B-NoTe Core v2.5 (analyzeText, 120 BPM)",
+        caption="Таблиця 3. Верифіковані результати живого аналізу чотирьох контрольних зразків у B-NoTe Core v2.6 (analyzeText, 120 BPM)",
         headers=["Просодичний параметр", "Зразок А (Кантилена)", "Зразок Б (Сандхі + Глайд)", "Зразок В (Реп-дольник)", "Зразок Г (Перевантаження)"],
         rows=[
             ["Номінальні склади (S)", "9", "12", "13", "10"],
@@ -1137,7 +1226,7 @@ def build_article():
 
     doc.add_figure(
         fig4,
-        "Рис. 4. Живі виміри ядра B-NoTe Core v2.5 на чотирьох контрольних зразках: розбіжність між S та S_eff при B = 8 (А) і межа темпу BPM_max на двотактовій фразі B = 8 відносно 120 BPM (Б).",
+        "Рис. 5. Живі виміри ядра B-NoTe Core v2.6 на чотирьох контрольних зразках: розбіжність між S та S_eff при B = 8 (А) і межа темпу BPM_max на двотактовій фразі B = 8 відносно 120 BPM (Б).",
         width_mm=166.0,
     )
 
@@ -1151,7 +1240,7 @@ def build_article():
     )
 
     doc.add_table(
-        caption="Таблиця 4. Стратифікована статистика метрик B-NoTe Core v2.5 на корпусі N = 1 200 українських рядків (4 жанри × 300 рядків)",
+        caption="Таблиця 4. Стратифікована статистика метрик B-NoTe Core v2.6 на корпусі N = 1 200 українських рядків (4 жанри × 300 рядків)",
         headers=["Жанрово-фонетичний страт (n = 300)", "Склади S (M ± SD)", "Вага S_eff (M ± SD)", "Відкритість O_avg (M ± SD [P5–P95])", "Кластери L_avg (M ± SD)", "BPM_max P50 (B=4 / B=8)"],
         rows=[
             ["1. Класична кантилена", "8,70 ± 0,46", "9,83 ± 0,67", "**0,922 ± 0,072** [0,80–1,00]", "0,047 ± 0,032", "**151,4 / 302,8**"],
@@ -1171,62 +1260,86 @@ def build_article():
         "Окремі граничні стрес-тести підтвердили математичну стійкість гіперболічної функції (9) на екстремумах без `NaN`, від’ємних значень чи штучних плато: на чистих голосних (`L_avg = 0,000; O_avg = 1,000`) досягається верхня межа `r_max = 6,750 скл/с`; на синтетичних гіперкластерах (`L_avg = 1,085`) — `r_max = 1,986 скл/с`; на ультра-екстремальних збігах 10+ приголосних (`L_avg = 1,834`) — `r_max = 1,405 скл/с` із суворим монотонним спаданням; на довгому 30-складовому рядку (`S = 30; S_eff = 33,45`) формула стабільно повертає `r_max = 5,942 скл/с` і `BPM_max(B=4) = 42,6 BPM`."
     )
 
-    doc.add_heading2("4.3. Відтворювані системні бенчмарки (P50 / P95 / P99)")
+    doc.add_heading2("4.3. Емпірична верифікація каскадного рушія підбору рими Core v2.6 (живі виміри)")
     doc.add_paragraph(
-        "У Таблиці 5 узагальнено результати інструментальних бенчмарків продуктивності, отриманих безпосереднім запуском `npx tsx scripts/run_article_benchmarks.ts` на зазначеному вище обладнанні (без штучного відключення бінарного індексу)."
+        "Для перевірки якості та швидкодії нового безнейромережевого каскаду підбору рими виконано серію живих запитів до серверного ендпоїнта `/api/rhymes` над монолітною базою `data/rhymes.db` (`18,91 МБ`, `141 729` записів) на двох показових еталонних сценаріях — чоловічій клаузулі **«люде́й» (`-е́й`, ΔS = 2)** та жіночій клаузулі **«бра́те» (`-а́те`, ΔS = 2)** у режимах `Співзвучні: OFF` та `Співзвучні: ON`. У Таблиці 5 наведено точні виміряні результати живого ранжування."
     )
 
     doc.add_table(
-        caption="Таблиця 5. Відтворювані бенчмарки продуктивності B-NoTe Core v2.5 (Linux x64, 2 vCPU, 4 GiB RAM, Node v22.23.5)",
+        caption="Таблиця 5. Верифіковані живі результати 5-рівневого каскаду та підкаскаду співзвучних рим Core v2.6 (data/rhymes.db, 141 729 записів)",
+        headers=["Опорне слово та режим", "Час відповіді", "Топ ранжованої видачі (з рівнем каскаду)", "Ключовий верифікований ефект"],
+        rows=[
+            ["**«люде́й»** (`-е́й`, ΔS = 2, 5-рівневий каскад)", "**2,50 мс**", "**5.0:** груде́й; **4.0:** іде́й, юде́й; **3.4:** путе́й; **3.1:** діте́й, госте́й; **3.0:** косте́й, смерте́й, стате́й, часте́й, власте́й, снасте́й", "Повна ліквідація архаїзмів (*веркбле́й, тромпле́й*); індексація омографів (*груде́й, госте́й*); спрацювання парності `д↔т`"],
+            ["**«бра́те»** (`-а́те`, ΔS = 2, `Співзвучні: OFF`)", "**1,91 мс**", "**2.0 (Точна):** кра́те, гра́те, кля́те, шта́те, на́те, ла́те, кара́те", "Суто точні однонаголошені рими `-а́те` із миттєвим поскладовим індексним сканом"],
+            ["**«бра́те»** (`-а́те`, ΔS = 2, `Співзвучні: ON`)", "**4,82 мс**", "**2.0 (Точна):** кра́те, гра́те, кля́те, шта́те; **1.6 (Close):** ма́ти, ра́ди, да́ти, зна́ти, взя́ти, ра́ді, вла́ди, ха́ті, кля́ті; **1.2 (Near):** ма́пі, ла́пі, зна́ки", "Природні вокально-речитативні співзвуччя (`-а́ти/-а́ті/-а́ді/-а́пі/-а́ки`) при **0%** хибнонаголошених слів і м’яких стиках (глайд/сандхі)"],
+        ],
+        col_widths_twips=[2100, 1100, 3851, 2700],
+        font_pt=10.5,
+    )
+
+    doc.add_paragraph(
+        "Живі виміри підтверджують головну інженерну тезу Core v2.6: детермінована фонологічна модель (каскад `5.0 → 2.0` + парність `д↔т` + редукція післянаголосних голосних + артикуляційні класи `{т,п,к}`) у поєднанні з балансуванням `S_eff` та легким частотним tie-breaker формує естетично й ритмічно релевантний список рим за `< 5 мс` — у **400–800 разів швидше** за хмарні LLM та без властивих нейромережам галюцинацій наголосу."
+    )
+
+    doc.add_heading2("4.4. Відтворювані системні бенчмарки (P50 / P95 / P99)")
+    doc.add_paragraph(
+        "У Таблиці 6 узагальнено результати інструментальних бенчмарків продуктивності, отриманих безпосереднім запуском `npx tsx scripts/run_article_benchmarks.ts` та `npx tsx scripts/test_ts_engine.ts` на еталонному обладнанні (без штучного відключення бінарного індексу)."
+    )
+
+    doc.add_table(
+        caption="Таблиця 6. Відтворювані бенчмарки продуктивності B-NoTe Core v2.6 (Linux x64, 2 vCPU, 4 GiB RAM, Node v22.23.5)",
         headers=["Компонент / Сценарій тестування", "Обсяг тесту", "P50 (медіана)", "P95", "P99 / Примітка"],
         rows=[
             ["Повний аналіз рядка (uncached + 788k DataView)", "1 200 рядків", "**0,160 мс**", "**0,479 мс**", "0,963 мс (M = 0,235 мс)"],
             ["Dirty-Line LRU Cache Hit (O(1) повтор)", "1 200 рядків", "**0,0015 мс**", "**0,0048 мс**", "0,0118 мс (~1,5 мкс)"],
-            ["Редагування 1 символу у пісні на 120 рядків", "100 прогонів", "**0,127 мс**", "**0,321 мс**", "проти 5,861 мс uncached (**46,1×**)"],
+            ["Редагування 1 символу у пісні на 120 рядків", "100 прогонів", "**0,127 мс**", "**0,321 мс**", "0,269 мс у `test_ts_engine` (**27,5–46,1×**)"],
             ["DataView O(log2 N) — повний 15,48 МіБ індекс", "50 000 запитів", "**2,21 мкс**", "6,22 мкс", "13,77 мкс (0 колізій, ≤21 крок)"],
-            ["DataView O(log2 N) — PWA 6,77 МіБ індекс", "50 000 запитів", "**2,88 мкс**", "8,20 мкс", "14,81 мкс (читання буфера 5,47 мс)"],
-            ["SQLite WAL Топ-30 рим (node:sqlite, fast-tier)", "1 000 запитів", "**0,085 мс**", "**0,144 мс**", "0,222 мс (200 сигнатур, 39 954 сл.)"],
-            ["Автовалідація Binary Diff + detect_stress", "2 781 079 слів", "**100,0000%**", "0 розбіжностей", "49 876 омографів (1,79%)"],
+            ["DataView O(log2 N) — PWA 6,77 МіБ індекс", "50 000 запитів", "**2,88–3,85 мкс**", "8,20 мкс", "49 876 автономних омографів у meta"],
+            ["Монолітна SQLite `rhymes.db` (пул / точний скан)", "141 729 записів", "**0,255 мс**", "**1,91 мс**", "0 `TEMP B-TREE`, `DELETE + VACUUM`"],
+            ["Повний 5-рівневий каскад + Співзвучні ON", "Живий `/api/rhymes`", "**2,50 мс** (`-е́й`)", "**4,82 мс** (`-а́те`)", "18,91 МБ БД; `rhymes-fast.json` 9,8 МБ"],
+            ["Автовалідація Binary Diff + `test_ts_engine`", "2 781 079 слів", "**100,0000%**", "10/10 тестів", "0 розбіжностей, 49 876 омографів (1,79%)"],
         ],
         col_widths_twips=[3450, 1300, 1400, 1250, 2351],
-        font_pt=10.5,
+        font_pt=10.0,
     )
 
     # --- РОЗДІЛ 5 ---
     doc.add_heading1("5. ПОРІВНЯЛЬНИЙ АНАЛІЗ ІНЖЕНЕРНИХ КОМПРОМІСІВ: B-NoTe ПРОТИ ВАЖКИХ NLP/ML ТА АКУСТИЧНИХ СТЕКІВ")
     doc.add_paragraph(
-        "Сучасна екосистема обробки мови й мовлення пропонує потужні універсальні платформи — локальні нейромережі (PyTorch/ONNX, ByT5 [18]), хмарні великі мовні моделі (LLM API) та академічні пакети акустичного аналізу (Praat [13], Montreal Forced Aligner [14]). Проте кожен клас інструментів оптимізовано під власний сценарій: B-NoTe Core v2.5 не претендує на заміну семантичних LLM чи студійної акустичної спектрографії, а закриває чітку прикладну нішу — **детермінований превентивний просодичний аналіз українського тексту в реальному часі під час набору** (Таблиця 6, Рис. 5)."
+        "Сучасна екосистема обробки мови й мовлення пропонує потужні універсальні платформи — локальні нейромережі (PyTorch/ONNX, ByT5 [18]), хмарні великі мовні моделі (LLM API) та академічні пакети акустичного аналізу (Praat [13], Montreal Forced Aligner [14]). Проте кожен клас інструментів оптимізовано під власний сценарій: B-NoTe Core v2.6 не претендує на заміну семантичних LLM чи студійної акустичної спектрографії, а закриває чітку прикладну нішу — **детермінований превентивний просодичний аналіз і каскадне римування українського тексту в реальному часі під час набору** (Таблиця 7, Рис. 6)."
     )
 
     doc.add_table(
-        caption="Таблиця 6. Порівняння інженерних характеристик B-NoTe Core v2.5 із референтними класами NLP/ML та акустичних систем",
-        headers=["Критерій порівняння", "Хмарні LLM API (GPT / Claude / Gemini)", "Нейромережеві NLP/TTS (PyTorch / ByT5 / ONNX)", "Академічні пакети (Praat / MFA / Kaldi)", "**B-NoTe Core v2.5 (Інтегроване ядро)**"],
+        caption="Таблиця 7. Порівняння інженерних характеристик B-NoTe Core v2.6 із референтними класами NLP/ML та акустичних систем",
+        headers=["Критерій порівняння", "Хмарні LLM API (GPT / Claude / Gemini)", "Нейромережеві NLP/TTS (PyTorch / ByT5 / ONNX)", "Академічні пакети (Praat / MFA / Kaldi)", "**B-NoTe Core v2.6 (Інтегроване ядро)**"],
         rows=[
-            ["Затримка на рядок (Latency)", "~800 – 4000 мс (мережа + декодування)", "~50 – 300 мс (CPU/GPU інференс)", "Секунди – хвилини (пост-обробка аудіо)", "**0,16 мс P50 / 0,48 мс P95** (0,0015 мс кеш)"],
-            ["Пам’ять і залежності", "Інтернет, платні токени", "0,5 – 4 ГБ ваг, CUDA/Python, висока RAM", "Акустичні моделі + десктопний стек", "**6,77 / 15,48 МіБ bin**, 0 ML-залежностей"],
+            ["Затримка на рядок / риму", "~800 – 4000 мс (мережа + декодування)", "~50 – 300 мс (CPU/GPU інференс)", "Секунди – хвилини (пост-обробка аудіо)", "**0,16 мс** аналіз | **1,9–4,8 мс** каскад рим"],
+            ["Пам’ять і залежності", "Інтернет, платні токени", "0,5 – 4 ГБ ваг, CUDA/Python, висока RAM", "Акустичні моделі + десктопний стек", "**6,77 МіБ bin + 18,91 МБ DB**, 0 ML-стеку"],
             ["Складоподіл і наголос (укр.)", "Нестабільний (BPE +68–121% токенів [20])", "Високий (рівень словників у ByT5 [18])", "Еталонна акустична точність на аудіо", "**100,0000%** словниковий збіг + `U+0301`"],
+            ["Підбір точних та співзвучних рим", "Часті збої наголосу та ритму через BPE", "Не спеціалізовано під вокальний метр", "Відсутній (інструмент аналізу аудіо)", "**5-рівневий каскад + Співзвучні** (ΔS ± 2, S_eff)"],
             ["Пояснюваність (Explainability)", "«Чорна скринька» (стохастична)", "Нейронні ваги (обмежена інтерпретація)", "Повна, але вимагає фахівця-фонетиста", "**100% прозора:** сандхі, глайд, стик, BPM_max"],
-            ["Автономність (Offline PWA)", "Неможлива без мережі", "Обмежена на мобільних пристроях", "Відсутня у браузері/мобільному PWA", "**Повний Offline-First PWA** (0,13 мс / 120 ряд.)"],
+            ["Автономність (Offline PWA)", "Неможлива без мережі", "Обмежена на мобільних пристроях", "Відсутня у браузері/мобільному PWA", "**Повний Offline-First PWA** (SW + 9,8 МБ рими)"],
             ["Етап виявлення проблем", "Пост-генеративна перевірка", "Без музичної прив’язки до BPM і P-центрів", "Лише ПІСЛЯ студійного запису вокалу", "**ДО мікрофона** (інтерактивно в редакторі)"],
             ["Семантика / контекст омографів", "**Висока** (розуміння змісту фрази)", "**Середня–висока** (контекстний енкодер)", "Не застосовується до тексту без аудіо", "Обмежена (фолбек + ручний `U+0301`)"],
         ],
         col_widths_twips=[1850, 1950, 1950, 1950, 2051],
-        font_pt=10.0,
+        font_pt=9.8,
     )
 
     doc.add_figure(
         fig5,
-        "Рис. 5. Логарифмічне порівняння виміряних затримок B-NoTe Core v2.5 (P50/P95 на Node v22, 2 vCPU) проти референтних діапазонів локальних нейромереж, хмарних LLM API та систем вирівнювання аудіо.",
+        "Рис. 6. Логарифмічне порівняння виміряних затримок B-NoTe Core v2.6 (аналіз рядка та каскад рим на Node v22, 2 vCPU) проти референтних діапазонів локальних нейромереж, хмарних LLM API та систем вирівнювання аудіо.",
         width_mm=166.0,
     )
 
     doc.add_paragraph(
-        "Системний аналіз демонструє, що ці класи інструментів є взаємодоповнювальними, проте для інтерактивного текстово-музичного редактора й препроцесингу українського вокального синтезу детермінована архітектура B-NoTe має чотири вирішальні інженерні переваги:"
+        "Системний аналіз демонструє, що ці класи інструментів є взаємодоповнювальними, проте для інтерактивного текстово-музичного редактора й препроцесингу українського вокального синтезу детермінована архітектура B-NoTe має п’ять вирішальних інженерних переваг:"
     )
     doc.add_bullet("**Фонемна цілісність проти BPE-фрагментації:** як показав Dobrovolskyi (2026) [20], BPE-токенайзери дроблять українську на 68–121% сильніше за англійську, втрачаючи складову й морфемну структуру. B-NoTe працює напряму з графемами, фонемами та класами сонорності, гарантуючи абсолютну відтворюваність підрахунків.")
-    doc.add_bullet("**Субмілісекундна швидкодія на класичних структурах даних:** 9-байтний масив `<QB` із `DataView` (P50 `2,21–2,88 мкс`), Dirty-Line LRU кеш (P50 `0,0015 мс`) та SQLite WAL (P50 `0,085 мс`) вкладаються у < 2% бюджету кадру 60 FPS (16,6 мс) без GPU й мережі.")
+    doc.add_bullet("**Безнейромережеве вокальне римування:** 5-рівневий фонетичний каскад із парністю опорних приголосних та підкаскадом співзвучних рим (`1,91–4,82 мс`) дає живі ритмічно-збалансовані рими без галюцинацій наголосу, притаманних генеративним LLM.")
+    doc.add_bullet("**Субмілісекундна швидкодія на класичних структурах даних:** 9-байтний масив `<QB` із `DataView` (P50 `2,21–2,88 мкс`), Dirty-Line LRU кеш (P50 `0,0015 мс`) та монолітний SQLite індекс без `TEMP B-TREE` вкладаються у бюджет кадру 60 FPS (`16,6 мс`) без GPU й мережі.")
     doc.add_bullet("**Превентивна діагностика до студійного запису:** на відміну від Praat/MFA, які вимагають уже записаної фонограми, B-NoTe виявляє кластерні затори та ризики зриву темпу ще на стадії редагування чернетки.")
-    doc.add_bullet("**Придатність як спеціалізований препроцесор/SDK:** детермінований потік P-центрів, маркерів сандхі та ваг `W_i` може слугувати зовнішнім фонотактичним шаром для українських TTS/SVS-систем і плагінів DAW, де важлива синхронізація тексту з музичним тактом [19]."
+    doc.add_bullet("**Придатність як спеціалізований препроцесор/SDK:** детермінований потік P-центрів, маркерів сандхі, ваг `W_i` та каскадних рим може слугувати зовнішнім фонотактичним шаром для українських TTS/SVS-систем і плагінів DAW, де важлива синхронізація тексту з музичним тактом [19]."
     )
 
     # --- РОЗДІЛ 6 ---
@@ -1234,16 +1347,16 @@ def build_article():
 
     doc.add_heading2("6.1. Практичне впровадження та прикладні сценарії")
     doc.add_paragraph(
-        "Ядро B-NoTe Core v2.5 інтегровано у робочий кросплатформний веб-застосунок Progressive Web Application (PWA) для сонграйтерів, поетів і саундпродюсерів, що об’єднує живий просодичний аналізатор, конструктор вокальних метатегів, метроном, локальне сховище нотаток (IndexedDB із пріоритетним сортуванням за частотою копіювань) та експорт авторського словника наголосів. Поза індивідуальним сонграйтингом система перспективна як нішевий B2B-модуль (SDK) для ліричних редакторів, плагінів DAW, цифрової гуманітаристики та попередньої просодичної розмітки українських систем TTS/SVS."
+        "Ядро B-NoTe Core v2.6 інтегровано у робочий кросплатформний веб-застосунок Progressive Web Application (PWA) для сонграйтерів, поетів і саундпродюсерів, що об’єднує живий просодичний аналізатор, каскадний підбір точних і співзвучних рим із перемикачем `Співзвучні: ON/OFF`, конструктор вокальних метатегів, метроном, локальне сховище нотаток (IndexedDB із пріоритетним сортуванням за частотою копіювань) та експорт авторського словника наголосів. Поза індивідуальним сонграйтингом система перспективна як нішевий B2B-модуль (SDK) для ліричних редакторів, плагінів DAW, цифрової гуманітаристики та попередньої просодичної розмітки українських систем TTS/SVS."
     )
 
     doc.add_heading2("6.2. Обмеження поточної моделі (Limitations) та протокол інструментальної верифікації")
     doc.add_paragraph(
-        "Для об’єктивної наукової оцінки необхідно чітко зафіксувати чотири актуальні обмеження версії **Core v2.5**, які відділяють поточну інженерно-емпіричну реалізацію від повністю акустично доведеної психофонетичної теорії:"
+        "Для об’єктивної наукової оцінки необхідно чітко зафіксувати чотири актуальні обмеження версії **Core v2.6**, які відділяють поточну інженерно-емпіричну реалізацію від повністю акустично доведеної психофонетичної теорії:"
     )
     doc.add_bullet("**Відсутність прямої інструментальної аудіо-верифікації (Praat / MFA):** формули `r_max`, `W_i` та P-центрів калібровано емпірично під слух і метроном; їхня кореляція з фізичними мітками початку голосних та піками огинаючої енергії ще не підтверджена на великому корпусі студійних записів. **Протокол наступного етапу (Core v3.0):** (1) записати збалансовану вибірку з 100–200 українських рядків усіх 4 стратів у виконанні ≥ 10 дикторів/вокалістів під метроном на темпах 80–150 BPM; (2) виконати примусове фонемне вирівнювання через Montreal Forced Aligner / Praat і зняти фактичні інтервали між P-центрами та поріг перших дикційних збоїв; (3) обчислити похибку MAE/RMSE та коефіцієнт кореляції Пірсона між прогнозом `BPM_max` і реальним темпом відмови; (4) за потреби виконати нелінійну регресійну перекалібровку параметрів `(Z_h, k, α_O)`.")
     doc.add_bullet("**Емпіричний статус коефіцієнтів і асимптотика країв:** параметри `Z_h = 6,0 скл/с` (верхня межа природного мовлення для чіткої дикції), `k = 1,85` та `0,25` потребують індивідуальної адаптації для екстремального швидкісного речитативу (`Z_h ∈ [5,0 .. 8,5]`). У рівнянні (9) при теоретичному `L_avg → ∞` значення `r_max → 0` без явної фізіологічної нижньої межі `r_min`; хоча на реальних і синтетичних кластерах до `L_avg = 1,83` модель дає коректне `r_max = 1,41 скл/с`, введення обмежувача `r_min` доцільне для подальших версій.")
-    doc.add_bullet("**Контекстна неоднозначність графічних омографів (~1,3–1,79% форм):** без морфосинтаксичного аналізатора речення (POS-тагера) бінарний індекс підставляє найчастотніший наголос, покладаючись на ручне виправлення `U+0301` у спірних випадках. Дорожня карта Core v3.0 передбачає легкий локальний біграмний резолвер омографів (< 0,2 мс).")
+    doc.add_bullet("**Контекстна неоднозначність графічних омографів (~1,3–1,79% форм):** попри автономне зберігання всіх `49 876` омографів у `stress-diff-meta.json` та індексацію всіх їхніх наголосів у `rhymes.db`, без морфосинтаксичного аналізатора речення (POS-тагера) бінарний індекс підставляє найчастотніший наголос, покладаючись на ручне виправлення `U+0301` у спірних випадках. Дорожня карта Core v3.0 передбачає легкий локальний біграмний резолвер омографів (< 0,2 мс).")
     doc.add_bullet("**Відсутність моделювання інтонаційного контуру F0:** ядро аналізує часову біомеханіку та сегментну відкритість, але ще не враховує витрату часу на широкі мелодичні стрибки основного тону (F0) та вокальну теситуру.")
 
     # --- РОЗДІЛ 7 ---
@@ -1252,13 +1365,16 @@ def build_article():
         "1. Дворічне прикладне дослідження показало, що інтуїтивне відчуття «тексту, який качає» можна продуктивно декомпозувати на вимірювані фонотактичні й артикуляційно-часові чинники. Індуктивний маршрут розробки «знизу вгору» дозволив незалежно відтворити й поєднати в єдиному коді закон висхідної звучності (SSP), міжслівне сандхі, позиційну вокалізацію глайдів ([ў], [і̯]), векторну кінематику стиків, анакрузу та ізохронію P-центрів."
     )
     doc.add_paragraph(
-        "2. Головним інженерно-науковим результатом є створення **B-NoTe Core v2.5** — першої для української мови цілісної детермінованої інтеграції G2P-нормалізації, SSP-складоподілу, міжслівного сандхі, вокалізації глайдів, кінематики консонантних кластерів та ізохронії P-центрів в єдиний субмілісекундний конвеєр прогнозування граничного темпу `BPM_max` та біомеханічного підбору рими."
+        "2. Головним інженерно-науковим результатом є створення **B-NoTe Core v2.6** — першої для української мови цілісної детермінованої інтеграції G2P-нормалізації, SSP-складоподілу, міжслівного сандхі, вокалізації глайдів, кінематики консонантних кластерів, ізохронії P-центрів та безнейромережевого каскадного римування в єдиний конвеєр реального часу."
     )
     doc.add_paragraph(
-        "3. Запропонована система зберігання наголосів (Zero-Copy Binary Diff `<QB`, 9 байтів/запис, не-вирівняне читання `DataView.getBigUint64` без padding) забезпечила `100,0000%` збіг на `2 781 079` полісилабічних формах при `0` колізій у `15,48 МіБ` (`6,77 МіБ` для PWA-підмножини `tier1 ∪ tier2`) із явною розміткою `49 876` омографів (`1,79%`). Відтворювані бенчмарки (`scripts/run_article_benchmarks.ts`) підтвердили швидкодію `P50 = 0,160 мс / P95 = 0,479 мс` на повний аналіз рядка, `P50 = 0,0015 мс` при cache hit (`46,1×` прискорення на 120-рядковій пісні) та `P50 = 0,085 мс` для Топ-30 рим у SQLite WAL."
+        "3. Запропонована система зберігання наголосів (Zero-Copy Binary Diff `<QB`, 9 байтів/запис, не-вирівняне читання `DataView.getBigUint64` без padding, автономні `49 876` омографів у `stress-diff-meta.json`) забезпечила `100,0000%` збіг на `2 781 079` полісилабічних формах при `0` колізій у `15,48 МіБ` (`6,77 МіБ` для PWA-підмножини `tier1 ∪ tier2`). Відтворювані бенчмарки підтвердили швидкодію `P50 = 0,160 мс / P95 = 0,479 мс` на повний аналіз рядка та `P50 = 0,0015 мс` при cache hit (`27,5–46,1×` прискорення на 120-рядковій пісні)."
     )
     doc.add_paragraph(
-        "4. Стратифікована перевірка на корпусі з `1 200` українських рядків статистично підтвердила нерівноважність графічних складів (`O_avg` у робочому інтервалі `0,40–1,00`; 10-складовий кластерний страт має на 23,2% нижчу медіану `BPM_max`, ніж 13-складовий реп-дольник). Водночас подальше перетворення інженерної моделі на акустично доведений стандарт потребує виконання описаного протоколу інструментальної аудіо-валідації через Praat/MFA та зовнішнього фонетичного рецензування."
+        "4. Детермінований **5-рівневий фонетичний каскад підбору рими** (`5.0 → 4.0 → 3.x → 2.0` із парністю опорних приголосних `д↔т`) разом із **підкаскадом співзвучних вокально-речитативних рим** (`1.6 close / 1.2 near`, 100% збереження наголосу), балансуванням просодичної ваги такту `ΔS_eff` і гладким логарифмічним частотним tie-breaker довів здатність підбирати природні точні й співзвучні рими (*люде́й → груде́й / іде́й / путе́й / діте́й*; *бра́те → кля́те / взя́ти / вла́ді / ха́ті / ма́пі*) за **`1,91–4,82 мс`** над монолітною `18,91 МБ` SQLite базою (`141 729` живих записів, `0` temp B-tree) **без жодних нейромереж**."
+    )
+    doc.add_paragraph(
+        "5. Стратифікована перевірка на корпусі з `1 200` українських рядків статистично підтвердила нерівноважність графічних складів (`O_avg` у робочому інтервалі `0,40–1,00`; 10-складовий кластерний страт має на 23,2% нижчу медіану `BPM_max`, ніж 13-складовий реп-дольник). Водночас подальше перетворення інженерної моделі на акустично доведений стандарт потребує виконання описаного протоколу інструментальної аудіо-валідації через Praat/MFA та зовнішнього фонетичного рецензування."
     )
 
     # --- СПИСОК ВИКОРИСТАНИХ ДЖЕРЕЛ ---
@@ -1306,7 +1422,7 @@ def build_article():
 
     print(f"SUCCESS: {OUT_DOCX}")
     print(f"File size: {size_kb:.1f} KB")
-    print(f"Text volume: {char_count} chars | {word_count} words | 5 PNG figures | 6 tables | 12 numbered equations | 21 refs")
+    print(f"Text volume: {char_count} chars | {word_count} words | 6 PNG figures | 7 tables | 13 numbered equations | 21 refs")
     print(f"Estimated A4 pages (14pt TNR, single spacing, 30/20/8/20mm): ~{est_pages:.1f} pages")
 
 

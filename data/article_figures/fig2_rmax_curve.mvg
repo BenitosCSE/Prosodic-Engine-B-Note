@@ -17,11 +17,11 @@ text 600.0,48.0 'ЕВОЛЮЦІЯ МОДЕЛІ ГРАНИЧНОЇ ШВИДКОС
 pop graphic-context
 push graphic-context
 font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
-font-size 13
+font-size 12.6
 fill '#4B5563'
 stroke 'none'
 text-align center
-text 600.0,72.0 'Лінійний колапс моделі v2.4 (L ≥ 0,714) проти гладкої гіперболічної асимптотики Core v2.5 (Z_h = 6,0 скл/с, k = 1,85)'
+text 600.0,72.0 'Лінійний колапс моделі v2.4 (L ≥ 0,714) проти гладкої гіперболічної асимптотики Core v2.5–v2.6 (Z_h = 6,0 скл/с, k = 1,85)'
 pop graphic-context
 push graphic-context
 fill '#FEE2E2'
@@ -388,7 +388,7 @@ font-size 13
 fill '#111827'
 stroke 'none'
 text-align left
-text 738.0,227.0 'Core v2.5 (відкриті склади, O = 0,85)'
+text 738.0,227.0 'Core v2.6 (відкриті склади, O = 0,85)'
 pop graphic-context
 push graphic-context
 fill 'none'
@@ -402,7 +402,7 @@ font-size 13
 fill '#111827'
 stroke 'none'
 text-align left
-text 738.0,257.0 'Core v2.5 (нейтральна відкритість, O = 0,50)'
+text 738.0,257.0 'Core v2.6 (нейтральна відкритість, O = 0,50)'
 pop graphic-context
 push graphic-context
 fill 'none'

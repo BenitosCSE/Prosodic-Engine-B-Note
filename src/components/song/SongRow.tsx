@@ -95,6 +95,7 @@ const SongRow: React.FC<SongRowProps> = ({
   const [manualRhymeTrigger, setManualRhymeTrigger] = useState(false);
   const [insertWithAccent, setInsertWithAccent] = useState(settings.showStressHighlight);
   const [excludeVerbs, setExcludeVerbs] = useState(false);
+  const [includeNear, setIncludeNear] = useState(true);
   const [rhymeQueryTimeMs, setRhymeQueryTimeMs] = useState(0);
   const [rhymeSource, setRhymeSource] = useState<'sqlite' | 'offline'>('offline');
   const [activeDeltaS, setActiveDeltaS] = useState(2);
@@ -195,12 +196,14 @@ const SongRow: React.FC<SongRowProps> = ({
         rhymeSignature: anchorLineInfo.rhymeSignature,
         anchorWord: anchorLineInfo.anchorWord,
         deltaS: effectiveDeltaS,
+        targetSEff: anchorLineInfo.targetSEff,
         linePrefixText: baseTextForJunction,
         prefixWordFilter: usePrefixFilter,
         currentLineMetrics: baseMetricsForJunction,
         bpm: settings.bpm,
         beats: settings.beats,
         excludeVerbs,
+        includeNear,
       });
       setActiveDeltaS(effectiveDeltaS);
       setRhymeCandidates(res.candidates);
@@ -219,6 +222,7 @@ const SongRow: React.FC<SongRowProps> = ({
     isRhymeDismissed,
     manualRhymeTrigger,
     excludeVerbs,
+    includeNear,
     metrics,
     settings.bpm,
     settings.beats,
@@ -663,11 +667,13 @@ const SongRow: React.FC<SongRowProps> = ({
             selectedIndex={selectedRhymeIdx}
             insertWithAccent={insertWithAccent}
             excludeVerbs={excludeVerbs}
+            includeNear={includeNear}
             queryTimeMs={rhymeQueryTimeMs}
             source={rhymeSource}
             onSelectCandidate={handleInsertRhymeCandidate}
             onToggleInsertWithAccent={() => setInsertWithAccent(prev => !prev)}
             onToggleExcludeVerbs={() => setExcludeVerbs(prev => !prev)}
+            onToggleIncludeNear={() => setIncludeNear(prev => !prev)}
             onClose={() => {
               setRhymeCandidates([]);
               setIsRhymeDismissed(true);

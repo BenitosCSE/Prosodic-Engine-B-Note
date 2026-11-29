@@ -24,9 +24,12 @@ export interface RawRhymeCandidate {
   rhymeSig: string;
   syllableCount: number;
   singability: number;
+  wordSeff?: number;
   onsetClass: OnsetClass;
   isVerb: boolean;
   freqTier: number;
+  freqRank?: number;
+  rhymeDepth?: number;
   matchType: 'exact' | 'assonance';
 }
 
@@ -43,14 +46,147 @@ export interface AnchorLineInfo {
   anchorWord: string;
   rhymeSignature: string;
   targetSyllables: number;
+  targetSEff: number;
   schemeRoleLabel: string; // e.g. "АБАБ: рима до рядка #1"
 }
 
 let fastBrowserBuckets: Record<
   string,
-  { w: string; sw: string; s: number; o: number; oc: string; v: number }[]
+  { w: string; sw: string; s: number; o: number; e?: number; oc: string; v: number; f?: number; r?: number }[]
 > | null = null;
 let fastBucketsLoading: Promise<void> | null = null;
+
+const VOWELS_UK = new Set(['а', 'е', 'є', 'и', 'і', 'ї', 'о', 'у', 'ю', 'я']);
+const DEIOT_UK: Record<string, string> = { я: 'а', ю: 'у', є: 'е', ї: 'і' };
+const VOICING_PAIRS_UK: Record<string, string[]> = {
+  д: ['т'],
+  т: ['д'],
+  б: ['п'],
+  п: ['б'],
+  в: ['ф'],
+  ф: ['в'],
+  г: ['к', 'х', 'ґ'],
+  ґ: ['к', 'г'],
+  к: ['г', 'ґ', 'х'],
+  х: ['г', 'к'],
+  з: ['с'],
+  с: ['з'],
+  ж: ['ш'],
+  ш: ['ж'],
+  ч: ['ж', 'д'],
+  ц: ['з', 'с'],
+};
+
+function extractSupportContextClient(word: string, normSig: string): { supportCons: string; preVowel: string } {
+  const clean = word.toLowerCase().replace(/[\u0301'’ʼ‘`ь]/g, '').trim();
+  let normW = '';
+  for (let i = 0; i < clean.length; i++) {
+    const ch = clean[i];
+    normW += DEIOT_UK[ch] || ch;
+  }
+  const left = normSig && normW.length > normSig.length ? normW.slice(0, normW.length - normSig.length) : '';
+  if (!left) return { supportCons: '', preVowel: '' };
+  const lastChar = left[left.length - 1];
+  if (VOWELS_UK.has(lastChar)) {
+    return { supportCons: '', preVowel: DEIOT_UK[lastChar] || lastChar };
+  }
+  const prevChar = left.length >= 2 ? left[left.length - 2] : '';
+  return {
+    supportCons: lastChar,
+    preVowel: VOWELS_UK.has(prevChar) ? (DEIOT_UK[prevChar] || prevChar) : '',
+  };
+}
+
+function computeCascadeDepthClient(
+  anchorWord: string,
+  candidateWord: string,
+  normSig: string
+): number {
+  if (!anchorWord) return 2.0;
+  const anchorCtx = extractSupportContextClient(anchorWord, normSig);
+  if (!anchorCtx.supportCons && !anchorCtx.preVowel) return 2.0;
+  const candCtx = extractSupportContextClient(candidateWord, normSig);
+  if (anchorCtx.supportCons) {
+    if (candCtx.supportCons === anchorCtx.supportCons) {
+      if (anchorCtx.preVowel && candCtx.preVowel === anchorCtx.preVowel) return 5.0;
+      if (candCtx.preVowel) return 4.0;
+      return 3.2;
+    }
+    const paired = VOICING_PAIRS_UK[anchorCtx.supportCons];
+    if (paired && candCtx.supportCons && paired.includes(candCtx.supportCons)) {
+      if (anchorCtx.preVowel && candCtx.preVowel === anchorCtx.preVowel) return 3.4;
+      if (candCtx.preVowel) return 3.1;
+      return 3.0;
+    }
+    return 2.0;
+  }
+  if (anchorCtx.preVowel && candCtx.preVowel === anchorCtx.preVowel) return 4.0;
+  return 2.0;
+}
+
+const UNSTRESSED_VOWEL_ALTS_UK: Record<string, string[]> = {
+  е: ['і', 'и'],
+  и: ['і', 'е'],
+  і: ['и', 'е'],
+  о: ['у'],
+  у: ['о'],
+  а: ['о'],
+};
+
+const CONSONANT_CLASSES_UK: string[][] = [
+  ['т', 'п', 'к'],
+  ['д', 'б', 'г', 'ґ'],
+  ['с', 'ш', 'ф', 'х', 'ц', 'ч'],
+  ['з', 'ж', 'в'],
+  ['н', 'м', 'л', 'р'],
+];
+
+function generateNearRhymeSignaturesClient(normSig: string): { sig: string; tier: 'close' | 'near' }[] {
+  if (normSig.length < 3) return [];
+  const v0 = normSig[0];
+  let secondVIdx = -1;
+  for (let i = 1; i < normSig.length; i++) {
+    if (VOWELS_UK.has(normSig[i])) {
+      secondVIdx = i;
+      break;
+    }
+  }
+  if (secondVIdx <= 1) return [];
+  const midCons = normSig.slice(1, secondVIdx);
+  const v1 = DEIOT_UK[normSig[secondVIdx]] || normSig[secondVIdx];
+  const tail = normSig.slice(secondVIdx + 1);
+  const vowelVariants = [v1, ...(UNSTRESSED_VOWEL_ALTS_UK[v1] || [])];
+
+  const out: { sig: string; tier: 'close' | 'near' }[] = [];
+  const seen = new Set<string>([normSig]);
+  const pushSig = (s: string, tier: 'close' | 'near') => {
+    if (!seen.has(s)) {
+      seen.add(s);
+      out.push({ sig: s, tier });
+    }
+  };
+
+  for (const vv of vowelVariants) {
+    pushSig(v0 + midCons + vv + tail, 'close');
+  }
+  if (midCons.length === 1) {
+    for (const peer of VOICING_PAIRS_UK[midCons] || []) {
+      for (const vv of vowelVariants) pushSig(v0 + peer + vv + tail, 'close');
+    }
+    const artClass = CONSONANT_CLASSES_UK.find(cls => cls.includes(midCons));
+    if (artClass) {
+      for (const peer of artClass) {
+        if (peer === midCons) continue;
+        for (const vv of vowelVariants) pushSig(v0 + peer + vv + tail, 'near');
+      }
+    }
+  } else if (midCons.length === 2) {
+    for (const peer of VOICING_PAIRS_UK[midCons[1]] || []) {
+      for (const vv of vowelVariants) pushSig(v0 + midCons[0] + peer + vv + tail, 'close');
+    }
+  }
+  return out.slice(0, 18);
+}
 
 async function ensureFastBrowserBuckets(): Promise<void> {
   if (fastBrowserBuckets) return;
@@ -179,6 +315,7 @@ export function resolveStanzaAnchorLine(
       anchorWord: extractLastWord(anchor.row.text),
       rhymeSignature: anchor.metrics.rhymeSignature,
       targetSyllables: anchor.metrics.S,
+      targetSEff: anchor.metrics.S_eff > 0 ? anchor.metrics.S_eff : anchor.metrics.S,
       schemeRoleLabel: 'ААА (до 1-го)',
     };
   } else {
@@ -232,58 +369,73 @@ export function resolveStanzaAnchorLine(
   const anchor = stanzaLyricRows[anchorIdx];
   const fallbackTargetS = Math.max(4, Math.round((beats * 60 * 3.0) / Math.max(60, bpm)));
 
+  const targetS = anchor.metrics.S > 0 ? anchor.metrics.S : fallbackTargetS;
   return {
     anchorRowId: anchor.row.id,
     anchorText: anchor.row.text,
     anchorWord: extractLastWord(anchor.row.text),
     rhymeSignature: anchor.metrics.rhymeSignature,
-    targetSyllables: anchor.metrics.S > 0 ? anchor.metrics.S : fallbackTargetS,
+    targetSyllables: targetS,
+    targetSEff: anchor.metrics.S_eff > 0 ? anchor.metrics.S_eff : targetS,
     schemeRoleLabel: roleLabel,
   };
 }
 
 /**
  * Fetches and ranks top rhyme candidates for a given anchor rhyme signature,
- * remaining syllables ΔS, and current line prefix biomechanics.
+ * remaining syllables ΔS (window ±2 + fallback any syllables), anchor S_eff weight,
+ * and current line prefix biomechanics.
  */
 export async function queryAndRankRhymes(params: {
   rhymeSignature: string;
   anchorWord: string;
   deltaS: number;
+  targetSEff?: number;
   linePrefixText: string;
   prefixWordFilter?: string;
   currentLineMetrics: ProsodyMetrics | null;
   bpm: number;
   beats: number;
   excludeVerbs?: boolean;
+  includeNear?: boolean;
 }): Promise<{ candidates: RankedRhymeCandidate[]; queryTimeMs: number; source: 'sqlite' | 'offline' }> {
   const {
     rhymeSignature,
     anchorWord,
     deltaS,
+    targetSEff,
     linePrefixText,
     prefixWordFilter = '',
     currentLineMetrics,
     bpm,
     beats,
     excludeVerbs = false,
+    includeNear = true,
   } = params;
 
   const t0 = performance.now();
   const cleanAnchor = anchorWord.toLowerCase().replace(/[\u0301'’ʼ‘`]/g, '').trim();
   const cleanPrefixFilter = prefixWordFilter.toLowerCase().replace(/[\u0301'’ʼ‘`]/g, '').trim();
   const clampedDeltaS = Math.max(1, Math.min(6, deltaS));
+  const normSig = rhymeSignature
+    .toLowerCase()
+    .replace(/я/g, 'а')
+    .replace(/ю/g, 'у')
+    .replace(/є/g, 'е')
+    .replace(/ї/g, 'і')
+    .replace(/[\u0301'’ʼ‘`ь]/g, '');
 
   let rawCandidates: RawRhymeCandidate[] = [];
   let source: 'sqlite' | 'offline' = 'offline';
 
-  // 1. Try sub-millisecond SQLite backend (/api/rhymes)
+  // 1. Try sub-millisecond SQLite backend (/api/rhymes — strict same-stress cascade)
   try {
     const qs = new URLSearchParams({
       sig: rhymeSignature,
       deltaS: String(clampedDeltaS),
       anchorWord: cleanAnchor,
       excludeVerbs: excludeVerbs ? '1' : '0',
+      includeNear: includeNear ? '1' : '0',
     });
     const resp = await fetch(`/api/rhymes?${qs.toString()}`);
     if (resp.ok) {
@@ -297,66 +449,48 @@ export async function queryAndRankRhymes(params: {
     // Offline fallback below
   }
 
-  // 2. Fallback or supplement from fast in-browser rhyme index (/rhymes-fast.json)
-  if (rawCandidates.length < 8) {
+  // 2. Offline fallback from fast in-browser rhyme index (/rhymes-fast.json — exact + same-stress near-rhymes)
+  if (rawCandidates.length === 0) {
     await ensureFastBrowserBuckets();
     if (fastBrowserBuckets) {
-      const normSig = rhymeSignature
-        .toLowerCase()
-        .replace(/я/g, 'а')
-        .replace(/ю/g, 'у')
-        .replace(/є/g, 'е')
-        .replace(/ї/g, 'і')
-        .replace(/[\u0301'’ʼ‘`ь]/g, '');
-
-      const exactList = fastBrowserBuckets[normSig] || [];
-      const seen = new Set(rawCandidates.map(c => c.word));
-
-      exactList.forEach(item => {
-        if (item.w === cleanAnchor || seen.has(item.w)) return;
-        if (excludeVerbs && item.v === 1) return;
-        if (Math.abs(item.s - clampedDeltaS) <= 2) {
+      const seen = new Set<string>();
+      const pushBucket = (
+        sigKey: string,
+        matchType: 'exact' | 'assonance',
+        fixedDepth?: number,
+        limitPerSig: number = 60
+      ) => {
+        const list = fastBrowserBuckets?.[sigKey] || [];
+        let added = 0;
+        for (const item of list) {
+          if (added >= limitPerSig) break;
+          if (item.w === cleanAnchor || seen.has(item.w)) continue;
+          if (excludeVerbs && item.v === 1) continue;
+          if (matchType === 'assonance' && Math.abs(item.s - clampedDeltaS) > 1) continue;
           seen.add(item.w);
+          added++;
           rawCandidates.push({
             word: item.w,
             stressedWord: item.sw,
-            rhymeSig: normSig,
+            rhymeSig: sigKey,
             syllableCount: item.s,
             singability: item.o,
+            wordSeff: item.e ?? item.s * 1.15,
             onsetClass: decodeOnsetCode(item.oc),
             isVerb: item.v === 1,
-            freqTier: 1,
-            matchType: 'exact',
+            freqTier: item.f ?? 1,
+            freqRank: item.r ?? 20000,
+            rhymeDepth: fixedDepth ?? computeCascadeDepthClient(cleanAnchor, item.w, normSig),
+            matchType,
           });
         }
-      });
+      };
 
-      // Also scan assonance buckets if still under 12
-      if (rawCandidates.length < 12) {
-        for (const [bSig, list] of Object.entries(fastBrowserBuckets)) {
-          if (bSig === normSig) continue;
-          const mType = compareRhymeSignatures(normSig, bSig);
-          if (mType === 'assonance') {
-            for (const item of list) {
-              if (item.w === cleanAnchor || seen.has(item.w)) continue;
-              if (excludeVerbs && item.v === 1) continue;
-              if (Math.abs(item.s - clampedDeltaS) <= 1) {
-                seen.add(item.w);
-                rawCandidates.push({
-                  word: item.w,
-                  stressedWord: item.sw,
-                  rhymeSig: bSig,
-                  syllableCount: item.s,
-                  singability: item.o,
-                  onsetClass: decodeOnsetCode(item.oc),
-                  isVerb: item.v === 1,
-                  freqTier: 1,
-                  matchType: 'assonance',
-                });
-              }
-            }
-          }
-          if (rawCandidates.length >= 30) break;
+      pushBucket(normSig, 'exact', undefined, 60);
+      if (includeNear) {
+        const nearSigs = generateNearRhymeSignaturesClient(normSig);
+        for (const ns of nearSigs) {
+          pushBucket(ns.sig, 'assonance', ns.tier === 'close' ? 1.6 : 1.2, 8);
         }
       }
     }
@@ -370,10 +504,16 @@ export async function queryAndRankRhymes(params: {
     }
   }
 
-  // 3. Multi-Criteria Biomechanical Ranking
+  // 3. Phonetic Cascade + Meter Window (ΔS ± 2) + Biomechanical S_eff Balance + Light Frequency Tie-Breaker
+  const currentSEff = currentLineMetrics?.S_eff ?? 0;
+  const effectiveTargetSEff = targetSEff && targetSEff > 0 ? targetSEff : currentSEff + clampedDeltaS * 1.1;
+
   const ranked: RankedRhymeCandidate[] = rawCandidates.map(cand => {
     const meterDiff = Math.abs(cand.syllableCount - clampedDeltaS);
     const exactMeterMatch = meterDiff === 0;
+    const rhymeDepth = cand.rhymeDepth ?? computeCascadeDepthClient(cleanAnchor, cand.word, normSig);
+    const wordSeff = cand.wordSeff ?? cand.syllableCount * 1.15;
+
     const junction = evaluateJunctionBiomechanics(
       linePrefixText,
       cand.onsetClass,
@@ -384,20 +524,48 @@ export async function queryAndRankRhymes(params: {
       beats
     );
 
-    // Priority hierarchy:
-    // 1. Rhyme quality: exact (+1000) vs assonance (+400)
-    // 2. Meter accuracy: exact ΔS (+350), ΔS ± 1 (+150)
-    // 3. Biomechanical safety & junction score (no clash / no tempo overload +180)
-    // 4. Lexical tier (tier 1 +60, tier 2 +30)
-    let totalRankScore =
-      (cand.matchType === 'exact' ? 1000 : 400) +
-      (exactMeterMatch ? 350 : Math.max(0, 200 - meterDiff * 110)) +
-      (junction.warning ? -220 : 180) +
-      junction.biomechanicalScore +
-      (3 - Math.min(3, cand.freqTier)) * 30;
+    // 1) Syllable window priority: exact ΔS (+1000), ΔS ± 1 (+680), ΔS ± 2 (+480), Step 5 any syllables (+200)
+    const meterScore =
+      meterDiff === 0 ? 1000 : meterDiff === 1 ? 680 : meterDiff === 2 ? 480 : 200;
+
+    // 2) 5-level phonetic cascade depth (live exact rhymes always #1; live close/near same-stress follow above rare archaisms):
+    //    5.0 (-юдей/-удей) > 4.0 (-ідей/-адей) > 3.x (-дей / paired -тей) > 2.0 (-ей/-ате) > 1.6 (close: ха́ті/вла́ді) > 1.2 (near: ма́пі/зна́ки)
+    const depthScore =
+      cand.matchType === 'exact'
+        ? rhymeDepth >= 5.0
+          ? 420
+          : rhymeDepth >= 4.0
+            ? 320
+            : rhymeDepth >= 3.0
+              ? 180 + (rhymeDepth - 3.0) * 120
+              : 60
+        : rhymeDepth >= 1.5
+          ? 20
+          : -5;
+
+    // 3) Biomechanical bar weight balance (S_eff matching anchor line weight) + junction smoothness
+    const projectedSEff = currentSEff + wordSeff;
+    const seffDiff = Math.abs(projectedSEff - effectiveTargetSEff);
+    const seffScore = Math.max(-90, 120 - seffDiff * 45);
+    const junctionScore = (junction.warning ? -140 : 80) + junction.biomechanicalScore * 0.6;
+
+    // 4) Smooth natural-language frequency tie-breaker (separates live words from ultra-rare archaisms)
+    const fRank = cand.freqRank ?? (cand.freqTier === 1 ? 10000 : cand.freqTier === 2 ? 70000 : 250000);
+    const freqScore =
+      fRank <= 25000
+        ? 110 + Math.max(0, 30 - Math.log10(Math.max(10, fRank)) * 6)
+        : fRank <= 85000
+          ? 75 + Math.max(0, (85000 - fRank) / 3000)
+          : fRank <= 150000
+            ? 45
+            : 15;
+
+    const totalRankScore = meterScore + depthScore + seffScore + junctionScore + freqScore;
 
     return {
       ...cand,
+      rhymeDepth,
+      wordSeff,
       meterDiff,
       exactMeterMatch,
       junction,
