@@ -1,5 +1,5 @@
 import { Plugin, PluginKey, Selection, TextSelection } from '@tiptap/pm/state';
-import { Decoration, DecorationSet, EditorView } from '@tiptap/pm/view';
+import { Decoration, DecorationSet } from '@tiptap/pm/view';
 import { Extension } from '@tiptap/core';
 
 export const multiSelectionKey = new PluginKey('multiSelection');
@@ -9,12 +9,17 @@ interface RangePair {
   to: number;
 }
 
+function normalizePair(s: Selection): RangePair {
+  return { from: Math.min(s.from, s.to), to: Math.max(s.from, s.to) };
+}
+
 function dedupeSelections(selections: Selection[]): Selection[] {
   const seen = new Set<string>();
   const result: Selection[] = [];
   for (const s of selections) {
     if (s.empty) continue;
-    const key = `${Math.min(s.from, s.to)}:${Math.max(s.from, s.to)}`;
+    const { from, to } = normalizePair(s);
+    const key = `${from}:${to}`;
     if (!seen.has(key)) {
       seen.add(key);
       result.push(s);
@@ -23,7 +28,7 @@ function dedupeSelections(selections: Selection[]): Selection[] {
   return result;
 }
 
-function findWordRangeAtPos(view: EditorView, pos: number): RangePair | null {
+function findWordRangeAtPos(view: any, pos: number): RangePair | null {
   const { doc } = view.state;
   const $pos = doc.resolve(Math.max(0, Math.min(pos, doc.content.size)));
   const parent = $pos.parent;
@@ -38,7 +43,6 @@ function findWordRangeAtPos(view: EditorView, pos: number): RangePair | null {
   let start = localOffset;
   let end = localOffset;
 
-  // If clicked right at the edge of a word, adjust into the word
   if (start > 0 && !isWordChar(text[start] || '') && isWordChar(text[start - 1] || '')) {
     start--;
     end--;
@@ -58,11 +62,25 @@ function findWordRangeAtPos(view: EditorView, pos: number): RangePair | null {
   };
 }
 
+export function getMultiSelectionCount(state: any): number {
+  const pluginState = multiSelectionKey.getState(state);
+  return pluginState?.selections?.length || 0;
+}
+
+export function clearMultiSelections(editor: any) {
+  if (!editor?.view) return;
+  const pluginState = multiSelectionKey.getState(editor.state);
+  if (pluginState?.selections?.length > 0) {
+    editor.view.dispatch(editor.state.tr.setMeta(multiSelectionKey, 'clear'));
+  }
+}
+
 export const MultiSelectionExtension = Extension.create({
   name: 'multiSelection',
 
   addProseMirrorPlugins() {
     let ctrlDragAnchor: number | null = null;
+    let toggledOffOnMouseDown = false;
 
     return [
       new Plugin({
@@ -93,7 +111,16 @@ export const MultiSelectionExtension = Extension.create({
               };
             }
 
-            // Map selections through document transactions so they stay valid after formatting
+            if (meta?.removeRange) {
+              const { from, to } = meta.removeRange as RangePair;
+              return {
+                selections: value.selections.filter((s: Selection) => {
+                  const p = normalizePair(s);
+                  return !(p.from === from && p.to === to);
+                }),
+              };
+            }
+
             if (value.selections.length > 0) {
               return {
                 selections: dedupeSelections(
@@ -108,36 +135,60 @@ export const MultiSelectionExtension = Extension.create({
           },
         },
         props: {
-          decorations(state) {
+          decorations(state): any {
             const pluginState = multiSelectionKey.getState(state);
             const selections: Selection[] = pluginState?.selections || [];
             if (selections.length === 0) return null;
 
-            const decos = selections.map(s =>
-              Decoration.inline(s.from, s.to, { class: 'multi-selection-highlight' })
-            );
-            return DecorationSet.create(state.doc, decos);
+            const decos = selections.map(s => {
+              const { from, to } = normalizePair(s);
+              return Decoration.inline(from, to, { class: 'multi-selection-highlight' });
+            });
+            return DecorationSet.create(state.doc as any, decos);
           },
           handleDOMEvents: {
             mousedown(view, event) {
               if (event.button !== 0) return false;
+              toggledOffOnMouseDown = false;
 
               if (event.ctrlKey || event.metaKey) {
-                // Prevent Chromium's native Ctrl+Click "select entire sentence to period" behavior
                 event.preventDefault();
                 if (!view.hasFocus()) {
                   view.focus();
                 }
 
+                const coords = view.posAtCoords({ left: event.clientX, top: event.clientY });
+                const pluginState = multiSelectionKey.getState(view.state);
+                const stored: Selection[] = pluginState?.selections || [];
+
+                // Toggle-deselect if Ctrl+Clicking inside an already stored range
+                if (coords) {
+                  const hit = stored.find(s => {
+                    const p = normalizePair(s);
+                    return coords.pos >= p.from && coords.pos <= p.to;
+                  });
+                  if (hit) {
+                    const p = normalizePair(hit);
+                    toggledOffOnMouseDown = true;
+                    ctrlDragAnchor = null;
+                    let tr = view.state.tr.setMeta(multiSelectionKey, { removeRange: p });
+                    try {
+                      tr = tr.setSelection(TextSelection.create(tr.doc, coords.pos, coords.pos));
+                    } catch {
+                      // Ignore invalid text pos
+                    }
+                    view.dispatch(tr);
+                    return true;
+                  }
+                }
+
                 const currentSelection = view.state.selection;
                 let tr = view.state.tr;
 
-                // Preserve any existing active selection before starting a new Ctrl selection
                 if (!currentSelection.empty) {
                   tr = tr.setMeta(multiSelectionKey, { add: currentSelection });
                 }
 
-                const coords = view.posAtCoords({ left: event.clientX, top: event.clientY });
                 if (coords) {
                   ctrlDragAnchor = coords.pos;
                   try {
@@ -153,7 +204,6 @@ export const MultiSelectionExtension = Extension.create({
                 return true;
               }
 
-              // Normal click without Ctrl clears stored multi-selections
               ctrlDragAnchor = null;
               const pluginState = multiSelectionKey.getState(view.state);
               if (pluginState?.selections?.length > 0) {
@@ -188,8 +238,13 @@ export const MultiSelectionExtension = Extension.create({
               return false;
             },
 
-            mouseup(view, event) {
-              if (ctrlDragAnchor !== null || event.ctrlKey || event.metaKey) {
+            mouseup(view) {
+              if (toggledOffOnMouseDown) {
+                toggledOffOnMouseDown = false;
+                ctrlDragAnchor = null;
+                return true;
+              }
+              if (ctrlDragAnchor !== null) {
                 ctrlDragAnchor = null;
                 const { selection } = view.state;
                 if (!selection.empty) {
@@ -210,11 +265,24 @@ export const MultiSelectionExtension = Extension.create({
 
                 const wordRange = findWordRangeAtPos(view, coords.pos);
                 if (wordRange && wordRange.to > wordRange.from) {
-                  const wordSel = TextSelection.create(view.state.doc, wordRange.from, wordRange.to);
-                  const tr = view.state.tr
-                    .setSelection(wordSel)
-                    .setMeta(multiSelectionKey, { add: wordSel });
-                  view.dispatch(tr);
+                  const pluginState = multiSelectionKey.getState(view.state);
+                  const stored: Selection[] = pluginState?.selections || [];
+                  const alreadySelected = stored.some(s => {
+                    const p = normalizePair(s);
+                    return p.from === wordRange.from && p.to === wordRange.to;
+                  });
+
+                  if (alreadySelected) {
+                    view.dispatch(
+                      view.state.tr.setMeta(multiSelectionKey, { removeRange: wordRange })
+                    );
+                  } else {
+                    const wordSel = TextSelection.create(view.state.doc, wordRange.from, wordRange.to);
+                    const tr = view.state.tr
+                      .setSelection(wordSel)
+                      .setMeta(multiSelectionKey, { add: wordSel });
+                    view.dispatch(tr);
+                  }
                 }
                 return true;
               }
@@ -227,14 +295,14 @@ export const MultiSelectionExtension = Extension.create({
   },
 });
 
-// Helper to apply a formatting command to all active selections and KEEP the selection active
+// Helper to apply a formatting command to all active selections in reverse document order
+// so structural/block edits do not shift earlier ranges.
 export const applyToAllSelections = (editor: any, callback: (chain: any) => any) => {
   const state = editor.state;
   const pluginState = multiSelectionKey.getState(state);
   const storedSelections: Selection[] = pluginState?.selections || [];
   const primarySelection: Selection = state.selection;
 
-  // Combine stored multi-selections with current active selection
   const allSelections = dedupeSelections([
     ...storedSelections,
     ...(!primarySelection.empty ? [primarySelection] : []),
@@ -250,54 +318,53 @@ export const applyToAllSelections = (editor: any, callback: (chain: any) => any)
       chain = chain.setTextSelection({ from: savedFrom, to: savedTo });
     }
     chain = callback(chain);
-    if (!target.empty) {
-      chain = chain.setTextSelection({ from: savedFrom, to: savedTo });
-    }
     chain.run();
 
-    // If we had 1 stored selection, keep it in sync with the new state selection
-    if (storedSelections.length > 0 && !editor.state.selection.empty) {
-      editor.view.dispatch(
-        editor.state.tr.setMeta(multiSelectionKey, { setAll: [editor.state.selection] })
-      );
+    if (!target.empty) {
+      const maxPos = editor.state.doc.content.size;
+      const safeFrom = Math.max(0, Math.min(savedFrom, maxPos));
+      const safeTo = Math.max(0, Math.min(savedTo, maxPos));
+      if (safeTo > safeFrom) {
+        try {
+          const restored = TextSelection.create(editor.state.doc, safeFrom, safeTo);
+          let tr = editor.state.tr.setSelection(restored);
+          if (storedSelections.length > 0) {
+            tr = tr.setMeta(multiSelectionKey, { setAll: [restored] });
+          }
+          editor.view.dispatch(tr);
+        } catch {
+          // Ignore invalid range
+        }
+      }
     }
     return;
   }
 
-  const ranges: RangePair[] = allSelections.map(s => ({ from: s.from, to: s.to }));
-  let chain = editor.chain().focus();
+  // Apply from bottom to top of document so earlier offsets remain untouched
+  const sortedDesc: RangePair[] = allSelections
+    .map(normalizePair)
+    .sort((a, b) => b.from - a.from);
 
-  ranges.forEach(r => {
+  let chain = editor.chain().focus();
+  for (const r of sortedDesc) {
     chain = chain.setTextSelection({ from: r.from, to: r.to });
     chain = callback(chain);
-  });
-
-  // Restore primary selection to the last range
-  const lastRange = ranges[ranges.length - 1];
-  chain = chain.setTextSelection({ from: lastRange.from, to: lastRange.to });
+  }
   chain.run();
 
-  // Re-create and preserve all selections on the updated document so the user can apply additional formatting
-  const updatedDoc = editor.state.doc;
-  const maxPos = updatedDoc.content.size;
-  const restoredSelections: Selection[] = [];
-
-  for (const r of ranges) {
-    const safeFrom = Math.max(0, Math.min(r.from, maxPos));
-    const safeTo = Math.max(0, Math.min(r.to, maxPos));
-    if (safeTo > safeFrom) {
-      try {
-        restoredSelections.push(TextSelection.create(updatedDoc, safeFrom, safeTo));
-      } catch {
-        // Ignore invalid range
-      }
+  // Map or restore selections cleanly onto the updated document
+  const updatedState = editor.state;
+  const mappedSelections: Selection[] = multiSelectionKey.getState(updatedState)?.selections || [];
+  if (mappedSelections.length > 0) {
+    const last = mappedSelections[mappedSelections.length - 1];
+    try {
+      editor.view.dispatch(
+        updatedState.tr.setSelection(
+          TextSelection.create(updatedState.doc, last.from, last.to)
+        )
+      );
+    } catch {
+      // Ignore
     }
   }
-
-  if (restoredSelections.length > 0) {
-    editor.view.dispatch(
-      editor.state.tr.setMeta(multiSelectionKey, { setAll: restoredSelections })
-    );
-  }
 };
-

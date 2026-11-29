@@ -1,0 +1,582 @@
+{
+  "envInfo": {
+    "os": "Linux 4.19.0-gvisor (x64)",
+    "cpuModel": "unknown",
+    "cpuCores": 2,
+    "totalRamGiB": 4,
+    "nodeVersion": "v22.23.5",
+    "v8Version": "12.4.254.21-node.57",
+    "timestampUtc": "2026-11-28T23:50:10.797Z"
+  },
+  "binaryIndexes": {
+    "full": {
+      "fileName": "stress-diff-full.bin",
+      "version": 1,
+      "totalPolysyllabicChecked": 2781079,
+      "matchedByDetectStress": 977127,
+      "ruleCoveragePct": 35.13,
+      "recordCount": 1803952,
+      "collisionCount": 0,
+      "homographRecords": 49876,
+      "homographPctOfCorpus": 1.79,
+      "maxStressIdx": 10,
+      "headerBytes": 12,
+      "recordBytes": 9,
+      "actualBytes": 16235580,
+      "expectedBytes": 16235580,
+      "sizeMiB": 15.4835,
+      "loadMs": 47.582,
+      "maxBinarySearchSteps": 21,
+      "lookupUs": {
+        "mean": 2.968,
+        "p50": 2.214,
+        "p95": 6.215,
+        "p99": 13.774
+      },
+      "probeHitRatePct": 50
+    },
+    "pwa": {
+      "fileName": "stress-diff.bin",
+      "version": 1,
+      "totalPolysyllabicChecked": 1403896,
+      "matchedByDetectStress": 615433,
+      "ruleCoveragePct": 43.84,
+      "recordCount": 788463,
+      "collisionCount": 0,
+      "homographRecords": 40267,
+      "homographPctOfCorpus": 2.87,
+      "maxStressIdx": 5,
+      "headerBytes": 12,
+      "recordBytes": 9,
+      "actualBytes": 7096179,
+      "expectedBytes": 7096179,
+      "sizeMiB": 6.7674,
+      "loadMs": 5.47,
+      "maxBinarySearchSteps": 20,
+      "lookupUs": {
+        "mean": 4.187,
+        "p50": 2.879,
+        "p95": 8.202,
+        "p99": 14.806
+      },
+      "probeHitRatePct": 50
+    }
+  },
+  "controlSamples": [
+    {
+      "id": "A",
+      "label": "Кантилена",
+      "text": "Садок вишневий коло хати",
+      "S": 9,
+      "S_eff": 10.77,
+      "O": 0.881,
+      "singabilityPct": 88,
+      "avgClusterLoad": 0.081,
+      "complexity": 53,
+      "rMax": 5.71,
+      "BPMmax_B4": 127,
+      "BPMmax_B8": 255,
+      "anacrusis": 0,
+      "meterName": "Ямб"
+    },
+    {
+      "id": "B",
+      "label": "Сандхі+Глайд",
+      "text": "Він іде крізь туман, моя врода ясна",
+      "S": 12,
+      "S_eff": 14.58,
+      "O": 0.859,
+      "singabilityPct": 86,
+      "avgClusterLoad": 0.085,
+      "complexity": 53,
+      "rMax": 5.65,
+      "BPMmax_B4": 93,
+      "BPMmax_B8": 175,
+      "anacrusis": 0,
+      "meterName": "Дольник"
+    },
+    {
+      "id": "C",
+      "label": "Реп-дольник",
+      "text": "Світ сміється в обличчя, та серце б’ється в такт",
+      "S": 13,
+      "S_eff": 18.12,
+      "O": 0.648,
+      "singabilityPct": 65,
+      "avgClusterLoad": 0.189,
+      "complexity": 77,
+      "rMax": 4.61,
+      "BPMmax_B4": 61,
+      "BPMmax_B8": 122,
+      "anacrusis": 0,
+      "meterName": "Хорей"
+    },
+    {
+      "id": "D",
+      "label": "Кластери",
+      "text": "Вщент змоклий страж крізь мряку вгледів шлях",
+      "S": 10,
+      "S_eff": 16.44,
+      "O": 0.571,
+      "singabilityPct": 57,
+      "avgClusterLoad": 0.338,
+      "complexity": 100,
+      "rMax": 3.76,
+      "BPMmax_B4": 55,
+      "BPMmax_B8": 110,
+      "anacrusis": 0,
+      "meterName": "Ямб"
+    }
+  ],
+  "corpusStats": {
+    "totalLines": 1200,
+    "overall": {
+      "S": {
+        "n": 1200,
+        "mean": 10.9458,
+        "std": 1.8013,
+        "min": 8,
+        "p5": 8,
+        "p50": 12,
+        "p95": 13,
+        "max": 14
+      },
+      "S_eff": {
+        "n": 1200,
+        "mean": 14.4307,
+        "std": 2.8556,
+        "min": 8.3,
+        "p5": 9.2825,
+        "p50": 15.3075,
+        "p95": 17.69,
+        "max": 19.1525
+      },
+      "O": {
+        "n": 1200,
+        "mean": 0.7806,
+        "std": 0.1599,
+        "min": 0.31,
+        "p5": 0.4844,
+        "p50": 0.8107,
+        "p95": 1,
+        "max": 1
+      },
+      "L": {
+        "n": 1200,
+        "mean": 0.1514,
+        "std": 0.115,
+        "min": 0,
+        "p5": 0.02,
+        "p50": 0.1142,
+        "p95": 0.38,
+        "max": 0.4944
+      },
+      "rMax": {
+        "n": 1200,
+        "mean": 5.167,
+        "std": 0.9249,
+        "min": 3.1797,
+        "p5": 3.5264,
+        "p50": 5.3216,
+        "p95": 6.4818,
+        "max": 6.75
+      },
+      "BPMmax": {
+        "n": 1200,
+        "mean": 92.7429,
+        "std": 36.9259,
+        "min": 45.1457,
+        "p5": 51.8843,
+        "p50": 80.1743,
+        "p95": 166.9485,
+        "max": 195.1807
+      }
+    },
+    "byGenre": {
+      "cantilena": {
+        "n": 300,
+        "S": {
+          "n": 300,
+          "mean": 8.7,
+          "std": 0.4583,
+          "min": 8,
+          "p5": 8,
+          "p50": 9,
+          "p95": 9,
+          "max": 9
+        },
+        "S_eff": {
+          "n": 300,
+          "mean": 9.8339,
+          "std": 0.673,
+          "min": 8.3,
+          "p5": 8.8,
+          "p50": 9.8225,
+          "p95": 10.925,
+          "max": 11.66
+        },
+        "O": {
+          "n": 300,
+          "mean": 0.9221,
+          "std": 0.0723,
+          "min": 0.7067,
+          "p5": 0.8038,
+          "p50": 0.9278,
+          "p95": 1,
+          "max": 1
+        },
+        "L": {
+          "n": 300,
+          "mean": 0.0466,
+          "std": 0.0315,
+          "min": 0,
+          "p5": 0,
+          "p50": 0.045,
+          "p95": 0.105,
+          "max": 0.1478
+        },
+        "rMax": {
+          "n": 300,
+          "mean": 6.1269,
+          "std": 0.3946,
+          "min": 5.0532,
+          "p5": 5.4351,
+          "p50": 6.1438,
+          "p95": 6.75,
+          "max": 6.75
+        },
+        "BPMmax": {
+          "n": 300,
+          "mean": 150.6868,
+          "std": 18.212,
+          "min": 104.0103,
+          "p5": 121.4614,
+          "p50": 151.4025,
+          "p95": 182.0225,
+          "max": 195.1807
+        },
+        "overloadPctAt120Bpm": 19.7
+      },
+      "sandhi_glide": {
+        "n": 300,
+        "S": {
+          "n": 300,
+          "mean": 12.05,
+          "std": 0.2179,
+          "min": 12,
+          "p5": 12,
+          "p50": 12,
+          "p95": 13,
+          "max": 13
+        },
+        "S_eff": {
+          "n": 300,
+          "mean": 15.1286,
+          "std": 0.5881,
+          "min": 13.83,
+          "p5": 14.31,
+          "p50": 15.0525,
+          "p95": 16.1825,
+          "max": 16.9175
+        },
+        "O": {
+          "n": 300,
+          "mean": 0.89,
+          "std": 0.0677,
+          "min": 0.6692,
+          "p5": 0.775,
+          "p50": 0.9067,
+          "p95": 0.99,
+          "max": 0.9958
+        },
+        "L": {
+          "n": 300,
+          "mean": 0.1005,
+          "std": 0.0351,
+          "min": 0.0275,
+          "p5": 0.0485,
+          "p50": 0.0942,
+          "p95": 0.1617,
+          "max": 0.2083
+        },
+        "rMax": {
+          "n": 300,
+          "mean": 5.5719,
+          "std": 0.357,
+          "min": 4.5291,
+          "p5": 4.9465,
+          "p50": 5.6342,
+          "p95": 6.0898,
+          "max": 6.4089
+        },
+        "BPMmax": {
+          "n": 300,
+          "mean": 88.7143,
+          "std": 8.7341,
+          "min": 64.6936,
+          "p5": 73.7592,
+          "p50": 89.4793,
+          "p95": 101.8468,
+          "max": 111.2181
+        },
+        "overloadPctAt120Bpm": 100
+      },
+      "rap_dolnik": {
+        "n": 300,
+        "S": {
+          "n": 300,
+          "mean": 13.0833,
+          "std": 0.4038,
+          "min": 12,
+          "p5": 13,
+          "p50": 13,
+          "p95": 14,
+          "max": 14
+        },
+        "S_eff": {
+          "n": 300,
+          "mean": 16.9988,
+          "std": 0.7562,
+          "min": 14.585,
+          "p5": 15.87,
+          "p50": 16.89,
+          "p95": 18.27,
+          "max": 19.1525
+        },
+        "O": {
+          "n": 300,
+          "mean": 0.7441,
+          "std": 0.0672,
+          "min": 0.5608,
+          "p5": 0.6277,
+          "p50": 0.7523,
+          "p95": 0.8357,
+          "max": 0.8821
+        },
+        "L": {
+          "n": 300,
+          "mean": 0.1285,
+          "std": 0.0371,
+          "min": 0.0543,
+          "p5": 0.0738,
+          "p50": 0.1262,
+          "p95": 0.2054,
+          "max": 0.2415
+        },
+        "rMax": {
+          "n": 300,
+          "mean": 5.1611,
+          "std": 0.3313,
+          "min": 4.2339,
+          "p5": 4.5205,
+          "p50": 5.1775,
+          "p95": 5.7311,
+          "max": 5.9032
+        },
+        "BPMmax": {
+          "n": 300,
+          "mean": 73.1526,
+          "std": 7.1967,
+          "min": 53.0547,
+          "p5": 59.6637,
+          "p50": 73.8429,
+          "p95": 83.7187,
+          "max": 93.8805
+        },
+        "overloadPctAt120Bpm": 100
+      },
+      "cluster_heavy": {
+        "n": 300,
+        "S": {
+          "n": 300,
+          "mean": 9.95,
+          "std": 0.8568,
+          "min": 9,
+          "p5": 9,
+          "p50": 10,
+          "p95": 11,
+          "max": 12
+        },
+        "S_eff": {
+          "n": 300,
+          "mean": 15.7615,
+          "std": 1.1239,
+          "min": 12.6125,
+          "p5": 13.9775,
+          "p50": 15.745,
+          "p95": 17.585,
+          "max": 18.125
+        },
+        "O": {
+          "n": 300,
+          "mean": 0.566,
+          "std": 0.0923,
+          "min": 0.31,
+          "p5": 0.3978,
+          "p50": 0.5678,
+          "p95": 0.713,
+          "max": 0.78
+        },
+        "L": {
+          "n": 300,
+          "mean": 0.3298,
+          "std": 0.058,
+          "min": 0.191,
+          "p5": 0.2278,
+          "p50": 0.33,
+          "p95": 0.427,
+          "max": 0.4944
+        },
+        "rMax": {
+          "n": 300,
+          "mean": 3.8081,
+          "std": 0.3116,
+          "min": 3.1797,
+          "p5": 3.3421,
+          "p50": 3.7979,
+          "p95": 4.3982,
+          "max": 4.6908
+        },
+        "BPMmax": {
+          "n": 300,
+          "mean": 58.4179,
+          "std": 7.6558,
+          "min": 45.1457,
+          "p5": 48.5771,
+          "p50": 56.6706,
+          "p95": 72.1385,
+          "max": 85.9582
+        },
+        "overloadPctAt120Bpm": 100
+      }
+    }
+  },
+  "latencyBenchmarks": {
+    "singleLineUncachedMs": {
+      "mean": 0.2351,
+      "p50": 0.1595,
+      "p95": 0.4789,
+      "p99": 0.9629,
+      "max": 29.1128
+    },
+    "singleLineCacheHitMs": {
+      "mean": 0.0023,
+      "p50": 0.00154,
+      "p95": 0.00479,
+      "p99": 0.01179
+    },
+    "song120LinesKeystrokeMs": {
+      "uncachedP50": 5.861,
+      "uncachedP95": 12.663,
+      "cachedP50": 0.127,
+      "cachedP95": 0.321,
+      "speedupP50": 46.1
+    }
+  },
+  "rhymeDbBench": {
+    "source": "SQLite WAL (built from public/rhymes-fast.json)",
+    "dbSizeMiB": 4.49,
+    "indexedWords": 39954,
+    "distinctSignaturesTested": 200,
+    "totalQueries": 1000,
+    "avgCandidatesReturned": 10.5,
+    "latencyMs": {
+      "mean": 0.1089,
+      "p50": 0.0849,
+      "p95": 0.1442,
+      "p99": 0.2223,
+      "max": 16.4244
+    }
+  },
+  "edgeCases": [
+    {
+      "name": "Zero-cluster pure vowels",
+      "S": 8,
+      "S_eff": 9.3,
+      "O_avg": 1,
+      "L_avg": 0,
+      "r_max": 6.75,
+      "BPM_max": 174.2,
+      "isFinitePositive": true
+    },
+    {
+      "name": "Canonical cantilena",
+      "S": 9,
+      "S_eff": 10.77,
+      "O_avg": 0.881,
+      "L_avg": 0.081,
+      "r_max": 5.714,
+      "BPM_max": 127.4,
+      "isFinitePositive": true
+    },
+    {
+      "name": "Heavy real cluster line",
+      "S": 10,
+      "S_eff": 16.44,
+      "O_avg": 0.571,
+      "L_avg": 0.338,
+      "r_max": 3.757,
+      "BPM_max": 54.8,
+      "isFinitePositive": true
+    },
+    {
+      "name": "Synthetic extreme L>1.0",
+      "S": 4,
+      "S_eff": 9.73,
+      "O_avg": 0.483,
+      "L_avg": 1.085,
+      "r_max": 1.986,
+      "BPM_max": 49,
+      "isFinitePositive": true
+    },
+    {
+      "name": "Synthetic ultra-extreme L>2.0",
+      "S": 5,
+      "S_eff": 15.42,
+      "O_avg": 0.616,
+      "L_avg": 1.834,
+      "r_max": 1.405,
+      "BPM_max": 21.9,
+      "isFinitePositive": true
+    },
+    {
+      "name": "Long 28-syllable fast bar",
+      "S": 30,
+      "S_eff": 33.45,
+      "O_avg": 0.948,
+      "L_avg": 0.066,
+      "r_max": 5.942,
+      "BPM_max": 42.6,
+      "isFinitePositive": true
+    }
+  ],
+  "junctionDemo": {
+    "sandhiVowelOnset": {
+      "junctionType": "sandhi",
+      "junctionDelta": -0.15,
+      "projectedBpmMax": 138.8,
+      "tempoOverload": false,
+      "hasClash": false,
+      "warning": false,
+      "biomechanicalScore": 100
+    },
+    "mutaCumLiquidaOnset": {
+      "junctionType": "muta_cum_liquida",
+      "junctionDelta": 0.12,
+      "projectedBpmMax": 131,
+      "tempoOverload": true,
+      "hasClash": false,
+      "warning": true,
+      "biomechanicalScore": 20
+    },
+    "obstruentClashOnset": {
+      "junctionType": "obstruent_clash",
+      "junctionDelta": 0.36,
+      "projectedBpmMax": 120.4,
+      "tempoOverload": true,
+      "hasClash": true,
+      "warning": true,
+      "biomechanicalScore": -49
+    }
+  }
+}

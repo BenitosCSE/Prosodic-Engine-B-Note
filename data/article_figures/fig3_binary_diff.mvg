@@ -21,7 +21,7 @@ font-size 13
 fill '#4B5563'
 stroke 'none'
 text-align center
-text 600.0,72.0 'Zero-Copy Binary Diff Index: відсів передбачуваної морфології та 9-байтне пакування винятків (0 колізій, 100,0000% збіг)'
+text 600.0,72.0 'Zero-Copy Binary Diff Index: відсів морфології detect_stress та не-вирівняне 9-байтне пакування <QB (0 колізій)'
 pop graphic-context
 push graphic-context
 fill '#FFFFFF'
@@ -63,7 +63,7 @@ font-size 13
 fill '#FFFFFF'
 stroke 'none'
 text-align center
-text 149.0,204.0 '35,1% (977 127)'
+text 149.0,204.0 '35,13% (977 127)'
 pop graphic-context
 push graphic-context
 font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
@@ -71,7 +71,7 @@ font-size 13
 fill '#FFFFFF'
 stroke 'none'
 text-align center
-text 397.0,204.0 '64,9% (1 803 952 винятки)'
+text 397.0,204.0 '64,87% (1 803 952 винятки)'
 pop graphic-context
 push graphic-context
 fill '#10B981'
@@ -99,7 +99,7 @@ font-size 12.5
 fill '#1F2937'
 stroke 'none'
 text-align left
-text 86.0,279.0 'Записано у відсортований stress-diff-full.bin (15,48 МБ)'
+text 86.0,279.0 '12 Б + 1 803 952 × 9 Б = 16 235 580 Б (15,48 МіБ)'
 pop graphic-context
 push graphic-context
 font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
@@ -107,7 +107,7 @@ font-size 15.5
 fill '#1F2937'
 stroke 'none'
 text-align left
-text 62.0,328.0 '2. Порівняння обсягу пам’яті та часу старту'
+text 62.0,328.0 '2. Порівняння обсягу пам’яті та часу доступу'
 pop graphic-context
 push graphic-context
 font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
@@ -137,7 +137,7 @@ font-size 12.5
 fill '#374151'
 stroke 'none'
 text-align left
-text 62.0,422.0 'Повний Binary Diff (stress-diff-full.bin, mmap)'
+text 62.0,422.0 'Повний Binary Diff (stress-diff-full.bin, 1,80 млн зап.)'
 pop graphic-context
 push graphic-context
 fill '#2563EB'
@@ -147,11 +147,11 @@ roundrectangle 62.0,432.0 130.0,460.0 4,4
 pop graphic-context
 push graphic-context
 font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
-font-size 12.5
+font-size 12
 fill '#1E40AF'
 stroke 'none'
 text-align left
-text 140.0,451.0 '15,48 МБ | Старт: 0 мс | O(log2 N)'
+text 140.0,451.0 '15,48 МіБ | P50: 2,21 мкс | 49 876 омографів'
 pop graphic-context
 push graphic-context
 font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
@@ -159,7 +159,7 @@ font-size 12.5
 fill '#374151'
 stroke 'none'
 text-align left
-text 62.0,484.0 'Клієнтський PWA-бандл (stress-diff.bin, DataView)'
+text 62.0,484.0 'PWA-бандл tier1+tier2 (stress-diff.bin, 788,5 тис. зап.)'
 pop graphic-context
 push graphic-context
 fill '#059669'
@@ -169,11 +169,11 @@ roundrectangle 62.0,494.0 96.0,522.0 4,4
 pop graphic-context
 push graphic-context
 font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
-font-size 12.5
+font-size 12
 fill '#065F46'
 stroke 'none'
 text-align left
-text 106.0,513.0 '6,77 МБ | Старт: 0 мс | Zero-Copy'
+text 106.0,513.0 '6,77 МіБ | P50: 2,88 мкс | DataView (0 padding)'
 pop graphic-context
 push graphic-context
 fill '#FFFFFF'
@@ -209,7 +209,7 @@ font-size 12.5
 fill '#1E40AF'
 stroke 'none'
 text-align center
-text 804.0,208.0 'Байти 0..7 (8 байт, little-endian, відсортовано)'
+text 804.0,208.0 'Байти 0..7 (little-endian, без вирівнювання)'
 pop graphic-context
 push graphic-context
 fill '#FEF3C7'
@@ -227,11 +227,11 @@ text 1058.0,184.0 'u8 Packed'
 pop graphic-context
 push graphic-context
 font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
-font-size 12.5
+font-size 11.5
 fill '#92400E'
 stroke 'none'
 text-align center
-text 1058.0,208.0 'Байт 8 (1 байт)'
+text 1058.0,208.0 'Байт 8 (маска 0x3F / 0x80)'
 pop graphic-context
 push graphic-context
 fill 'none'
@@ -243,21 +243,21 @@ push graphic-context
 fill '#FEF9C3'
 stroke '#CA8A04'
 stroke-width 1.2
-roundrectangle 632.0,254.0 1000.0,298.0 5,5
+roundrectangle 632.0,254.0 988.0,298.0 5,5
 pop graphic-context
 push graphic-context
 font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
-font-size 12.5
+font-size 12
 fill '#713F12'
 stroke 'none'
 text-align center
-text 816.0,281.0 'Біти 0..6: індекс наголошеного складу (0..127)'
+text 810.0,281.0 'Біти 0..5: індекс наголосу (0..63); біт 6: резерв'
 pop graphic-context
 push graphic-context
 fill '#FFEDD5'
 stroke '#EA580C'
 stroke-width 1.2
-roundrectangle 1006.0,254.0 1134.0,298.0 5,5
+roundrectangle 994.0,254.0 1134.0,298.0 5,5
 pop graphic-context
 push graphic-context
 font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
@@ -265,15 +265,15 @@ font-size 12.5
 fill '#9A3412'
 stroke 'none'
 text-align center
-text 1070.0,281.0 'Біт 7: Омограф'
+text 1064.0,281.0 'Біт 7: Омограф'
 pop graphic-context
 push graphic-context
 font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
-font-size 15.5
+font-size 14.5
 fill '#111827'
 stroke 'none'
 text-align center
-text 883.0,342.0 '4. Результати автоматичної валідації'
+text 883.0,342.0 '4. Верифіковані метрики (scripts/run_article_benchmarks.ts)'
 pop graphic-context
 push graphic-context
 fill '#ECFDF5'
@@ -283,7 +283,7 @@ roundrectangle 632.0,360.0 876.0,442.0 8,8
 pop graphic-context
 push graphic-context
 font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
-font-size 21
+font-size 20.5
 fill '#065F46'
 stroke 'none'
 text-align center
@@ -291,7 +291,7 @@ text 754.0,396.0 '100,0000%'
 pop graphic-context
 push graphic-context
 font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
-font-size 12.5
+font-size 12
 fill '#065F46'
 stroke 'none'
 text-align center
@@ -305,7 +305,7 @@ roundrectangle 890.0,360.0 1134.0,442.0 8,8
 pop graphic-context
 push graphic-context
 font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
-font-size 21
+font-size 20.5
 fill '#1E40AF'
 stroke 'none'
 text-align center
@@ -313,11 +313,11 @@ text 1012.0,396.0 '0 колізій'
 pop graphic-context
 push graphic-context
 font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
-font-size 12.5
+font-size 12
 fill '#1E40AF'
 stroke 'none'
 text-align center
-text 1012.0,423.0 'Повна унікальність ключів'
+text 1012.0,423.0 '49 876 омографів (1,79%)'
 pop graphic-context
 push graphic-context
 fill '#FFF7ED'
@@ -327,7 +327,7 @@ roundrectangle 632.0,458.0 876.0,540.0 8,8
 pop graphic-context
 push graphic-context
 font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
-font-size 21
+font-size 20.5
 fill '#9A3412'
 stroke 'none'
 text-align center
@@ -335,11 +335,11 @@ text 754.0,494.0 '≤ 21 крок'
 pop graphic-context
 push graphic-context
 font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
-font-size 12.5
+font-size 12
 fill '#9A3412'
 stroke 'none'
 text-align center
-text 754.0,521.0 'Бінарний пошук O(log2 N)'
+text 754.0,521.0 'DataView O(log2 N) = 2,2 мкс'
 pop graphic-context
 push graphic-context
 fill '#F5F3FF'
@@ -349,17 +349,17 @@ roundrectangle 890.0,458.0 1134.0,540.0 8,8
 pop graphic-context
 push graphic-context
 font '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
-font-size 21
+font-size 20.5
 fill '#5B21B6'
 stroke 'none'
 text-align center
-text 1012.0,494.0 '0 мс старт'
+text 1012.0,494.0 '0 мс JSON'
 pop graphic-context
 push graphic-context
 font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
-font-size 12.5
+font-size 12
 fill '#5B21B6'
 stroke 'none'
 text-align center
-text 1012.0,521.0 'Без JSON-парсингу (mmap)'
+text 1012.0,521.0 'Читання буфера ~5,5 мс'
 pop graphic-context

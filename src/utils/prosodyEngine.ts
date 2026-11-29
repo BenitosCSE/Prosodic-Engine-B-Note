@@ -8,6 +8,7 @@ let loadingPromise: Promise<ExtendedStressDB | null> | null = null;
 let binaryDiffView: DataView | null = null;
 let binaryDiffCount = 0;
 let binaryCollisions: Record<string, number> = {};
+let binaryHomographs: Record<string, number[]> = {};
 let binaryLoadingPromise: Promise<boolean> | null = null;
 
 // Incremental Dirty-Line Metrics Cache (O(1) reuse for unchanged lines)
@@ -39,16 +40,49 @@ export function fnv1a64(word: string): bigint {
 }
 
 /**
+ * Hydrates the Zero-Copy Binary Stress Diff index from an ArrayBuffer and optional meta table.
+ * Used both by browser fetch (`ensureBinaryStressDiff`) and Node unit tests.
+ */
+export function hydrateBinaryStressDiff(
+  buf: ArrayBuffer | ArrayBufferView,
+  meta?: { collisions?: Record<string, number>; homographs?: Record<string, number[]> }
+): boolean {
+  const view = ArrayBuffer.isView(buf)
+    ? new DataView(buf.buffer, buf.byteOffset, buf.byteLength)
+    : new DataView(buf);
+  if (view.byteLength < 12) return false;
+  // Check magic "BNSD"
+  const m0 = view.getUint8(0);
+  const m1 = view.getUint8(1);
+  const m2 = view.getUint8(2);
+  const m3 = view.getUint8(3);
+  if (m0 !== 0x42 || m1 !== 0x4e || m2 !== 0x53 || m3 !== 0x44) {
+    return false;
+  }
+  binaryDiffCount = view.getUint32(8, true);
+  binaryDiffView = view;
+  binaryCollisions = meta?.collisions || {};
+  binaryHomographs = meta?.homographs || {};
+  lineMetricsCache.clear();
+  return true;
+}
+
+/**
  * Zero-Copy O(log N) binary search over /stress-diff.bin (9-byte records: <QB).
  */
 export function lookupBinaryStressDiff(
   cleanWord: string
-): { primary: number; isHomograph: boolean } | null {
+): { primary: number; isHomograph: boolean; candidates?: number[] } | null {
   if (!binaryDiffView || binaryDiffCount <= 0) return null;
 
   if (binaryCollisions[cleanWord] !== undefined) {
     const sb = binaryCollisions[cleanWord];
-    return { primary: sb & 0x3f, isHomograph: Boolean(sb & 0x80) };
+    const isHomograph = Boolean(sb & 0x80);
+    return {
+      primary: sb & 0x3f,
+      isHomograph,
+      candidates: isHomograph ? binaryHomographs[cleanWord] : undefined,
+    };
   }
 
   const target = fnv1a64(cleanWord);
@@ -64,7 +98,12 @@ export function lookupBinaryStressDiff(
     const h = view.getBigUint64(offset, true);
     if (h === target) {
       const sb = view.getUint8(offset + 8);
-      return { primary: sb & 0x3f, isHomograph: Boolean(sb & 0x80) };
+      const isHomograph = Boolean(sb & 0x80);
+      return {
+        primary: sb & 0x3f,
+        isHomograph,
+        candidates: isHomograph ? binaryHomographs[cleanWord] : undefined,
+      };
     } else if (h < target) {
       lo = mid + 1;
     } else {
@@ -75,7 +114,8 @@ export function lookupBinaryStressDiff(
 }
 
 /**
- * Loads the Zero-Copy binary diff dictionary (/stress-diff.bin) as an ArrayBuffer/DataView.
+ * Loads the Zero-Copy binary diff dictionary (/stress-diff.bin) as an ArrayBuffer/DataView
+ * together with its collision & homograph metadata (/stress-diff-meta.json).
  */
 export async function ensureBinaryStressDiff(): Promise<boolean> {
   if (binaryDiffView) return true;
@@ -89,23 +129,9 @@ export async function ensureBinaryStressDiff(): Promise<boolean> {
       ]);
       if (binResp.ok) {
         const buf = await binResp.arrayBuffer();
-        if (buf.byteLength >= 12) {
-          const view = new DataView(buf);
-          // Check magic "BNSD" (0x44534e42 little-endian)
-          const m0 = view.getUint8(0);
-          const m1 = view.getUint8(1);
-          const m2 = view.getUint8(2);
-          const m3 = view.getUint8(3);
-          if (m0 === 0x42 && m1 === 0x4e && m2 === 0x53 && m3 === 0x44) {
-            binaryDiffCount = view.getUint32(8, true);
-            binaryDiffView = view;
-            if (metaResp && metaResp.ok) {
-              const meta = await metaResp.json();
-              binaryCollisions = meta.collisions || {};
-            }
-            lineMetricsCache.clear();
-            return true;
-          }
+        const meta = metaResp && metaResp.ok ? await metaResp.json() : undefined;
+        if (hydrateBinaryStressDiff(buf, meta)) {
+          return true;
         }
       }
     } catch (e) {
@@ -138,8 +164,10 @@ const ENDINGS_SET = new Set([
 ]);
 
 export async function ensureExtendedStressDB(): Promise<ExtendedStressDB | null> {
-  // Prioritize Zero-Copy Binary Diff Index first
-  await ensureBinaryStressDiff();
+  // Prioritize Zero-Copy Binary Diff Index first — skip heavy /stress-db.json if binary loaded
+  const binLoaded = await ensureBinaryStressDiff();
+  if (binLoaded) return null;
+
   if (extendedStressDB) return extendedStressDB;
   if (loadingPromise) return loadingPromise;
 
@@ -169,6 +197,11 @@ export async function ensureExtendedStressDB(): Promise<ExtendedStressDB | null>
 }
 
 export const VOWELS = new Set(["а", "е", "є", "и", "і", "ї", "о", "у", "ю", "я", "a", "e", "i", "o", "u", "y"]);
+const LATIN_CORE_VOWELS = new Set(["a", "e", "i", "o", "u"]);
+
+function isInitialLatinGlideY(charLower: string, idx: number, nextCharLower?: string): boolean {
+  return idx === 0 && charLower === 'y' && Boolean(nextCharLower && LATIN_CORE_VOWELS.has(nextCharLower));
+}
 export const CONSONANTS = new Set(["б", "в", "г", "ґ", "д", "ж", "з", "й", "к", "л", "м", "н", "п", "р", "с", "т", "ф", "х", "ц", "ч", "ш", "щ", "b", "c", "d", "f", "g", "h", "j", "k", "l", "m", "n", "p", "q", "r", "s", "t", "v", "w", "x", "z"]);
 const SONORANTS = new Set(["р", "л", "м", "н", "й", "в", "r", "l", "m", "n", "w", "j"]);
 const GLIDES = new Set(["в", "й", "w", "j", "ў"]);
@@ -259,7 +292,12 @@ export function classifyWordOnset(wordClean: string): OnsetClass {
   const w = wordClean.toLowerCase().replace(/[\u0301'’ʼ‘`ь]/g, '').trim();
   if (!w) return 'vowel';
   const first = w[0];
-  if (IOTATED.has(first) || first === 'ї' || GLIDES.has(first)) {
+  if (
+    IOTATED.has(first) ||
+    first === 'ї' ||
+    GLIDES.has(first) ||
+    isInitialLatinGlideY(first, 0, w[1])
+  ) {
     return 'glide';
   }
   if (VOWELS.has(first)) {
@@ -425,6 +463,10 @@ export function analyzeSyllablePhonetics(
 
   for (let i = 0; i < normalized.length; i++) {
     const ch = normalized[i];
+    if (isInitialLatinGlideY(ch, i, normalized[i + 1])) {
+      phones.push('j');
+      continue;
+    }
     if (VOWELS.has(ch)) {
       vowelChar = ch;
     }
@@ -550,9 +592,12 @@ export function lookupWordStress(
     const binHit = lookupBinaryStressDiff(cleanWord);
     if (binHit !== null) {
       const primary = Math.max(0, Math.min(totalVowels - 1, binHit.primary));
-      if (binHit.isHomograph && extendedStressDB?.multi[cleanWord]) {
-        const valid = extendedStressDB.multi[cleanWord].filter(i => i >= 0 && i < totalVowels);
-        return { primary, candidates: valid.length > 1 ? valid : undefined };
+      if (binHit.isHomograph) {
+        const rawCandidates = binHit.candidates ?? extendedStressDB?.multi[cleanWord];
+        if (rawCandidates && rawCandidates.length > 0) {
+          const valid = rawCandidates.filter(i => i >= 0 && i < totalVowels);
+          return { primary, candidates: valid.length > 1 ? valid : undefined };
+        }
       }
       return { primary };
     }
@@ -613,6 +658,7 @@ export function detectStress(word: string): number {
   const wordLower = word.toLowerCase().replace(/[\u0301'’ʼ‘`]/g, '');
   const vowelIndices: number[] = [];
   for (let i = 0; i < wordLower.length; i++) {
+    if (isInitialLatinGlideY(wordLower[i], i, wordLower[i + 1])) continue;
     if (VOWELS.has(wordLower[i])) vowelIndices.push(i);
   }
 
@@ -870,6 +916,10 @@ export function analyzeText(
 
       graphemes.forEach((g, idx) => {
         const baseChar = g[0].toLowerCase();
+        const nextBaseChar = idx + 1 < graphemes.length ? graphemes[idx + 1][0].toLowerCase() : undefined;
+        if (isInitialLatinGlideY(baseChar, idx, nextBaseChar)) {
+          return;
+        }
         if (VOWELS.has(baseChar)) {
           if (g.includes('\u0301')) {
             stressIndex = vowelGraphemeIndices.length;
@@ -920,7 +970,12 @@ export function analyzeText(
       }
 
       // 4. Level 1 Cross-Word Resyllabification (Sandhi)
-      const startsWithVowelSound = VOWELS.has(graphemes[0][0].toLowerCase()) && pendingConsonantsFromProclitic === 0;
+      const firstGChar = graphemes[0][0].toLowerCase();
+      const secondGChar = graphemes.length > 1 ? graphemes[1][0].toLowerCase() : undefined;
+      const startsWithVowelSound =
+        VOWELS.has(firstGChar) &&
+        !isInitialLatinGlideY(firstGChar, 0, secondGChar) &&
+        pendingConsonantsFromProclitic === 0;
       if (startsWithVowelSound && !lastSeparatorHadPause && allSyllables.length > 0) {
         const prevSyl = allSyllables[allSyllables.length - 1];
         if (prevSyl.closed || prevSyl.glideClosed) {
@@ -1039,6 +1094,18 @@ export function analyzeText(
       segments.push({ type: 'word', text: part, syllables });
     }
   });
+
+  // Edge fix: attach dangling trailing vowelless proclitic (e.g. "Я йду в") to the last syllable
+  if (pendingConsonantsFromProclitic > 0 && allSyllables.length > 0) {
+    const lastSyl = allSyllables[allSyllables.length - 1];
+    lastSyl.consonants += pendingConsonantsFromProclitic;
+    lastSyl.articulatoryLoad = (lastSyl.articulatoryLoad ?? 0) + pendingLoadFromProclitic;
+    lastSyl.closed = true;
+    lastSyl.glideClosed = false;
+    lastSyl.opennessScore = 0.0;
+    pendingConsonantsFromProclitic = 0;
+    pendingLoadFromProclitic = 0;
+  }
 
   const S = allSyllables.length;
   const safeBeats = Math.max(1, beats);

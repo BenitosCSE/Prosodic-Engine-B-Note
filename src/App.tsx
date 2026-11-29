@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Search, Pencil, Download, Upload, Plus, Check } from 'lucide-react';
-import { Note, Group, getAllNotes, saveNote, deleteNote, getAllGroups, importDatabase, getSavedCustomDictionary, getSavedCustomMetatags, incrementNoteCopyCount } from './db';
+import { Note, Group, getAllNotes, saveNote, deleteNote, getAllGroups, importDatabase, getSavedCustomDictionary, getSavedCustomMetatags, incrementNoteCopyCount, toggleNotePin } from './db';
 import { ensureExtendedStressDB } from './utils/prosodyEngine';
+import { downloadTextFile } from './utils/noteUtils';
 import NoteEditor from './components/NoteEditor';
 import NoteList from './components/NoteList';
 import SongEditor from './components/song/SongEditor';
@@ -24,8 +25,8 @@ export default function App() {
     ensureExtendedStressDB();
   }, []);
 
-  const loadData = async () => {
-    setIsLoading(true);
+  const loadData = async (silent = false) => {
+    if (!silent) setIsLoading(true);
     try {
       let [allNotes, allGroups] = await Promise.all([
         getAllNotes(),
@@ -84,23 +85,37 @@ export default function App() {
 
   const handleSaveNote = async (noteData: Partial<Note>): Promise<number> => {
     const now = Date.now();
+    const resolvedId = noteData.id ?? editingNote?.id;
     const newNote: Note = {
-      title: noteData.title || 'Untitled Note',
+      title: noteData.title || 'Нова нотатка',
       content: noteData.content || '',
       plainText: noteData.plainText || '',
       groupId: noteData.groupId,
       type: noteData.type || 'note',
       copyCount: noteData.copyCount ?? editingNote?.copyCount ?? 0,
+      pinned: noteData.pinned ?? editingNote?.pinned ?? false,
       createdAt: noteData.createdAt || editingNote?.createdAt || now,
       updatedAt: now,
-      ...(noteData.id ? { id: noteData.id } : editingNote?.id ? { id: editingNote.id } : {}),
+      ...(resolvedId ? { id: resolvedId } : {}),
     };
 
     const id = await saveNote(newNote);
     const savedRecord: Note = { ...newNote, id };
     setEditingNote(savedRecord);
-    await loadData();
+    setNotes(prev => {
+      const exists = prev.some(n => n.id === id);
+      const next = exists
+        ? prev.map(n => (n.id === id ? savedRecord : n))
+        : [savedRecord, ...prev];
+      return next.sort((a, b) => b.updatedAt - a.updatedAt);
+    });
     return id;
+  };
+
+  const handleTogglePin = async (id: number) => {
+    const nextPinned = await toggleNotePin(id);
+    setNotes(prev => prev.map(n => (n.id === id ? { ...n, pinned: nextPinned } : n)));
+    setEditingNote(prev => (prev && prev.id === id ? { ...prev, pinned: nextPinned } : prev));
   };
 
   const handleIncrementCopy = async (id: number) => {
@@ -111,7 +126,7 @@ export default function App() {
 
   const handleDeleteNote = async (id: number) => {
     await deleteNote(id);
-    await loadData();
+    await loadData(true);
     setCurrentView('list');
     setEditingNote(null);
   };
@@ -127,14 +142,8 @@ export default function App() {
       exportDate: new Date().toISOString()
     };
     const dataStr = JSON.stringify(exportData, null, 2);
-    const dataUri = 'data:application/json;charset=utf-8,' + encodeURIComponent(dataStr);
-    
     const exportFileDefaultName = `b-note-full-export-${new Date().toISOString().split('T')[0]}.json`;
-    
-    const linkElement = document.createElement('a');
-    linkElement.setAttribute('href', dataUri);
-    linkElement.setAttribute('download', exportFileDefaultName);
-    linkElement.click();
+    downloadTextFile(dataStr, exportFileDefaultName, 'application/json;charset=utf-8');
   };
 
   const handleImportFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -174,6 +183,7 @@ export default function App() {
             onClose={() => setCurrentView('list')}
             onDelete={handleDeleteNote}
             onCopyIncrement={handleIncrementCopy}
+            onTogglePin={handleTogglePin}
           />
         );
       case 'song-editor':
@@ -192,9 +202,10 @@ export default function App() {
             notes={notes} 
             groups={groups} 
             onNoteClick={handleEditNote} 
-            onGroupsUpdate={loadData}
+            onGroupsUpdate={() => loadData(true)}
             onDelete={handleDeleteNote}
             onCopyIncrement={handleIncrementCopy}
+            onTogglePin={handleTogglePin}
             isSearchVisible={isSearchVisible}
             onSearchToggle={() => setIsSearchVisible(!isSearchVisible)}
           />

@@ -21,7 +21,7 @@ font-size 13
 fill '#4B5563'
 stroke 'none'
 text-align center
-text 600.0,74.0 'Детермінований потік обробки україномовного вокально-поетичного тексту в реальному часі (< 0,5 мс)'
+text 600.0,74.0 'Детермінований потік обробки україномовного вокально-поетичного тексту в реальному часі (P50: 0,16 мс | P95: 0,48 мс)'
 pop graphic-context
 push graphic-context
 fill '#1F2937'
@@ -90,7 +90,7 @@ font-size 13
 fill '#1F2937'
 stroke 'none'
 text-align left
-text 74.0,237.0 '• Cache Hit -> миттєве повернення O(1) (~0,02 мс); Cache Miss -> аналіз лише зміненого рядка'
+text 74.0,237.0 '• Cache Hit -> миттєве повернення O(1) (P50: 0,0015 мс); Cache Miss -> аналіз лише зміненого рядка'
 pop graphic-context
 push graphic-context
 fill 'none'
@@ -351,7 +351,7 @@ font-size 12.5
 fill '#431407'
 stroke 'none'
 text-align left
-text 890.0,443.0 'Файл: stress-diff-full.bin (15,48 МБ)'
+text 890.0,443.0 'Файл: stress-diff-full.bin (15,48 МіБ)'
 pop graphic-context
 push graphic-context
 font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
@@ -425,7 +425,7 @@ font-size 12.5
 fill '#9A3412'
 stroke 'none'
 text-align left
-text 890.0,639.0 'Пошук Топ-30: 0,15 – 0,45 мс'
+text 890.0,639.0 'Пошук Топ-30: P50 0,085 мс'
 pop graphic-context
 push graphic-context
 font '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'

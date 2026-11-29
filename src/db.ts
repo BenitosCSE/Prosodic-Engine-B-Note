@@ -15,6 +15,7 @@ export interface Note {
   groupId?: number; // Reference to Group
   type?: 'note' | 'song';
   copyCount?: number;
+  pinned?: boolean;
   createdAt: number;
   updatedAt: number;
 }
@@ -110,8 +111,21 @@ export async function saveNote(note: Note): Promise<number> {
     ...note,
     type: note.type || 'note',
     copyCount: note.copyCount ?? 0,
+    pinned: Boolean(note.pinned),
   });
   return id as number;
+}
+
+export async function toggleNotePin(id: number): Promise<boolean> {
+  const db = await initDB();
+  const existing = await db.get(STORE_NAME, id);
+  if (!existing) return false;
+  const nextPinned = !existing.pinned;
+  await db.put(STORE_NAME, {
+    ...existing,
+    pinned: nextPinned,
+  });
+  return nextPinned;
 }
 
 export async function incrementNoteCopyCount(id: number): Promise<number> {
@@ -138,6 +152,7 @@ export async function getAllNotes(): Promise<Note[]> {
     ...note,
     type: note.type || 'note',
     copyCount: note.copyCount ?? 0,
+    pinned: Boolean(note.pinned),
   }));
 }
 
@@ -159,8 +174,20 @@ export async function getAllGroups(): Promise<Group[]> {
 
 export async function deleteGroup(id: number): Promise<void> {
   const db = await initDB();
-  // Optional: move notes to "No Group" or delete them
-  await db.delete(GROUP_STORE, id);
+  const tx = db.transaction([GROUP_STORE, STORE_NAME], 'readwrite');
+  const groupStore = tx.objectStore(GROUP_STORE);
+  const noteStore = tx.objectStore(STORE_NAME);
+
+  await groupStore.delete(id);
+  const allNotes = await noteStore.getAll();
+  for (const note of allNotes) {
+    if (note.groupId === id) {
+      const updated = { ...note };
+      delete updated.groupId;
+      await noteStore.put(updated);
+    }
+  }
+  await tx.done;
 }
 
 export function getSavedCustomMetatags(): Record<string, any> | undefined {
@@ -173,6 +200,84 @@ export function getSavedCustomMetatags(): Record<string, any> | undefined {
     console.error('Failed to read customSunoMetatags from localStorage', e);
   }
   return undefined;
+}
+
+const DANGEROUS_HTML_TAGS = new Set([
+  'script',
+  'iframe',
+  'object',
+  'embed',
+  'svg',
+  'link',
+  'meta',
+  'style',
+  'base',
+  'form',
+]);
+
+const DANGEROUS_STYLE_RE = /url\s*\(|expression\s*\(|javascript\s*:|-moz-binding|behavior\s*:/i;
+
+export function sanitizeImportedHtml(html: string): string {
+  if (!html || typeof html !== 'string') return '';
+  if (typeof DOMParser === 'undefined') {
+    return html
+      .replace(/<\s*(script|iframe|object|embed|svg|link|meta|style)[^>]*>[\s\S]*?<\s*\/\s*\1\s*>/gi, '')
+      .replace(/<\s*(script|iframe|object|embed|svg|link|meta|style)[^>]*\/?>/gi, '');
+  }
+
+  const parser = new DOMParser();
+  const doc = parser.parseFromString(html, 'text/html');
+
+  const removeNodes = (root: ParentNode) => {
+    const elements = Array.from(root.querySelectorAll('*'));
+    for (const el of elements) {
+      const tag = el.tagName.toLowerCase();
+      if (DANGEROUS_HTML_TAGS.has(tag)) {
+        el.remove();
+        continue;
+      }
+
+      const attrs = Array.from(el.attributes);
+      for (const attr of attrs) {
+        const name = attr.name.toLowerCase();
+        const value = attr.value.trim();
+
+        if (name.startsWith('on') || name === 'srcdoc') {
+          el.removeAttribute(attr.name);
+          continue;
+        }
+
+        if (name === 'href' || name === 'src' || name === 'xlink:href' || name === 'action' || name === 'formaction') {
+          const compact = value.replace(/[\u0000-\u001F\s]+/g, '').toLowerCase();
+          if (
+            compact.startsWith('javascript:') ||
+            compact.startsWith('vbscript:') ||
+            compact.startsWith('data:text/html')
+          ) {
+            el.removeAttribute(attr.name);
+            continue;
+          }
+        }
+
+        if (name === 'style' && DANGEROUS_STYLE_RE.test(value)) {
+          el.removeAttribute(attr.name);
+        }
+      }
+    }
+  };
+
+  removeNodes(doc.body);
+  return doc.body.innerHTML;
+}
+
+function isValidSongContentJson(raw: unknown): boolean {
+  if (typeof raw !== 'string') return false;
+  try {
+    const parsed = JSON.parse(raw);
+    return Boolean(parsed && typeof parsed === 'object' && Array.isArray(parsed.rows));
+  } catch {
+    return false;
+  }
 }
 
 export async function importDatabase(data: {
@@ -203,15 +308,29 @@ export async function importDatabase(data: {
   if (Array.isArray(data.notes)) {
     const txNotes = db.transaction(STORE_NAME, 'readwrite');
     for (const note of data.notes) {
-      if (note && typeof note.title === 'string') {
-        await txNotes.store.put({
-          ...note,
-          type: note.type || 'note',
-          createdAt: note.createdAt || Date.now(),
-          updatedAt: note.updatedAt || Date.now(),
-        });
-        importedNotes++;
+      if (!note || typeof note.title !== 'string') continue;
+
+      const noteType = note.type === 'song' ? 'song' : 'note';
+      let safeContent = typeof note.content === 'string' ? note.content : '';
+
+      if (noteType === 'song') {
+        if (!isValidSongContentJson(safeContent)) {
+          console.warn('Skipping malformed imported song:', note.title);
+          continue;
+        }
+      } else {
+        safeContent = sanitizeImportedHtml(safeContent);
       }
+
+      await txNotes.store.put({
+        ...note,
+        content: safeContent,
+        plainText: typeof note.plainText === 'string' ? note.plainText : '',
+        type: noteType,
+        createdAt: note.createdAt || Date.now(),
+        updatedAt: note.updatedAt || Date.now(),
+      });
+      importedNotes++;
     }
     await txNotes.done;
   }

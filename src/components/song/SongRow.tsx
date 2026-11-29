@@ -96,6 +96,7 @@ const SongRow: React.FC<SongRowProps> = ({
   const [insertWithAccent, setInsertWithAccent] = useState(settings.showStressHighlight);
   const [excludeVerbs, setExcludeVerbs] = useState(false);
   const [rhymeQueryTimeMs, setRhymeQueryTimeMs] = useState(0);
+  const [rhymeSource, setRhymeSource] = useState<'sqlite' | 'offline'>('offline');
   const [activeDeltaS, setActiveDeltaS] = useState(2);
 
   useEffect(() => {
@@ -204,6 +205,7 @@ const SongRow: React.FC<SongRowProps> = ({
       setActiveDeltaS(effectiveDeltaS);
       setRhymeCandidates(res.candidates);
       setRhymeQueryTimeMs(res.queryTimeMs);
+      setRhymeSource(res.source);
       setSelectedRhymeIdx(0);
     }, 55);
 
@@ -662,6 +664,7 @@ const SongRow: React.FC<SongRowProps> = ({
             insertWithAccent={insertWithAccent}
             excludeVerbs={excludeVerbs}
             queryTimeMs={rhymeQueryTimeMs}
+            source={rhymeSource}
             onSelectCandidate={handleInsertRhymeCandidate}
             onToggleInsertWithAccent={() => setInsertWithAccent(prev => !prev)}
             onToggleExcludeVerbs={() => setExcludeVerbs(prev => !prev)}
@@ -723,4 +726,5 @@ const SongRow: React.FC<SongRowProps> = ({
   );
 };
 
-export default SongRow;
+export default React.memo(SongRow);
+

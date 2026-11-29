@@ -103,6 +103,14 @@ export function useMetronome(bpm: number, beats: number, subdivisions: number, e
     osc.stop(time + 0.05);
   };
 
+  useEffect(() => {
+    return () => {
+      audioContext.current?.close().catch(() => {});
+      audioContext.current = null;
+    };
+  }, []);
+
   return { activeBeat };
 }
+
 

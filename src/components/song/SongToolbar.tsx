@@ -53,7 +53,7 @@ const SongToolbar: React.FC<SongToolbarProps> = ({
         title="Зберегти пісню"
       >
         {isSaved ? <Check size={12} className="text-emerald-400" /> : <Plus size={12} className="text-orange-accent" />}
-        {isSaved ? 'Saved' : 'Save'}
+        {isSaved ? 'Збережено' : 'Зберегти'}
       </button>
 
       <button
@@ -66,7 +66,7 @@ const SongToolbar: React.FC<SongToolbarProps> = ({
         title="Копіювати текст"
       >
         {copied ? <Check size={12} className="text-emerald-300" /> : <CopyIcon size={12} className="text-orange-accent" />}
-        {copied ? 'Copied' : 'Copy'}
+        {copied ? 'Скопійовано' : 'Копіювати'}
       </button>
 
       <div className="w-px h-4 bg-white/10 mx-0.5 sm:mx-1 shrink-0" />
@@ -77,7 +77,7 @@ const SongToolbar: React.FC<SongToolbarProps> = ({
         title="Вставити та розбити текст на рядки"
       >
         <ClipboardPaste size={12} />
-        Analyze
+        Аналіз
       </button>
 
       <button
@@ -90,7 +90,7 @@ const SongToolbar: React.FC<SongToolbarProps> = ({
         title="Зафіксувати словникові наголоси в тексті"
       >
         {baked ? <Check size={12} /> : <Zap size={12} fill="currentColor" />}
-        {baked ? 'Baked!' : 'Bake'}
+        {baked ? 'Готово!' : 'Наголоси'}
       </button>
 
       <div className="w-px h-4 bg-white/10 mx-0.5 sm:mx-1 shrink-0" />
@@ -100,7 +100,7 @@ const SongToolbar: React.FC<SongToolbarProps> = ({
         className="shrink-0 flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 rounded-xl text-[10px] font-bold uppercase tracking-wider text-gray-300 transition-all active:scale-95 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] cursor-pointer"
       >
         <Plus size={12} className="text-orange-accent" />
-        Row
+        Рядок
       </button>
 
       <button
@@ -108,7 +108,7 @@ const SongToolbar: React.FC<SongToolbarProps> = ({
         className="shrink-0 flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 rounded-xl text-[10px] font-bold uppercase tracking-wider text-gray-300 transition-all active:scale-95 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] cursor-pointer"
       >
         <LayoutList size={12} className="text-orange-accent" />
-        Section
+        Блок
       </button>
 
       {/* Stanza Rhyme Scheme Switcher */}

@@ -256,7 +256,7 @@ export async function queryAndRankRhymes(params: {
   bpm: number;
   beats: number;
   excludeVerbs?: boolean;
-}): Promise<{ candidates: RankedRhymeCandidate[]; queryTimeMs: number }> {
+}): Promise<{ candidates: RankedRhymeCandidate[]; queryTimeMs: number; source: 'sqlite' | 'offline' }> {
   const {
     rhymeSignature,
     anchorWord,
@@ -275,6 +275,7 @@ export async function queryAndRankRhymes(params: {
   const clampedDeltaS = Math.max(1, Math.min(6, deltaS));
 
   let rawCandidates: RawRhymeCandidate[] = [];
+  let source: 'sqlite' | 'offline' = 'offline';
 
   // 1. Try sub-millisecond SQLite backend (/api/rhymes)
   try {
@@ -287,8 +288,9 @@ export async function queryAndRankRhymes(params: {
     const resp = await fetch(`/api/rhymes?${qs.toString()}`);
     if (resp.ok) {
       const data = await resp.json();
-      if (Array.isArray(data.candidates) && data.candidates.length > 0) {
+      if (!data.fallback && Array.isArray(data.candidates) && data.candidates.length > 0) {
         rawCandidates = data.candidates;
+        source = 'sqlite';
       }
     }
   } catch {
@@ -409,5 +411,6 @@ export async function queryAndRankRhymes(params: {
   return {
     candidates: ranked.slice(0, 25),
     queryTimeMs,
+    source,
   };
 }

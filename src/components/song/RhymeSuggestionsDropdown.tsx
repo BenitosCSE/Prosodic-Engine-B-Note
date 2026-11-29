@@ -10,6 +10,7 @@ interface RhymeSuggestionsDropdownProps {
   insertWithAccent: boolean;
   excludeVerbs: boolean;
   queryTimeMs: number;
+  source: 'sqlite' | 'offline';
   onSelectCandidate: (candidate: RankedRhymeCandidate) => void;
   onToggleInsertWithAccent: () => void;
   onToggleExcludeVerbs: () => void;
@@ -55,6 +56,7 @@ const RhymeSuggestionsDropdown: React.FC<RhymeSuggestionsDropdownProps> = ({
   insertWithAccent,
   excludeVerbs,
   queryTimeMs,
+  source,
   onSelectCandidate,
   onToggleInsertWithAccent,
   onToggleExcludeVerbs,
@@ -229,7 +231,7 @@ const RhymeSuggestionsDropdown: React.FC<RhymeSuggestionsDropdownProps> = ({
       {/* Footer Keyboard Hint */}
       <div className="px-2.5 py-1 bg-black/50 border-t border-white/5 flex items-center justify-between text-[9px] text-gray-500 font-mono">
         <span>↑/↓ вибір • Enter/Tab вставити • Esc закрити • Ctrl+Space виклик</span>
-        <span>SQLite WAL Index (1.44M форм)</span>
+        <span>{source === 'sqlite' ? 'SQLite Index' : 'Fast Offline Index'}</span>
       </div>
     </div>
   );

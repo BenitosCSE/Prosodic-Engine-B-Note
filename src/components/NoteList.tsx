@@ -2,11 +2,12 @@ import React, { useState, useMemo } from 'react';
 import { 
   Search as SearchIcon, FileText, Clock, 
   Folder, Plus, Tag, Briefcase, Heart, Star, 
-  Coffee, Zap, Trash2, LayoutGrid, Music, Disc3, Flame, Copy, Check
+  Coffee, Zap, Trash2, LayoutGrid, Music, Disc3, Flame, Copy, Check, Pin
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Note, Group, saveGroup, deleteGroup } from '../db';
 import { SongContent } from './song/types';
+import { copyTextToClipboard } from '../utils/noteUtils';
 
 interface NoteListProps {
   notes: Note[];
@@ -15,6 +16,7 @@ interface NoteListProps {
   onGroupsUpdate: () => void;
   onDelete: (id: number) => void;
   onCopyIncrement?: (id: number) => void;
+  onTogglePin?: (id: number) => void;
   isSearchVisible: boolean;
   onSearchToggle: () => void;
 }
@@ -45,8 +47,38 @@ function extractSongPassport(note: Note): { bpm: number; beats: number; lineCoun
   }
 }
 
+function highlightQueryText(text: string, query: string): React.ReactNode {
+  const q = query.trim();
+  if (!q) return text;
+  const escaped = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const parts = text.split(new RegExp(`(${escaped})`, 'gi'));
+  return parts.map((part, i) =>
+    part.toLowerCase() === q.toLowerCase() ? (
+      <mark key={i} className="bg-orange-accent/30 text-orange-accent rounded px-0.5 font-semibold">
+        {part}
+      </mark>
+    ) : (
+      <React.Fragment key={i}>{part}</React.Fragment>
+    )
+  );
+}
+
+function extractNotePreview(note: Note): string {
+  if (!note.plainText) return '';
+  const nonEmptyLines = note.plainText
+    .split(/\r?\n/)
+    .map(l => l.trim())
+    .filter(Boolean);
+  if (nonEmptyLines.length === 0) return '';
+  const firstMatchesTitle =
+    nonEmptyLines[0].toLowerCase() === (note.title || '').trim().toLowerCase() ||
+    (note.title && nonEmptyLines[0].startsWith(note.title));
+  const bodyLines = firstMatchesTitle ? nonEmptyLines.slice(1) : nonEmptyLines;
+  return (bodyLines.join(' ') || nonEmptyLines[0]).substring(0, 140);
+}
+
 const NoteList: React.FC<NoteListProps> = ({ 
-  notes, groups, onNoteClick, onGroupsUpdate, onDelete, onCopyIncrement, isSearchVisible 
+  notes, groups, onNoteClick, onGroupsUpdate, onDelete, onCopyIncrement, onTogglePin, isSearchVisible 
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedGroupId, setSelectedGroupId] = useState<number | 'all' | 'notes' | 'songs'>('all');
@@ -78,7 +110,12 @@ const NoteList: React.FC<NoteListProps> = ({
     }
 
     result.sort((a, b) => {
-      // Notes (type !== 'song') always come first on the main screen
+      // Pinned items always float to the top
+      const aPinned = Boolean(a.pinned);
+      const bPinned = Boolean(b.pinned);
+      if (aPinned !== bPinned) return aPinned ? -1 : 1;
+
+      // Notes (type !== 'song') come first on the main screen
       const aIsNote = (a.type || 'note') !== 'song';
       const bIsNote = (b.type || 'note') !== 'song';
       if (aIsNote !== bIsNote) {
@@ -96,10 +133,11 @@ const NoteList: React.FC<NoteListProps> = ({
     return result;
   }, [notes, searchQuery, selectedGroupId, sortMode]);
 
-  const handleQuickCopy = (e: React.MouseEvent, note: Note) => {
+  const handleQuickCopy = async (e: React.MouseEvent, note: Note) => {
     e.stopPropagation();
     const textToCopy = note.plainText || '';
-    navigator.clipboard.writeText(textToCopy);
+    const ok = await copyTextToClipboard(textToCopy);
+    if (!ok) return;
     if (note.id && onCopyIncrement) {
       onCopyIncrement(note.id);
     }
@@ -299,6 +337,7 @@ const NoteList: React.FC<NoteListProps> = ({
                 const passport = extractSongPassport(note);
                 const copyCount = note.copyCount || 0;
                 const isCopied = copiedNoteId === note.id;
+                const notePreview = passport ? '' : extractNotePreview(note);
                 return (
                   <motion.div 
                     key={note.id}
@@ -306,14 +345,23 @@ const NoteList: React.FC<NoteListProps> = ({
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ type: 'spring', stiffness: 380, damping: 28, delay: Math.min(idx * 0.03, 0.25) }}
                     onClick={() => onNoteClick(note)}
-                    className="matte-card p-4 cursor-pointer hover:border-orange-accent/40 hover:-translate-y-0.5 transition-all group relative overflow-hidden flex flex-col justify-between"
+                    className={`matte-card p-4 cursor-pointer hover:border-orange-accent/40 hover:-translate-y-0.5 transition-all group relative overflow-hidden flex flex-col justify-between ${
+                      note.pinned ? 'border-orange-accent/30' : ''
+                    }`}
                   >
-                    <div className="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-[#ffa233] to-[#ff5500] opacity-0 group-hover:opacity-100 transition-opacity" />
+                    <div
+                      className={`absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-[#ffa233] to-[#ff5500] transition-opacity ${
+                        note.pinned ? 'opacity-80' : 'opacity-0 group-hover:opacity-100'
+                      }`}
+                    />
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex flex-col gap-1.5 min-w-0 flex-grow">
                         <div className="flex items-center gap-2 flex-wrap">
+                          {note.pinned && (
+                            <Pin size={13} className="text-orange-accent shrink-0 fill-orange-accent/30" />
+                          )}
                           <h3 className="text-base sm:text-lg font-bold text-gray-100 group-hover:text-orange-accent transition-colors truncate max-w-full">
-                            {note.title}
+                            {highlightQueryText(note.title, searchQuery)}
                           </h3>
                           {passport && (
                             <div className="flex items-center gap-1.5 shrink-0">
@@ -335,13 +383,13 @@ const NoteList: React.FC<NoteListProps> = ({
                         {passport ? (
                           passport.preview && (
                             <p className="text-xs text-gray-400/80 italic truncate">
-                              «{passport.preview}»
+                              «{highlightQueryText(passport.preview, searchQuery)}»
                             </p>
                           )
                         ) : (
-                          note.plainText && (
+                          notePreview && (
                             <p className="text-xs text-gray-400/70 truncate">
-                              {note.plainText.split('\n').slice(1).join(' ').trim() || note.plainText}
+                              {highlightQueryText(notePreview, searchQuery)}
                             </p>
                           )
                         )}
@@ -356,12 +404,12 @@ const NoteList: React.FC<NoteListProps> = ({
                             className={`flex items-center gap-1 ${
                               copyCount > 0 ? 'text-orange-accent font-mono' : 'text-gray-500 font-mono'
                             }`}
-                            title="Кількість копіпастів"
+                            title="Кількість копіювань"
                           >
                             <Copy size={10} />
                             {copyCount}
                           </span>
-                          {note.groupId && (
+                          {note.groupId && groups.some(g => g.id === note.groupId) && (
                             <>
                               <span className="opacity-30">•</span>
                               <div className="flex items-center gap-1 text-orange-accent/70 truncate">
@@ -372,7 +420,23 @@ const NoteList: React.FC<NoteListProps> = ({
                           )}
                         </div>
                       </div>
-                      <div className="flex items-center gap-1.5 shrink-0">
+                      <div className="flex items-center gap-1 shrink-0">
+                        {onTogglePin && note.id && (
+                          <button
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              onTogglePin(note.id!);
+                            }}
+                            className={`p-2 rounded-lg transition-all cursor-pointer ${
+                              note.pinned
+                                ? 'bg-orange-accent/15 text-orange-accent'
+                                : 'text-gray-500 hover:text-orange-accent hover:bg-orange-accent/10 touch-visible-hover'
+                            }`}
+                            title={note.pinned ? 'Відкріпити' : 'Закріпити зверху'}
+                          >
+                            <Pin size={14} className={note.pinned ? 'fill-orange-accent/40' : ''} />
+                          </button>
+                        )}
                         <button
                           onClick={(e) => handleQuickCopy(e, note)}
                           className={`p-2 rounded-lg transition-all cursor-pointer ${
@@ -420,25 +484,25 @@ const NoteList: React.FC<NoteListProps> = ({
               <div className="w-16 h-16 bg-red-500/10 rounded-full flex items-center justify-center mx-auto mb-6">
                 <Trash2 size={32} className="text-red-500" />
               </div>
-              <h3 className="text-xl font-bold text-center mb-2">Delete Note?</h3>
+              <h3 className="text-xl font-bold text-center mb-2">Видалити запис?</h3>
               <p className="text-gray-400 text-center text-sm mb-8">
-                This action is permanent and cannot be undone. Are you sure?
+                Цю дію неможливо скасувати. Ви впевнені?
               </p>
               <div className="flex gap-4">
                 <button 
                   onClick={() => setNoteToDelete(null)}
-                  className="flex-1 py-3 bg-white/5 hover:bg-white/10 rounded-lg font-bold transition-colors"
+                  className="flex-1 py-3 bg-white/5 hover:bg-white/10 rounded-lg font-bold transition-colors cursor-pointer"
                 >
-                  Cancel
+                  Скасувати
                 </button>
                 <button 
                   onClick={() => {
                     onDelete(noteToDelete);
                     setNoteToDelete(null);
                   }}
-                  className="flex-1 py-3 bg-red-500 hover:bg-red-600 text-white rounded-lg font-bold transition-colors shadow-lg shadow-red-500/20"
+                  className="flex-1 py-3 bg-red-500 hover:bg-red-600 text-white rounded-lg font-bold transition-colors shadow-lg shadow-red-500/20 cursor-pointer"
                 >
-                  Delete
+                  Видалити
                 </button>
               </div>
             </div>
@@ -452,25 +516,25 @@ const NoteList: React.FC<NoteListProps> = ({
               <div className="w-16 h-16 bg-red-500/10 rounded-full flex items-center justify-center mx-auto mb-6">
                 <Folder size={32} className="text-red-500" />
               </div>
-              <h3 className="text-xl font-bold text-center mb-2">Delete Group?</h3>
+              <h3 className="text-xl font-bold text-center mb-2">Видалити категорію?</h3>
               <p className="text-gray-400 text-center text-sm mb-8">
-                Notes will remain but become ungrouped. Are you sure?
+                Усі нотатки збережуться, але стануть без категорії.
               </p>
               <div className="flex gap-4">
                 <button 
                   onClick={() => setGroupToDelete(null)}
-                  className="flex-1 py-3 bg-white/5 hover:bg-white/10 rounded-lg font-bold transition-colors"
+                  className="flex-1 py-3 bg-white/5 hover:bg-white/10 rounded-lg font-bold transition-colors cursor-pointer"
                 >
-                  Cancel
+                  Скасувати
                 </button>
                 <button 
                   onClick={() => {
                     handleDeleteGroup(groupToDelete);
                     setGroupToDelete(null);
                   }}
-                  className="flex-1 py-3 bg-red-500 hover:bg-red-600 text-white rounded-lg font-bold transition-colors shadow-lg shadow-red-500/20"
+                  className="flex-1 py-3 bg-red-500 hover:bg-red-600 text-white rounded-lg font-bold transition-colors shadow-lg shadow-red-500/20 cursor-pointer"
                 >
-                  Delete
+                  Видалити
                 </button>
               </div>
             </div>
@@ -482,13 +546,17 @@ const NoteList: React.FC<NoteListProps> = ({
       {isCreatingGroup && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center p-6 bg-black/80 backdrop-blur-sm">
           <div className="matte-card w-full max-w-md p-6 animate-in zoom-in-95 duration-200">
-            <h3 className="text-xl font-bold mb-4 orange-text-gradient">Create New Group</h3>
+            <h3 className="text-xl font-bold mb-4 orange-text-gradient">Нова категорія</h3>
             <input 
               autoFocus
               type="text"
-              placeholder="Group name..."
+              placeholder="Назва категорії..."
               value={newGroupName}
               onChange={(e) => setNewGroupName(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') handleCreateGroup();
+                if (e.key === 'Escape') setIsCreatingGroup(false);
+              }}
               className="w-full bg-black/40 border border-white/10 rounded-lg p-3 mb-6 focus:outline-none focus:border-orange-accent"
             />
             
@@ -497,7 +565,7 @@ const NoteList: React.FC<NoteListProps> = ({
                 <button
                   key={item.name}
                   onClick={() => setNewGroupIcon(item.name)}
-                  className={`p-3 rounded-lg flex items-center justify-center transition-all ${
+                  className={`p-3 rounded-lg flex items-center justify-center transition-all cursor-pointer ${
                     newGroupIcon === item.name ? 'bg-orange-accent text-black' : 'bg-white/5 text-gray-400 hover:bg-white/10'
                   }`}
                 >
@@ -509,15 +577,15 @@ const NoteList: React.FC<NoteListProps> = ({
             <div className="flex gap-3">
               <button 
                 onClick={() => setIsCreatingGroup(false)}
-                className="flex-1 py-3 rounded-lg border border-white/10 text-gray-400 hover:bg-white/5"
+                className="flex-1 py-3 rounded-lg border border-white/10 text-gray-400 hover:bg-white/5 cursor-pointer"
               >
-                Cancel
+                Скасувати
               </button>
               <button 
                 onClick={handleCreateGroup}
-                className="flex-1 py-3 rounded-lg bg-orange-accent text-black font-bold"
+                className="flex-1 py-3 rounded-lg bg-orange-accent text-black font-bold cursor-pointer"
               >
-                Create
+                Створити
               </button>
             </div>
           </div>

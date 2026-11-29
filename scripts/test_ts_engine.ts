@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { createRequire } from 'module';
 import {
   analyzeText,
   analyzeTextCached,
@@ -8,9 +9,14 @@ import {
   detectStress,
   evaluateJunctionBiomechanics,
   fnv1a64,
+  hydrateBinaryStressDiff,
+  lookupBinaryStressDiff,
+  lookupWordStress,
 } from '../src/utils/prosodyEngine';
 import { resolveStanzaAnchorLine } from '../src/utils/rhymeEngine';
 import { Row } from '../src/components/song/types';
+
+const require = createRequire(import.meta.url);
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -172,6 +178,77 @@ async function runTests() {
   );
   console.log(
     `✓ Task 1 Benchmark (120-line Song Keystroke Re-analysis): BEFORE = ${avgBeforeMs.toFixed(3)} ms | AFTER (Dirty-Line Cache) = ${avgAfterMs.toFixed(3)} ms (${speedup.toFixed(1)}x faster)`
+  );
+
+  // 6. Core v2.6 Test: Binary Diff Homographs via stress-diff-meta.json (without stress-db.json)
+  const metaPath = path.join(__dirname, '..', 'public', 'stress-diff-meta.json');
+  const metaJson = JSON.parse(fs.readFileSync(metaPath, 'utf-8'));
+  assert(
+    metaJson.homographs && Object.keys(metaJson.homographs).length > 1000,
+    'Expected stress-diff-meta.json to contain populated homographs map'
+  );
+  const hydrated = hydrateBinaryStressDiff(buf, metaJson);
+  assert(hydrated === true, 'Expected hydrateBinaryStressDiff to succeed');
+
+  const homographWord = 'замок';
+  const binHomHit = lookupBinaryStressDiff(homographWord);
+  assert(binHomHit !== null && binHomHit.isHomograph, `Expected '${homographWord}' to be flagged as homograph in stress-diff.bin`);
+  assert(
+    Array.isArray(binHomHit!.candidates) && binHomHit!.candidates!.length > 1,
+    `Expected homograph candidates for '${homographWord}' directly from stress-diff-meta.json`
+  );
+  const wordLookup = lookupWordStress(homographWord, 2, {});
+  assert(
+    Array.isArray(wordLookup.candidates) && wordLookup.candidates.length > 1,
+    `Expected lookupWordStress('${homographWord}') to return homograph candidates without loading stress-db.json`
+  );
+  console.log(
+    `✓ Core v2.6 (Binary Meta Homographs without stress-db.json: '${homographWord}' -> [${wordLookup.candidates!.join(', ')}], ${Object.keys(metaJson.homographs).length.toLocaleString()} homographs): PASSED`
+  );
+
+  // 7. Core v2.6 Test: Trailing dangling proclitic ("Я йду в")
+  const baseLine = analyzeText('Я йду', 120, 4, {});
+  const danglingProcliticLine = analyzeText('Я йду в', 120, 4, {});
+  assert(danglingProcliticLine.S === baseLine.S, `Expected same syllable count for 'Я йду в' (${danglingProcliticLine.S}) and 'Я йду' (${baseLine.S})`);
+  const lastBaseSyl = baseLine.syllables[baseLine.syllables.length - 1];
+  const lastDanglingSyl = danglingProcliticLine.syllables[danglingProcliticLine.syllables.length - 1];
+  assert(lastDanglingSyl.closed === true, `Expected trailing proclitic 'в' to close previous syllable`);
+  assert(lastDanglingSyl.opennessScore === 0.0, `Expected opennessScore === 0.0 on syllable closed by trailing proclitic, got ${lastDanglingSyl.opennessScore}`);
+  assert(
+    lastDanglingSyl.consonants > lastBaseSyl.consonants,
+    `Expected consonants count to absorb trailing proclitic (${lastDanglingSyl.consonants} > ${lastBaseSyl.consonants})`
+  );
+  console.log('✓ Core v2.6 (Trailing dangling proclitic "Я йду в" attached to final syllable): PASSED');
+
+  // 8. Core v2.6 Test: English initial 'y' glide before vowel ("yes", "you", "young", "year")
+  const yesMetrics = analyzeText('yes', 120, 4, {});
+  assert(yesMetrics.S === 1, `Expected 'yes' to have 1 syllable (initial y is glide [j]), got ${yesMetrics.S}`);
+  const youMetrics = analyzeText('you', 120, 4, {});
+  assert(youMetrics.S === 2, `Expected 'you' to not count initial 'y' as a 3rd vowel nucleus, got ${youMetrics.S}`);
+  const myMetrics = analyzeText('my', 120, 4, {});
+  assert(myMetrics.S === 1, `Expected 'my' to still count non-initial 'y' as vowel (1 syllable), got ${myMetrics.S}`);
+  console.log('✓ Core v2.6 (English initial "y" glide in "yes"/"you" while preserving vowel "y" in "my"): PASSED');
+
+  // 9. Core v2.6 Test: Monolithic SQLite data/rhymes.db existence & sub-5ms query
+  const dbPath = path.join(__dirname, '..', 'data', 'rhymes.db');
+  assert(fs.existsSync(dbPath), 'Expected monolithic data/rhymes.db to exist');
+  assert(!fs.existsSync(`${dbPath}-wal`), 'Expected no orphan data/rhymes.db-wal sidecar');
+  assert(!fs.existsSync(`${dbPath}-shm`), 'Expected no orphan data/rhymes.db-shm sidecar');
+
+  const { DatabaseSync } = require('node:sqlite');
+  const db = new DatabaseSync(dbPath, { readOnly: true });
+  const tSql0 = performance.now();
+  const rows = db
+    .prepare(
+      `SELECT word, stressed_word, rhyme_sig, syllable_count FROM words WHERE rhyme_sig = ? AND syllable_count BETWEEN ? AND ? ORDER BY (syllable_count = ?) DESC, freq_tier ASC, singability DESC LIMIT 30`
+    )
+    .all('окий', 2, 4, 3) as any[];
+  const sqlMs = performance.now() - tSql0;
+  db.close();
+  assert(rows.length > 0, `Expected non-empty SQLite candidates for sig='окий', got 0`);
+  assert(sqlMs < 5.0, `Expected SQLite rhyme query < 5ms, got ${sqlMs.toFixed(3)}ms`);
+  console.log(
+    `✓ Core v2.6 (Monolithic SQLite data/rhymes.db: ${rows.length} candidates for 'окий' in ${sqlMs.toFixed(3)} ms): PASSED`
   );
 }
 

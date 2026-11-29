@@ -248,6 +248,41 @@ def load_corpus() -> Tuple[Dict[str, List[int]], Set[str], Set[str]]:
             word_stresses[cw] = [int(x) for x in s_list]
             tier1_words.add(cw)
 
+    # 2b. Also ingest /public/rhymes-fast.json if present (ensures rich SQLite coverage even without /tmp/stress.txt)
+    fast_rhyme_path = PUBLIC_DIR / "rhymes-fast.json"
+    if fast_rhyme_path.exists():
+        try:
+            rf = json.loads(fast_rhyme_path.read_text(encoding="utf-8"))
+            for bucket in rf.values():
+                if not isinstance(bucket, list):
+                    continue
+                for item in bucket:
+                    raw_w = str(item.get("w", "")).lower().strip()
+                    raw_sw = str(item.get("sw", raw_w)).lower().strip()
+                    if not raw_w:
+                        continue
+                    for ap in ("’", "ʼ", "‘", "`"):
+                        raw_w = raw_w.replace(ap, "'")
+                        raw_sw = raw_sw.replace(ap, "'")
+                    v_idx = 0
+                    s_idx = -1
+                    for ch in raw_sw:
+                        if ch == "\u0301":
+                            if s_idx == -1 and v_idx > 0:
+                                s_idx = v_idx - 1
+                        elif ch in VOWELS:
+                            v_idx += 1
+                    if v_idx == 1:
+                        s_idx = 0
+                    elif s_idx == -1 and v_idx > 1:
+                        s_idx = detect_stress(raw_w)
+                    if v_idx >= 1 and s_idx != -1:
+                        if raw_w not in word_stresses:
+                            word_stresses[raw_w] = [s_idx]
+                        tier1_words.add(raw_w)
+        except Exception as e:
+            print(f"[Corpus] Skipped rhymes-fast.json merge: {e}")
+
     # 3. Stream raw 2.93M wordform corpus /tmp/stress.txt if available
     raw_corpus_path = Path("/tmp/stress.txt")
     raw_lines = 0
@@ -359,11 +394,13 @@ def build_binary_diff_index(
         "matchedByDetectStress": matched_by_rule,
         "diffRecordCount": record_count,
         "collisionCount": len(collisions),
+        "homographCount": len(homograph_map),
         "binarySizeBytes": bin_size_bytes,
         "compileTimeSec": round(t_compile, 3),
         "collisions": collisions,
+        "homographs": homograph_map,
     }
-    out_meta_path.write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
+    out_meta_path.write_text(json.dumps(meta, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     print(
         f"[BinaryDiff] {out_bin_path.name}: checked={total_checked:,} | "
@@ -469,8 +506,9 @@ def build_sqlite_rhyme_db(
     """
     t0 = time.perf_counter()
     db_path.parent.mkdir(parents=True, exist_ok=True)
-    if db_path.exists():
-        db_path.unlink()
+    for sidecar in (db_path, Path(f"{db_path}-wal"), Path(f"{db_path}-shm")):
+        if sidecar.exists():
+            sidecar.unlink()
 
     conn = sqlite3.connect(str(db_path))
     cur = conn.cursor()
@@ -599,12 +637,27 @@ def build_sqlite_rhyme_db(
         _ = cur.fetchall()
         q_times_ms.append((time.perf_counter() - qt0) * 1000.0)
 
+    # Finalize into a single self-contained monolithic SQLite file (zero -wal/-shm dependency)
+    cur.execute("PRAGMA wal_checkpoint(TRUNCATE);")
+    cur.execute("PRAGMA journal_mode = DELETE;")
+    cur.execute("VACUUM;")
+    conn.commit()
     conn.close()
 
-    fast_json_path.write_text(
-        json.dumps(fast_browser_buckets, ensure_ascii=False, separators=(",", ":")),
-        encoding="utf-8"
-    )
+    # Only overwrite fast_json_path if we generated a richer or fresh set (or file doesn't exist)
+    existing_fast_entries = 0
+    if fast_json_path.exists():
+        try:
+            old_fast = json.loads(fast_json_path.read_text(encoding="utf-8"))
+            existing_fast_entries = sum(len(v) for v in old_fast.values() if isinstance(v, list))
+        except Exception:
+            existing_fast_entries = 0
+    new_fast_entries = sum(len(v) for v in fast_browser_buckets.values())
+    if new_fast_entries >= existing_fast_entries or not fast_json_path.exists():
+        fast_json_path.write_text(
+            json.dumps(fast_browser_buckets, ensure_ascii=False, separators=(",", ":")),
+            encoding="utf-8"
+        )
 
     t_total = time.perf_counter() - t0
     db_size_mb = db_path.stat().st_size / 1024 / 1024
@@ -620,28 +673,49 @@ def build_sqlite_rhyme_db(
     }
 
 
+def sync_homographs_into_meta(meta_path: Path, homograph_map: Dict[str, List[int]]) -> None:
+    if not meta_path.exists():
+        return
+    meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    meta["homographCount"] = len(homograph_map)
+    meta["homographs"] = homograph_map
+    meta_path.write_text(json.dumps(meta, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"[MetaSync] Updated {meta_path.name} with {len(homograph_map):,} homographs ({meta_path.stat().st_size / 1024:.1f} KB)")
+
+
 def main() -> None:
     print("=" * 80)
-    print(" B-NoTe Core v2.5 — Offline Dictionary & SQLite Rhyme Index Compiler")
+    print(" B-NoTe Core v2.6 — Offline Dictionary & SQLite Rhyme Index Compiler")
     print("=" * 80)
 
     word_stresses, tier1_words, tier2_words = load_corpus()
+    raw_corpus_available = Path("/tmp/stress.txt").exists()
 
-    # 1. Build Full 2.6M Corpus Binary Diff Index (/data/stress-diff-full.bin) and validate 100% accuracy
     full_bin_path = DATA_DIR / "stress-diff-full.bin"
     full_meta_path = DATA_DIR / "stress-diff-full-meta.json"
-    build_binary_diff_index(word_stresses, full_bin_path, full_meta_path)
-    validate_100_percent_accuracy(word_stresses, full_bin_path, full_meta_path)
-
-    # 2. Build Browser Zero-Copy Binary Diff Index (/public/stress-diff.bin) for instant client fetch
-    # Includes all tier1 + tier2 words that differ from detect_stress
-    browser_subset = tier1_words | tier2_words
     browser_bin_path = PUBLIC_DIR / "stress-diff.bin"
     browser_meta_path = PUBLIC_DIR / "stress-diff-meta.json"
-    build_binary_diff_index(word_stresses, browser_bin_path, browser_meta_path, subset_filter=browser_subset)
-    validate_100_percent_accuracy(word_stresses, browser_bin_path, browser_meta_path, subset_filter=browser_subset)
 
-    # 3. Build SQLite Reverse Rhyme Index (/data/rhymes.db) + Browser Fast Rhyme Fallback (/public/rhymes-fast.json)
+    if raw_corpus_available or not browser_bin_path.exists() or browser_bin_path.stat().st_size < 1_000_000:
+        # 1. Build Full Corpus Binary Diff Index (/data/stress-diff-full.bin) and validate 100% accuracy
+        build_binary_diff_index(word_stresses, full_bin_path, full_meta_path)
+        validate_100_percent_accuracy(word_stresses, full_bin_path, full_meta_path)
+
+        # 2. Build Browser Zero-Copy Binary Diff Index (/public/stress-diff.bin)
+        browser_subset = tier1_words | tier2_words
+        build_binary_diff_index(word_stresses, browser_bin_path, browser_meta_path, subset_filter=browser_subset)
+        validate_100_percent_accuracy(word_stresses, browser_bin_path, browser_meta_path, subset_filter=browser_subset)
+    else:
+        # Preserve existing full 7.1MB / 16.2MB binary diff indexes and enrich their meta JSONs with homographs
+        homograph_map = {
+            w: stresses
+            for w, stresses in word_stresses.items()
+            if len(stresses) > 1 and sum(1 for ch in w if ch in VOWELS) > 1
+        }
+        sync_homographs_into_meta(browser_meta_path, homograph_map)
+        sync_homographs_into_meta(full_meta_path, homograph_map)
+
+    # 3. Build monolithic SQLite Reverse Rhyme Index (/data/rhymes.db) + Browser Fast Rhyme Fallback
     rhyme_db_path = DATA_DIR / "rhymes.db"
     fast_rhyme_json = PUBLIC_DIR / "rhymes-fast.json"
     build_sqlite_rhyme_db(word_stresses, tier1_words, tier2_words, rhyme_db_path, fast_rhyme_json)
@@ -650,3 +724,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+

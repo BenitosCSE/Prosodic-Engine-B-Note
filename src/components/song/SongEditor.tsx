@@ -191,6 +191,7 @@ const SortableRow = ({
 const SongEditor: React.FC<SongEditorProps> = ({ note, groups, onSave, onClose, onDelete }) => {
   const {
     settings,
+    applySongSettings,
     updateBPM,
     updateBeats,
     updateSubdivisions,
@@ -207,7 +208,7 @@ const SongEditor: React.FC<SongEditorProps> = ({ note, groups, onSave, onClose, 
     settings.metronome
   );
 
-  const [title, setTitle] = useState(note?.title || 'Untitled Song');
+  const [title, setTitle] = useState(note?.title || 'Нова пісня');
   const [rows, setRows] = useState<Row[]>([]);
   const [autoFocusId, setAutoFocusId] = useState<string | null>(null);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
@@ -215,6 +216,13 @@ const SongEditor: React.FC<SongEditorProps> = ({ note, groups, onSave, onClose, 
   const [customMetatagStore, setCustomMetatagStore] = useState<CustomMetatagStore>(() =>
     loadCustomMetatagStore()
   );
+  // Per-track Suno prompt state (isolated from global localStorage store)
+  const [globalStyleChips, setGlobalStyleChips] = useState<MetatagChip[]>([]);
+  const [excludeStyleChips, setExcludeStyleChips] = useState<MetatagChip[]>([]);
+  const [musicalKey, setMusicalKey] = useState<string>('A Minor');
+  const [lockKeyBpmInStyle, setLockKeyBpmInStyle] = useState<boolean>(false);
+  const [useMaxModeHeader, setUseMaxModeHeader] = useState<boolean>(false);
+
   const [copiedStyle, setCopiedStyle] = useState(false);
   const [copiedExclude, setCopiedExclude] = useState(false);
   const [customExcludeInput, setCustomExcludeInput] = useState('');
@@ -222,6 +230,7 @@ const SongEditor: React.FC<SongEditorProps> = ({ note, groups, onSave, onClose, 
   const [currentId, setCurrentId] = useState<number | undefined>(note?.id);
   const [selectedGroupId, setSelectedGroupId] = useState<number | undefined>(note?.groupId);
   const [showGroupPicker, setShowGroupPicker] = useState(false);
+  const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
   const [isAnalyzeModalOpen, setIsAnalyzeModalOpen] = useState(false);
   const [analyzeTextValue, setAnalyzeTextValue] = useState('');
   const [rhymeScheme, setRhymeScheme] = useState<StanzaRhymeScheme>('ABAB');
@@ -272,7 +281,7 @@ const SongEditor: React.FC<SongEditorProps> = ({ note, groups, onSave, onClose, 
     }
   };
 
-  // Initialize data and normalize section headers to Latin
+  // Initialize per-song rows, rhythm passport (BPM/beats/subdivisions), merged dictionary, and isolated Suno track state
   useEffect(() => {
     if (note?.content) {
       try {
@@ -280,45 +289,63 @@ const SongEditor: React.FC<SongEditorProps> = ({ note, groups, onSave, onClose, 
         const normalizedRows = (content.rows || []).map(r =>
           r.isSection ? { ...r, text: normalizeSectionToLatin(r.text) } : r
         );
+        setTitle(note.title || 'Нова пісня');
+        setSelectedGroupId(note.groupId);
         setRows(normalizedRows);
         setCurrentId(note.id);
-        if (content.dictionary) {
-          updateDictionary({ ...settings.customDictionary, ...content.dictionary });
-        }
-        if (
-          content.globalStyleChips ||
-          content.excludeStyleChips ||
-          content.metatagFormatMode ||
-          content.musicalKey !== undefined ||
-          content.lockKeyBpmInStyle !== undefined ||
-          content.useMaxModeHeader !== undefined
-        ) {
+
+        // Restore per-song tempo/meter passport while merging custom stress dictionaries
+        const mergedSongDict = {
+          ...(content.settings?.customDictionary || {}),
+          ...(content.dictionary || {}),
+        };
+        applySongSettings({
+          ...(content.settings
+            ? {
+                bpm: content.settings.bpm,
+                beats: content.settings.beats,
+                subdivisions: content.settings.subdivisions,
+              }
+            : {}),
+          ...(Object.keys(mergedSongDict).length > 0 ? { customDictionary: mergedSongDict } : {}),
+        });
+
+        // Restore isolated per-track Suno state
+        setGlobalStyleChips(Array.isArray(content.globalStyleChips) ? content.globalStyleChips : []);
+        setExcludeStyleChips(Array.isArray(content.excludeStyleChips) ? content.excludeStyleChips : []);
+        setMusicalKey(content.musicalKey || 'A Minor');
+        setLockKeyBpmInStyle(Boolean(content.lockKeyBpmInStyle));
+        setUseMaxModeHeader(Boolean(content.useMaxModeHeader));
+
+        if (content.metatagFormatMode) {
           setCustomMetatagStore(prev => {
-            const next: CustomMetatagStore = {
-              ...prev,
-              globalStyleChips: content.globalStyleChips ?? prev.globalStyleChips,
-              excludeStyleChips: content.excludeStyleChips ?? prev.excludeStyleChips,
-              formatMode: content.metatagFormatMode ?? prev.formatMode,
-              musicalKey: content.musicalKey ?? prev.musicalKey,
-              lockKeyBpmInStyle: content.lockKeyBpmInStyle ?? prev.lockKeyBpmInStyle,
-              useMaxModeHeader: content.useMaxModeHeader ?? prev.useMaxModeHeader,
-            };
+            if (prev.formatMode === content.metatagFormatMode) return prev;
+            const next = { ...prev, formatMode: content.metatagFormatMode! };
             saveCustomMetatagStore(next);
             return next;
           });
         }
+        setIsSaved(true);
       } catch (e) {
         console.error('Failed to parse song content', e);
         setRows([{ id: '1', text: '', isSection: false }]);
       }
     } else {
+      setTitle('Нова пісня');
+      setSelectedGroupId(undefined);
       setRows([
         { id: 'sec-1', text: '[VERSE]', isSection: true, metatags: [] },
         { id: '1', text: '', isSection: false },
       ]);
       setCurrentId(undefined);
+      setGlobalStyleChips([]);
+      setExcludeStyleChips([]);
+      setMusicalKey('A Minor');
+      setLockKeyBpmInStyle(false);
+      setUseMaxModeHeader(false);
+      setIsSaved(true);
     }
-  }, [note]);
+  }, [note, applySongSettings]);
 
   const handleToggleMetatagMode = () => {
     setIsMetatagMode(prev => {
@@ -415,26 +442,18 @@ const SongEditor: React.FC<SongEditorProps> = ({ note, groups, onSave, onClose, 
   };
 
   const handleUpdateGlobalStyleChips = (chips: MetatagChip[]) => {
-    setCustomMetatagStore(prev => {
-      const nextStore = { ...prev, globalStyleChips: chips };
-      saveCustomMetatagStore(nextStore);
-      return nextStore;
-    });
+    setGlobalStyleChips(chips);
     setIsSaved(false);
   };
 
   const handleUpdateExcludeStyleChips = (chips: MetatagChip[]) => {
-    setCustomMetatagStore(prev => {
-      const nextStore = { ...prev, excludeStyleChips: chips };
-      saveCustomMetatagStore(nextStore);
-      return nextStore;
-    });
+    setExcludeStyleChips(chips);
     setIsSaved(false);
   };
 
   const handleApplyExcludePreset = (tags: string[]) => {
-    setCustomMetatagStore(prev => {
-      const existingUpper = new Set(prev.excludeStyleChips.map(c => c.label.toUpperCase()));
+    setExcludeStyleChips(prev => {
+      const existingUpper = new Set(prev.map(c => c.label.toUpperCase()));
       const added: MetatagChip[] = [];
       tags.forEach(t => {
         if (!existingUpper.has(t.toUpperCase())) {
@@ -447,12 +466,7 @@ const SongEditor: React.FC<SongEditorProps> = ({ note, groups, onSave, onClose, 
           });
         }
       });
-      const nextStore = {
-        ...prev,
-        excludeStyleChips: [...prev.excludeStyleChips, ...added],
-      };
-      saveCustomMetatagStore(nextStore);
-      return nextStore;
+      return [...prev, ...added];
     });
     setIsSaved(false);
   };
@@ -468,30 +482,18 @@ const SongEditor: React.FC<SongEditorProps> = ({ note, groups, onSave, onClose, 
     setCustomExcludeInput('');
   };
 
-  const handleUpdateMusicalKey = (musicalKey: string) => {
-    setCustomMetatagStore(prev => {
-      const nextStore = { ...prev, musicalKey };
-      saveCustomMetatagStore(nextStore);
-      return nextStore;
-    });
+  const handleUpdateMusicalKey = (nextKey: string) => {
+    setMusicalKey(nextKey);
     setIsSaved(false);
   };
 
   const handleToggleLockKeyBpm = () => {
-    setCustomMetatagStore(prev => {
-      const nextStore = { ...prev, lockKeyBpmInStyle: !prev.lockKeyBpmInStyle };
-      saveCustomMetatagStore(nextStore);
-      return nextStore;
-    });
+    setLockKeyBpmInStyle(prev => !prev);
     setIsSaved(false);
   };
 
   const handleToggleMaxModeHeader = () => {
-    setCustomMetatagStore(prev => {
-      const nextStore = { ...prev, useMaxModeHeader: !prev.useMaxModeHeader };
-      saveCustomMetatagStore(nextStore);
-      return nextStore;
-    });
+    setUseMaxModeHeader(prev => !prev);
     setIsSaved(false);
   };
 
@@ -722,23 +724,19 @@ const SongEditor: React.FC<SongEditorProps> = ({ note, groups, onSave, onClose, 
       settings: { ...settings, customDictionary: finalDict },
       rows,
       dictionary: finalDict,
-      globalStyleChips: customMetatagStore.globalStyleChips,
-      excludeStyleChips: customMetatagStore.excludeStyleChips,
-      musicalKey: customMetatagStore.musicalKey,
-      lockKeyBpmInStyle: customMetatagStore.lockKeyBpmInStyle,
-      useMaxModeHeader: customMetatagStore.useMaxModeHeader,
+      globalStyleChips,
+      excludeStyleChips,
+      musicalKey,
+      lockKeyBpmInStyle,
+      useMaxModeHeader,
       metatagFormatMode: customMetatagStore.formatMode,
     };
 
     const id = await onSave({
       id: currentId,
-      title,
+      title: title.trim() || 'Нова пісня',
       content: JSON.stringify(content),
-      plainText: serializeSongRowsToText(
-        rows,
-        customMetatagStore.formatMode,
-        customMetatagStore.useMaxModeHeader
-      ),
+      plainText: serializeSongRowsToText(rows, customMetatagStore.formatMode, useMaxModeHeader),
       type: 'song',
       groupId: selectedGroupId,
       createdAt: note?.createdAt,
@@ -757,11 +755,11 @@ const SongEditor: React.FC<SongEditorProps> = ({ note, groups, onSave, onClose, 
     extractStressedWords,
     currentId,
     selectedGroupId,
-    customMetatagStore.globalStyleChips,
-    customMetatagStore.excludeStyleChips,
-    customMetatagStore.musicalKey,
-    customMetatagStore.lockKeyBpmInStyle,
-    customMetatagStore.useMaxModeHeader,
+    globalStyleChips,
+    excludeStyleChips,
+    musicalKey,
+    lockKeyBpmInStyle,
+    useMaxModeHeader,
     customMetatagStore.formatMode,
     serializeSongRowsToText,
   ]);
@@ -774,7 +772,7 @@ const SongEditor: React.FC<SongEditorProps> = ({ note, groups, onSave, onClose, 
   };
 
   useEffect(() => {
-    if (rows.length > 0 || title !== (note?.title || 'Untitled Song')) {
+    if (rows.length > 0 || title !== (note?.title || 'Нова пісня')) {
       setIsSaved(false);
 
       const liveDict = extractStressedWords(rows);
@@ -787,16 +785,21 @@ const SongEditor: React.FC<SongEditorProps> = ({ note, groups, onSave, onClose, 
     }
   }, [rows, title, extractStressedWords, settings.customDictionary, updateDictionary, note?.title]);
 
-  const handleAddRow = () => {
+  const handleFocusRow = useCallback((id: string, manual?: boolean) => {
+    setFocusedRowId(id);
+    if (manual !== undefined) setManualRhymeTrigger(manual);
+  }, []);
+
+  const handleAddRow = useCallback(() => {
     if (isMetatagMode) return;
     const newId = Date.now().toString();
     const newRow: Row = { id: newId, text: '', isSection: false };
     setRows(prev => [...prev, newRow]);
     setAutoFocusId(newId);
-  };
+  }, [isMetatagMode]);
 
   // New section blocks are ALWAYS Latin and UNNUMBERED
-  const handleAddSection = (presetLabel: string = '[VERSE]') => {
+  const handleAddSection = useCallback((presetLabel: string = '[VERSE]') => {
     const newId = Date.now().toString();
     const newRow: Row = {
       id: newId,
@@ -806,117 +809,137 @@ const SongEditor: React.FC<SongEditorProps> = ({ note, groups, onSave, onClose, 
     };
     setRows(prev => [...prev, newRow]);
     setAutoFocusId(newId);
-  };
+  }, []);
 
-  const handleEnterRow = (id: string, textAfterCursor: string, textBeforeCursor: string) => {
-    if (isMetatagMode) return;
-    const index = rows.findIndex(r => r.id === id);
-    if (index === -1) return;
+  const handleEnterRow = useCallback(
+    (id: string, textAfterCursor: string, textBeforeCursor: string) => {
+      if (isMetatagMode) return;
+      const newId = `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+      setRows(prev => {
+        const index = prev.findIndex(r => r.id === id);
+        if (index === -1) return prev;
+        const updatedCurrent: Row = { ...prev[index], text: textBeforeCursor };
+        const insertedRow: Row = {
+          id: newId,
+          text: textAfterCursor,
+          isSection: false,
+        };
+        const nextRows = [...prev];
+        nextRows[index] = updatedCurrent;
+        nextRows.splice(index + 1, 0, insertedRow);
+        return nextRows;
+      });
+      setAutoFocusId(newId);
+    },
+    [isMetatagMode]
+  );
 
-    const newId = `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
-    const updatedCurrent: Row = { ...rows[index], text: textBeforeCursor };
-    const insertedRow: Row = {
-      id: newId,
-      text: textAfterCursor,
-      isSection: false,
-    };
+  const handleBackspaceEmpty = useCallback(
+    (id: string) => {
+      if (isMetatagMode) return;
+      let prevFocusId: string | null = null;
+      setRows(prev => {
+        if (prev.length <= 1) return prev;
+        const index = prev.findIndex(r => r.id === id);
+        if (index === -1) return prev;
+        prevFocusId = index > 0 ? prev[index - 1].id : prev[index + 1]?.id ?? null;
+        return prev.filter(r => r.id !== id);
+      });
+      if (prevFocusId) {
+        setAutoFocusId(prevFocusId);
+      }
+    },
+    [isMetatagMode]
+  );
 
-    const nextRows = [...rows];
-    nextRows[index] = updatedCurrent;
-    nextRows.splice(index + 1, 0, insertedRow);
-    setRows(nextRows);
-    setAutoFocusId(newId);
-  };
+  const handleUpdateRow = useCallback((id: string, text: string) => {
+    setRows(prev => prev.map(r => (r.id === id ? { ...r, text } : r)));
+  }, []);
 
-  const handleBackspaceEmpty = (id: string) => {
-    if (isMetatagMode || rows.length <= 1) return;
-    const index = rows.findIndex(r => r.id === id);
-    if (index === -1) return;
-
-    const prevId = index > 0 ? rows[index - 1].id : rows[index + 1]?.id ?? null;
-    setRows(rows.filter(r => r.id !== id));
-    if (prevId) {
-      setAutoFocusId(prevId);
-    }
-  };
-
-  const handleUpdateRow = (id: string, text: string) => {
-    setRows(rows.map(r => (r.id === id ? { ...r, text } : r)));
-  };
-
-  const handleUpdateMetatags = (id: string, chips: MetatagChip[]) => {
-    setRows(rows.map(r => (r.id === id ? { ...r, metatags: chips } : r)));
+  const handleUpdateMetatags = useCallback((id: string, chips: MetatagChip[]) => {
+    setRows(prev => prev.map(r => (r.id === id ? { ...r, metatags: chips } : r)));
     setIsSaved(false);
-  };
+  }, []);
 
-  const handleDeleteRow = (id: string) => {
-    if (isMetatagMode) return;
-    setRows(rows.filter(r => r.id !== id));
-  };
+  const handleDeleteRow = useCallback(
+    (id: string) => {
+      if (isMetatagMode) return;
+      setRows(prev => prev.filter(r => r.id !== id));
+    },
+    [isMetatagMode]
+  );
 
-  const handleDuplicateRow = (id: string) => {
-    if (isMetatagMode) return;
-    const index = rows.findIndex(r => r.id === id);
-    if (index !== -1) {
-      const newRow = { ...rows[index], id: Date.now().toString() };
-      const newRows = [...rows];
-      newRows.splice(index + 1, 0, newRow);
-      setRows(newRows);
-    }
-  };
+  const handleDuplicateRow = useCallback(
+    (id: string) => {
+      if (isMetatagMode) return;
+      setRows(prev => {
+        const index = prev.findIndex(r => r.id === id);
+        if (index === -1) return prev;
+        const newRow = { ...prev[index], id: Date.now().toString() };
+        const newRows = [...prev];
+        newRows.splice(index + 1, 0, newRow);
+        return newRows;
+      });
+    },
+    [isMetatagMode]
+  );
 
-  const handleMoveRow = (id: string, direction: 'up' | 'down') => {
-    if (isMetatagMode) return;
-    const index = rows.findIndex(r => r.id === id);
-    if (index === -1) return;
-    if (direction === 'up' && index === 0) return;
-    if (direction === 'down' && index === rows.length - 1) return;
+  const handleMoveRow = useCallback(
+    (id: string, direction: 'up' | 'down') => {
+      if (isMetatagMode) return;
+      setRows(prev => {
+        const index = prev.findIndex(r => r.id === id);
+        if (index === -1) return prev;
+        if (direction === 'up' && index === 0) return prev;
+        if (direction === 'down' && index === prev.length - 1) return prev;
+        const newRows = [...prev];
+        const targetIndex = direction === 'up' ? index - 1 : index + 1;
+        [newRows[index], newRows[targetIndex]] = [newRows[targetIndex], newRows[index]];
+        return newRows;
+      });
+      setAutoFocusId(id);
+    },
+    [isMetatagMode]
+  );
 
-    const newRows = [...rows];
-    const targetIndex = direction === 'up' ? index - 1 : index + 1;
-    [newRows[index], newRows[targetIndex]] = [newRows[targetIndex], newRows[index]];
-    setRows(newRows);
-    setAutoFocusId(id);
-  };
-
-  const handleConvertToSection = (id: string) => {
-    if (isMetatagMode) return;
-    setRows(
-      rows.map(r =>
-        r.id === id
-          ? {
-              ...r,
-              isSection: !r.isSection,
-              text: r.isSection
-                ? r.text.replace(/[\[\]]/g, '')
-                : normalizeSectionToLatin(r.text || 'VERSE'),
-            }
-          : r
-      )
-    );
-  };
+  const handleConvertToSection = useCallback(
+    (id: string) => {
+      if (isMetatagMode) return;
+      setRows(prev =>
+        prev.map(r =>
+          r.id === id
+            ? {
+                ...r,
+                isSection: !r.isSection,
+                text: r.isSection
+                  ? r.text.replace(/[\[\]]/g, '')
+                  : normalizeSectionToLatin(r.text || 'VERSE'),
+              }
+            : r
+        )
+      );
+    },
+    [isMetatagMode]
+  );
 
   const handleBakeAccents = () => {
     if (isMetatagMode) return;
-    const newRows = rows.map(row => {
-      if (row.isSection) return row;
-      return {
-        ...row,
-        text: applyAccentsToText(row.text, settings.customDictionary),
-      };
-    });
-    setRows(newRows);
+    setRows(prev =>
+      prev.map(row => {
+        if (row.isSection) return row;
+        return {
+          ...row,
+          text: applyAccentsToText(row.text, settings.customDictionary),
+        };
+      })
+    );
     setIsSaved(false);
   };
 
   const [copiedHeader, setCopiedHeader] = useState(false);
 
   const handleCopy = () => {
-    const fullText = serializeSongRowsToText(
-      rows,
-      customMetatagStore.formatMode,
-      customMetatagStore.useMaxModeHeader
-    );
+    const fullText = serializeSongRowsToText(rows, customMetatagStore.formatMode, useMaxModeHeader);
     navigator.clipboard.writeText(fullText);
     setCopiedHeader(true);
     setTimeout(() => setCopiedHeader(false), 1600);
@@ -924,20 +947,15 @@ const SongEditor: React.FC<SongEditorProps> = ({ note, groups, onSave, onClose, 
 
   const buildGlobalStylePromptText = useCallback(() => {
     const parts: string[] = [];
-    if (customMetatagStore.lockKeyBpmInStyle) {
-      parts.push(`Key: ${customMetatagStore.musicalKey || 'A Minor'}`);
+    if (lockKeyBpmInStyle) {
+      parts.push(`Key: ${musicalKey || 'A Minor'}`);
       parts.push(`Tempo: ${settings.bpm} BPM`);
     }
-    customMetatagStore.globalStyleChips.forEach(c => {
+    globalStyleChips.forEach(c => {
       if (c.label.trim()) parts.push(c.label.trim());
     });
     return parts.join(', ');
-  }, [
-    customMetatagStore.lockKeyBpmInStyle,
-    customMetatagStore.musicalKey,
-    customMetatagStore.globalStyleChips,
-    settings.bpm,
-  ]);
+  }, [lockKeyBpmInStyle, musicalKey, globalStyleChips, settings.bpm]);
 
   const handleCopyGlobalStyle = () => {
     const styleLine = buildGlobalStylePromptText();
@@ -948,7 +966,7 @@ const SongEditor: React.FC<SongEditorProps> = ({ note, groups, onSave, onClose, 
   };
 
   const handleCopyExcludeStyles = () => {
-    const excludeLine = customMetatagStore.excludeStyleChips.map(c => c.label).join(', ');
+    const excludeLine = excludeStyleChips.map(c => c.label).join(', ');
     if (!excludeLine) return;
     navigator.clipboard.writeText(excludeLine);
     setCopiedExclude(true);
@@ -956,11 +974,7 @@ const SongEditor: React.FC<SongEditorProps> = ({ note, groups, onSave, onClose, 
   };
 
   const handleExport = () => {
-    const fullText = serializeSongRowsToText(
-      rows,
-      customMetatagStore.formatMode,
-      customMetatagStore.useMaxModeHeader
-    );
+    const fullText = serializeSongRowsToText(rows, customMetatagStore.formatMode, useMaxModeHeader);
     const blob = new Blob([fullText], { type: 'text/plain' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -1188,7 +1202,7 @@ const SongEditor: React.FC<SongEditorProps> = ({ note, groups, onSave, onClose, 
                     }}
                     className="w-full p-3 text-left hover:bg-white/5 text-sm border-b border-white/5"
                   >
-                    No Group
+                    Без категорії
                   </button>
                   {groups.map(group => (
                     <button
@@ -1224,9 +1238,9 @@ const SongEditor: React.FC<SongEditorProps> = ({ note, groups, onSave, onClose, 
           >
             <Settings size={19} />
           </button>
-          {note?.id && !isMetatagMode && (
+          {(currentId ?? note?.id) && !isMetatagMode && (
             <button
-              onClick={() => confirm('Delete this song?') && onDelete(note.id!)}
+              onClick={() => setShowDeleteConfirm(true)}
               className="p-1.5 sm:p-2 text-gray-500 hover:text-red-400 transition-colors cursor-pointer"
               title="Видалити пісню"
             >
@@ -1279,14 +1293,14 @@ const SongEditor: React.FC<SongEditorProps> = ({ note, groups, onSave, onClose, 
                     type="button"
                     onClick={handleToggleMaxModeHeader}
                     className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md border text-[10px] font-extrabold uppercase tracking-wider transition-all cursor-pointer ${
-                      customMetatagStore.useMaxModeHeader
+                      useMaxModeHeader
                         ? 'bg-emerald-500/20 border-emerald-400/60 text-emerald-300 shadow-[0_0_12px_rgba(16,185,129,0.2)]'
                         : 'bg-white/[0.03] border-white/10 text-gray-400 hover:text-white'
                     }`}
                     title="Додає шапку [Is_MAX_MODE: MAX], [REALISM: MAX] та [START_ON: TRUE] перед текстом пісні при копіюванні"
                   >
                     <Zap size={11} />
-                    <span>MAX + START_ON: {customMetatagStore.useMaxModeHeader ? 'ON' : 'OFF'}</span>
+                    <span>MAX + START_ON: {useMaxModeHeader ? 'ON' : 'OFF'}</span>
                   </button>
                 </div>
 
@@ -1337,7 +1351,7 @@ const SongEditor: React.FC<SongEditorProps> = ({ note, groups, onSave, onClose, 
                     }`}
                   >
                     {copiedHeader ? <Check size={11} /> : <Copy size={11} />}
-                    <span>{copiedHeader ? 'Скопійовано!' : 'Copy Suno Текст'}</span>
+                    <span>{copiedHeader ? 'Скопійовано!' : 'Скопіювати текст'}</span>
                   </button>
                 </div>
               </div>
@@ -1359,7 +1373,7 @@ const SongEditor: React.FC<SongEditorProps> = ({ note, groups, onSave, onClose, 
                         type="button"
                         onClick={handleToggleLockKeyBpm}
                         className={`flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] font-mono font-bold uppercase transition-all cursor-pointer ${
-                          customMetatagStore.lockKeyBpmInStyle
+                          lockKeyBpmInStyle
                             ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-400/40'
                             : 'text-gray-500 hover:text-gray-300'
                         }`}
@@ -1367,15 +1381,15 @@ const SongEditor: React.FC<SongEditorProps> = ({ note, groups, onSave, onClose, 
                       >
                         <Music size={10} />
                         <span>
-                          {customMetatagStore.lockKeyBpmInStyle
-                            ? `Lock: ${customMetatagStore.musicalKey} • ${settings.bpm} BPM`
+                          {lockKeyBpmInStyle
+                            ? `Lock: ${musicalKey} • ${settings.bpm} BPM`
                             : 'Key/BPM Lock OFF'}
                         </span>
                       </button>
 
-                      {customMetatagStore.lockKeyBpmInStyle && (
+                      {lockKeyBpmInStyle && (
                         <select
-                          value={customMetatagStore.musicalKey}
+                          value={musicalKey}
                           onChange={e => handleUpdateMusicalKey(e.target.value)}
                           className="bg-black/70 text-cyan-200 text-[9px] font-mono font-bold rounded px-1 py-0.5 border border-white/10 focus:outline-none focus:border-cyan-400/50 cursor-pointer"
                           title="Вибрати тональність треку для фіксації в Style of Music"
@@ -1390,22 +1404,21 @@ const SongEditor: React.FC<SongEditorProps> = ({ note, groups, onSave, onClose, 
                     </div>
                   </div>
 
-                  {(customMetatagStore.globalStyleChips.length > 0 ||
-                    customMetatagStore.lockKeyBpmInStyle) && (
+                  {(globalStyleChips.length > 0 || lockKeyBpmInStyle) && (
                     <button
                       type="button"
                       onClick={handleCopyGlobalStyle}
                       className="flex items-center gap-1 px-2 py-0.5 rounded bg-orange-accent/15 hover:bg-orange-accent/25 border border-orange-accent/40 text-orange-accent text-[9px] font-bold uppercase cursor-pointer"
                     >
                       {copiedStyle ? <Check size={10} /> : <Copy size={10} />}
-                      <span>{copiedStyle ? 'Style скопійовано' : 'Copy Style Prompt'}</span>
+                      <span>{copiedStyle ? 'Style скопійовано' : 'Скопіювати Style'}</span>
                     </button>
                   )}
                 </div>
 
                 <MetatagInlineBuilder
                   sectionHeader="[STYLE]"
-                  chips={customMetatagStore.globalStyleChips}
+                  chips={globalStyleChips}
                   isMetatagMode={true}
                   customStore={customMetatagStore}
                   onChangeChips={handleUpdateGlobalStyleChips}
@@ -1438,7 +1451,7 @@ const SongEditor: React.FC<SongEditorProps> = ({ note, groups, onSave, onClose, 
                   </div>
 
                   <div className="flex items-center gap-1.5">
-                    {customMetatagStore.excludeStyleChips.length > 0 && (
+                    {excludeStyleChips.length > 0 && (
                       <>
                         <button
                           type="button"
@@ -1454,7 +1467,7 @@ const SongEditor: React.FC<SongEditorProps> = ({ note, groups, onSave, onClose, 
                           className="flex items-center gap-1 px-2 py-0.5 rounded bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/50 text-rose-200 text-[9px] font-bold uppercase cursor-pointer"
                         >
                           {copiedExclude ? <Check size={10} /> : <Copy size={10} />}
-                          <span>{copiedExclude ? 'Exclude скопійовано' : 'Copy Exclude'}</span>
+                          <span>{copiedExclude ? 'Exclude скопійовано' : 'Скопіювати Exclude'}</span>
                         </button>
                       </>
                     )}
@@ -1463,7 +1476,7 @@ const SongEditor: React.FC<SongEditorProps> = ({ note, groups, onSave, onClose, 
 
                 {/* Exclude Capsules + Manual Input */}
                 <div className="flex flex-wrap items-center gap-1">
-                  {customMetatagStore.excludeStyleChips.map(chip => (
+                  {excludeStyleChips.map(chip => (
                     <span
                       key={chip.id}
                       className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-rose-950/40 border border-rose-400/40 text-rose-200 text-[10px] font-mono"
@@ -1473,7 +1486,7 @@ const SongEditor: React.FC<SongEditorProps> = ({ note, groups, onSave, onClose, 
                         type="button"
                         onClick={() =>
                           handleUpdateExcludeStyleChips(
-                            customMetatagStore.excludeStyleChips.filter(c => c.id !== chip.id)
+                            excludeStyleChips.filter(c => c.id !== chip.id)
                           )
                         }
                         className="text-rose-400/70 hover:text-rose-200 cursor-pointer"
@@ -1558,10 +1571,7 @@ const SongEditor: React.FC<SongEditorProps> = ({ note, groups, onSave, onClose, 
                     customMetatagStore={customMetatagStore}
                     previousSameSectionChips={prevSameSectionChipsByRowId[row.id] || null}
                     previousAnySectionChips={prevAnySectionChipsByRowId[row.id] || null}
-                    onFocusRow={(id, manual) => {
-                      setFocusedRowId(id);
-                      if (manual !== undefined) setManualRhymeTrigger(manual);
-                    }}
+                    onFocusRow={handleFocusRow}
                     onUpdate={handleUpdateRow}
                     onUpdateMetatags={handleUpdateMetatags}
                     onAddCustomTagToStore={handleAddCustomTagToStore}
@@ -1581,12 +1591,49 @@ const SongEditor: React.FC<SongEditorProps> = ({ note, groups, onSave, onClose, 
 
         {rows.length === 0 && (
           <div className="flex flex-col items-center justify-center py-20 text-gray-600 italic">
-            <p className="mb-4">Empty song. Start by adding a row.</p>
+            <p className="mb-4">Пісня порожня. Додай перший рядок.</p>
           </div>
         )}
 
         <div className="h-32" /> {/* Bottom spacer */}
       </div>
+
+      {/* BENITO Delete Song Confirmation Modal */}
+      {showDeleteConfirm && (currentId ?? note?.id) && (
+        <div className="fixed inset-0 z-[110] flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-in fade-in duration-150">
+          <div className="matte-card w-full max-w-sm p-6 border-red-500/30 shadow-[0_24px_60px_rgba(0,0,0,0.9)]">
+            <div className="flex items-center gap-3 mb-3">
+              <div className="p-2.5 rounded-xl bg-red-500/15 border border-red-500/30 text-red-400">
+                <Trash2 size={20} />
+              </div>
+              <h3 className="text-lg font-bold text-white">Видалити пісню?</h3>
+            </div>
+            <p className="text-sm text-gray-400 mb-6 leading-relaxed">
+              Пісню «{title.trim() || 'Нова пісня'}» буде видалено без можливості відновлення.
+            </p>
+            <div className="flex gap-3">
+              <button
+                type="button"
+                onClick={() => setShowDeleteConfirm(false)}
+                className="flex-1 py-3 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl font-bold text-sm text-gray-300 transition-colors cursor-pointer"
+              >
+                Скасувати
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  const targetId = currentId ?? note?.id;
+                  setShowDeleteConfirm(false);
+                  if (targetId !== undefined) onDelete(targetId);
+                }}
+                className="flex-1 py-3 bg-red-500/90 hover:bg-red-500 rounded-xl font-bold text-sm text-white transition-colors shadow-lg shadow-red-500/20 cursor-pointer"
+              >
+                Видалити
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Analyze Modal */}
       {isAnalyzeModalOpen && (
@@ -1609,14 +1656,14 @@ const SongEditor: React.FC<SongEditorProps> = ({ note, groups, onSave, onClose, 
             <div className="flex gap-4">
               <button
                 onClick={() => setIsAnalyzeModalOpen(false)}
-                className="flex-1 py-4 bg-white/5 hover:bg-white/10 rounded-xl font-bold transition-all text-gray-400"
+                className="flex-1 py-4 bg-white/5 hover:bg-white/10 rounded-xl font-bold transition-all text-gray-400 cursor-pointer"
               >
                 Скасувати
               </button>
               <button
                 onClick={performAnalysis}
                 disabled={!analyzeTextValue.trim()}
-                className="flex-1 py-4 bg-orange-accent hover:bg-orange-600 disabled:opacity-50 disabled:hover:bg-orange-accent text-black rounded-xl font-bold transition-all shadow-lg shadow-orange-accent/20"
+                className="flex-1 py-4 bg-orange-accent hover:bg-orange-600 disabled:opacity-50 disabled:hover:bg-orange-accent text-black rounded-xl font-bold transition-all shadow-lg shadow-orange-accent/20 cursor-pointer"
               >
                 Аналізувати
               </button>

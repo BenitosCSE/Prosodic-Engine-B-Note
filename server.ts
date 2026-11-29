@@ -3,7 +3,6 @@ import path from 'path';
 import fs from 'fs';
 import { fileURLToPath } from 'url';
 import { createRequire } from 'module';
-import { createServer as createViteServer } from 'vite';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -40,13 +39,13 @@ function initRhymeDatabase() {
       FROM words
       WHERE stressed_vowel = ?
         AND clause_syllables = ?
-        AND syllable_count BETWEEN ? AND ?
+        AND syllable_count = ?
         AND rhyme_sig != ?
         AND word != ?
-      ORDER BY (syllable_count = ?) DESC, freq_tier ASC, singability DESC
-      LIMIT 25
+      ORDER BY freq_tier ASC
+      LIMIT 80
     `);
-    console.log('[RhymeDB] Loaded /data/rhymes.db via node:sqlite (WAL read-only)');
+    console.log('[RhymeDB] Loaded /data/rhymes.db via node:sqlite (read-only)');
     return rhymeDb;
   } catch (err) {
     console.warn('[RhymeDB] Failed to open /data/rhymes.db:', err);
@@ -85,7 +84,7 @@ function normalizeRhymeSig(sig: string): {
 
 async function startServer() {
   const app = express();
-  const PORT = 3000;
+  const PORT = Number(process.env.PORT) || 3000;
 
   app.use(express.json());
   initRhymeDatabase();
@@ -120,15 +119,34 @@ async function startServer() {
       const exactRows = stmtExact.all(normSig, minS, maxS, anchorWord, deltaS) as any[];
       let assonanceRows: any[] = [];
       if (exactRows.length < 24) {
-        assonanceRows = stmtAssonance.all(
+        const needed = 30 - exactRows.length;
+        const primaryAssonance = stmtAssonance.all(
           stressedVowel,
           clauseSyllables,
-          minS,
-          maxS,
+          deltaS,
           normSig,
-          anchorWord,
-          deltaS
+          anchorWord
         ) as any[];
+        assonanceRows = primaryAssonance;
+        if (assonanceRows.length < needed) {
+          for (const adjS of [deltaS - 1, deltaS + 1]) {
+            if (adjS < 1 || adjS > 7 || assonanceRows.length >= needed) continue;
+            const extra = stmtAssonance.all(
+              stressedVowel,
+              clauseSyllables,
+              adjS,
+              normSig,
+              anchorWord
+            ) as any[];
+            assonanceRows = assonanceRows.concat(extra);
+          }
+        }
+        assonanceRows.sort((a, b) => {
+          const exactS = (b.syllable_count === deltaS ? 1 : 0) - (a.syllable_count === deltaS ? 1 : 0);
+          if (exactS !== 0) return exactS;
+          if (a.freq_tier !== b.freq_tier) return a.freq_tier - b.freq_tier;
+          return (b.singability || 0) - (a.singability || 0);
+        });
       }
 
       const seen = new Set<string>();
@@ -168,6 +186,7 @@ async function startServer() {
   });
 
   if (process.env.NODE_ENV !== 'production') {
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',

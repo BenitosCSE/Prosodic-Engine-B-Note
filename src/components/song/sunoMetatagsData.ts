@@ -38,11 +38,6 @@ export interface CustomMetatagStore {
   parentToCustomTags: Record<string, string[]>;
   chainPresets: ChainPreset[];
   formatMode: MetatagFormatMode;
-  globalStyleChips: MetatagChip[];
-  excludeStyleChips: MetatagChip[];
-  musicalKey: string;
-  lockKeyBpmInStyle: boolean;
-  useMaxModeHeader: boolean;
 }
 
 export const METATAG_STORAGE_KEY = 'b-note-suno-metatags-v1';
@@ -729,11 +724,6 @@ export function loadCustomMetatagStore(): CustomMetatagStore {
             ? parsed.chainPresets
             : DEFAULT_CHAIN_PRESETS,
         formatMode: parsed.formatMode || 'grouped',
-        globalStyleChips: Array.isArray(parsed.globalStyleChips) ? parsed.globalStyleChips : [],
-        excludeStyleChips: Array.isArray(parsed.excludeStyleChips) ? parsed.excludeStyleChips : [],
-        musicalKey: parsed.musicalKey || 'A Minor',
-        lockKeyBpmInStyle: Boolean(parsed.lockKeyBpmInStyle),
-        useMaxModeHeader: Boolean(parsed.useMaxModeHeader),
       };
     }
   } catch (e) {
@@ -745,11 +735,6 @@ export function loadCustomMetatagStore(): CustomMetatagStore {
     parentToCustomTags: {},
     chainPresets: DEFAULT_CHAIN_PRESETS,
     formatMode: 'grouped',
-    globalStyleChips: [],
-    excludeStyleChips: [],
-    musicalKey: 'A Minor',
-    lockKeyBpmInStyle: true,
-    useMaxModeHeader: false,
   };
 }
 
